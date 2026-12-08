@@ -1,0 +1,12 @@
+===== 17_tickets_por_tipo_y_pais.sql
+pais | tipo_ticket | cantidad_tickets | porcentaje_en_pais
+Colombia | TICKET | 27721 | 54.85
+Colombia | EVENT_COURTESY | 18961 | 37.52
+Colombia | SUBSCRIPTION | 2934 | 5.81
+Colombia | SUBSCRIPTION_COURTESY | 921 | 1.82
+Mexico | TICKET | 29786 | 60.22
+Mexico | SUBSCRIPTION | 12695 | 25.67
+Mexico | OTHERS | 5456 | 11.03
+Mexico | EVENT_COURTESY | 954 | 1.93
+Mexico | SUBSCRIPTION_COURTESY | 572 | 1.16
+(9 filas)

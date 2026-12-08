@@ -1,0 +1,93 @@
+cubes:
+  # Cubo de ACCESOS: grano intento de lectura de QR (ticketup_dw.fact_acceso).
+  - name: accesos
+    title: Accesos (asistencia)
+    sql: >
+      SELECT a.*, df.fecha AS fecha_evento
+      FROM ticketup_dw.fact_acceso a
+      JOIN ticketup_dw.dim_evento e ON e.evento_key = a.evento_key
+      LEFT JOIN ticketup_dw.dim_fecha df ON df.fecha_id = e.fecha_evento_id
+    joins:
+      - name: eventos
+        relationship: many_to_one
+        sql: "{CUBE}.evento_key = {eventos}.evento_key"
+      - name: clientes
+        relationship: many_to_one
+        sql: "{CUBE}.asistente_key = {clientes}.cliente_key"
+    measures:
+      - name: intentos
+        type: count
+      - name: ingresos
+        title: Ingresos permitidos
+        type: sum
+        sql: ingreso_permitido
+      - name: denegados
+        title: Accesos denegados
+        type: sum
+        sql: acceso_denegado
+      - name: fans_unicos
+        title: Fans únicos con ingreso
+        description: COUNT DISTINCT; no se suma entre clubes ni meses.
+        type: count_distinct
+        sql: asistente_key
+        filters:
+          - sql: "{CUBE}.ingreso_permitido = 1"
+      - name: eventos_con_accesos
+        type: count_distinct
+        sql: evento_key
+      - name: media_ingresos_por_evento
+        title: Ingresos por evento con accesos
+        type: number
+        sql: "ROUND({ingresos}::numeric / NULLIF({eventos_con_accesos}, 0), 2)"
+    dimensions:
+      - name: acceso_id
+        sql: acceso_id
+        type: number
+        primary_key: true
+      - name: resultado
+        sql: resultado
+        type: string
+      - name: fecha_evento
+        sql: fecha_evento
+        type: time
+
+  # Cubo de OBJETIVOS: reutiliza la vista on-the-fly de clase 4 (grano club × mes).
+  - name: objetivos
+    title: Objetivos vs. ventas mensuales
+    sql_table: ticketup_bi.vw_cumplimiento_objetivos_mensuales
+    measures:
+      - name: objetivo_tickets
+        type: sum
+        sql: objetivo_tickets
+      - name: tickets_vendidos
+        type: sum
+        sql: tickets_vendidos
+      - name: objetivo_monto
+        type: sum
+        sql: objetivo_monto_ars
+        format: currency
+      - name: monto_vendido
+        type: sum
+        sql: monto_vendido_ars
+        format: currency
+      # KPI no aditivo: se recalcula como cociente de sumas en cada nivel de agregación.
+      - name: cumplimiento_tickets_pct
+        type: number
+        sql: "ROUND(100.0 * {tickets_vendidos} / NULLIF({objetivo_tickets}, 0), 2)"
+      - name: cumplimiento_monto_pct
+        type: number
+        sql: "ROUND(100.0 * {monto_vendido} / NULLIF({objetivo_monto}, 0), 2)"
+    dimensions:
+      - name: clave
+        sql: "periodo_id::text || '-' || entidad_deportiva"
+        type: string
+        primary_key: true
+      - name: club
+        sql: entidad_deportiva
+        type: string
+      - name: nombre_mes
+        sql: nombre_mes
+        type: string
+      - name: periodo
+        sql: "TO_DATE(periodo_id::text || '01', 'YYYYMMDD')"
+        type: time

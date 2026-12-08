@@ -1,0 +1,4 @@
+===== 02_poblar_modelo_desde_staging.sql
+paises | organizaciones | eventos | ubicaciones | usuarios | tipos_ticket | tickets
+2 | 9 | 35 | 518 | 21893 | 5 | 100000
+(1 filas)

@@ -1,0 +1,25 @@
+TicketUP SA — Auditoría complementaria 45B
+
+Contexto
+Se completaron los tres bloques del script 45:
+- Bloque 1: 11 tablas de interés presentes.
+- Bloque 2: inventario de columnas revisado.
+- Bloque 3: 9 tablas con recuentos: compra 43; detalle_compra 252; equipo 3;
+  equipo_evento 6; evento 53; registro_acceso 23; stg_scanned_tickets 100000;
+  ticket 100277; usuario_equipo 36.
+
+Este archivo SQL agrega verificaciones de solo lectura antes de construir vistas BI.
+
+Orden recomendado
+1. Ejecutar solo BLOQUE A (compras por año, estado y moneda).
+2. Compartir captura o exportar CSV del resultado para validación.
+3. Luego ejecutar BLOQUE B (eventos por fecha/origen).
+4. Finalmente ejecutar BLOQUE C (asistencia por año del evento).
+
+Precauciones
+- Los 100277 tickets de la tabla operacional NO son 100277 registros del CSV original;
+  staging conserva 100000. La causa exacta de la diferencia requiere trazabilidad adicional.
+- Las ventas, las fechas y las asistencias de demostración son simuladas.
+- No equiparar intentos de acceso con asistentes únicos o ventas de tickets.
+- No sumar asistentes distintos de agrupaciones diferentes para derivar el total global.
+- El script no modifica usuarios, tablas, permisos o registros.

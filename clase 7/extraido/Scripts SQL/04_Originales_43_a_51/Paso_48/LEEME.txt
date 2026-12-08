@@ -1,0 +1,20 @@
+TicketUP SA | TP Final BI | Script 48
+
+Contexto:
+- Comprobación anterior: 39 compras aprobadas = 39 compras únicas (2024, ARS).
+- Conciliación anterior: 244 tickets, 9 eventos con ventas, ARS 9.900.000.
+- El objetivo es una vista de grano por ticket que preserve compra_id para COUNT DISTINCT.
+
+Orden:
+1) Ejecutar SOLO 48_B2_crear_vista_detalle_ventas_2024.sql y confirmar Success / No rows returned.
+2) Compartir el resultado antes de seguir. Luego ejecutar 48_B3.
+3) Solo después de validar los totales y ausencia de tickets repetidos, ejecutar 48_B4.
+
+Seguridad y metodología:
+- La vista nueva no cambia ni borra compras, tickets o eventos operacionales.
+- El usuario ticketup_dashboard_ro solo recibe SELECT sobre la nueva vista.
+- Un mismo compra_id puede aparecer en varios tickets/eventos; nunca SUM(compra_id).
+- Para KPI global: COUNT DISTINCT(compra_id).
+- El filtro periodo_id representa el mes de CELEBRACIÓN del evento, no el mes de compra.
+- La fuente analítica histórica previamente creada permanece disponible.
+- Todos los datos pertenecen a los escenarios simulados académicos.

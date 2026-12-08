@@ -1,0 +1,10 @@
+===== 49_B3_validar_vista_asistencia_2024.sql
+registros_acceso | ingresos_permitidos | accesos_denegados | asistentes_unicos_permitidos | eventos_con_accesos
+20 | 19 | 1 | 11 | 6
+(1 filas)
+
+entidad_deportiva | intentos_acceso | ingresos_permitidos | accesos_denegados | eventos_con_accesos | asistentes_unicos_entidad
+ATS | 7 | 7 | 0 | 2 | 5
+RCA | 6 | 6 | 0 | 2 | 4
+SAN | 7 | 6 | 1 | 2 | 3
+(3 filas)

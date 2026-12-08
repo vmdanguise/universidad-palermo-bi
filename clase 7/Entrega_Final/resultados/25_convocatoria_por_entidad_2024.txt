@@ -1,0 +1,6 @@
+===== 25_convocatoria_por_entidad_2024.sql
+entidad_deportiva | fans_unicos_2024 | ingresos_permitidos_2024 | eventos_con_ingresos | posicion | procedencia
+ATS | 5 | 7 | 2 | 1 | DATOS SIMULADOS
+RCA | 4 | 6 | 2 | 2 | DATOS SIMULADOS
+SAN | 3 | 6 | 2 | 3 | DATOS SIMULADOS
+(3 filas)

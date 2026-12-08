@@ -1,0 +1,15 @@
+===== 27_eventos_y_asistencia_mensual_2024.sql
+mes | eventos_organizados | asistencias_totales | asistencia_media_por_evento | observacion | procedencia
+2024-01 | 0 | 0 |  |  | DATOS SIMULADOS
+2024-02 | 0 | 0 |  |  | DATOS SIMULADOS
+2024-03 | 0 | 0 |  |  | DATOS SIMULADOS
+2024-04 | 1 | 3 | 3.00 |  | DATOS SIMULADOS
+2024-05 | 1 | 4 | 4.00 |  | DATOS SIMULADOS
+2024-06 | 0 | 0 |  |  | DATOS SIMULADOS
+2024-07 | 2 | 6 | 3.00 | MAYOR CANTIDAD DE EVENTOS | DATOS SIMULADOS
+2024-08 | 0 | 0 |  |  | DATOS SIMULADOS
+2024-09 | 0 | 0 |  |  | DATOS SIMULADOS
+2024-10 | 1 | 3 | 3.00 |  | DATOS SIMULADOS
+2024-11 | 1 | 3 | 3.00 |  | DATOS SIMULADOS
+2024-12 | 0 | 0 |  |  | DATOS SIMULADOS
+(12 filas)

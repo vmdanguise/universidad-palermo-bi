@@ -1,0 +1,18 @@
+===== 35_control_integral_lectura.sql
+control | esperado | obtenido | estado
+Clientes con afinidad P4 | 36 | 36 | OK
+Compras clase 3 en ARS | 43 | 43 | OK
+Compras simuladas P4 | 38 | 38 | OK
+Equipos simulados fidelidad P4 | 3 | 3 | OK
+Eventos 2024 asistencia P3 | 6 | 6 | OK
+Ingresos permitidos 2024 P3 | 19 | 19 | OK
+Intentos simulados asistencia P2 | 22 | 22 | OK
+Pagos simulados asistencia en ARS | 22 | 22 | OK
+Registros del CSV | 100000 | 100000 | OK
+Tablas del esquema ticketup | 20 | 20 | OK
+Tickets originales presentes | 100000 | 100000 | OK
+Tickets simulados asistencia P2 | 22 | 22 | OK
+Tickets simulados fidelidad P4 | 239 | 239 | OK
+Tickets simulados ventas P1 | 13 | 13 | OK
+Ventas aprobadas en 2024 P4 | 234 | 234 | OK
+(15 filas)

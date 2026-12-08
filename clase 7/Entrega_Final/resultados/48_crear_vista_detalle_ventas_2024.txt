@@ -1,0 +1,4 @@
+===== 48_crear_vista_detalle_ventas_2024.sql
+compras_aprobadas | tickets_vendidos | eventos_con_ventas | monto_vendido_ars | tickets_repetidos
+39 | 244 | 9 | 9900000.00 | 0
+(1 filas)

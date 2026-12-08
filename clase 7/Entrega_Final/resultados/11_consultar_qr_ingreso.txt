@@ -1,0 +1,8 @@
+===== 11_consultar_qr_ingreso.sql
+caso | codigo_qr | evento_solicitado | ticket_id | estado_pago | esta_pago | puede_ingresar | motivo
+QR válido: pago aprobado | DEMO_BI_QR_TK01 | DEMO_BI_STOCK_2026 | DEMO_BI_STOCK_TK01 | APROBADO | True | True | Habilitado para ingresar (simulación)
+Pago pendiente | DEMO_BI_QR_TK02 | DEMO_BI_STOCK_2026 | DEMO_BI_STOCK_TK02 | PENDIENTE | False | False | Pago no aprobado
+QR deshabilitado | DEMO_BI_QR_TK03 | DEMO_BI_STOCK_2026 | DEMO_BI_STOCK_TK03 | APROBADO | True | False | QR deshabilitado
+Evento distinto del ticket | DEMO_BI_QR_TK01 | ALZ_VS_BCH_042024 | DEMO_BI_STOCK_TK01 | APROBADO | True | False | QR de otro evento
+QR no registrado | DEMO_BI_QR_INEXISTENTE | DEMO_BI_STOCK_2026 |  |  |  | False | QR inexistente
+(5 filas)

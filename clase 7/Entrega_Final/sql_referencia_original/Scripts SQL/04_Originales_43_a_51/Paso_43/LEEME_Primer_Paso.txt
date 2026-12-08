@@ -1,0 +1,23 @@
+TICKETUP SA - TP FINAL BI - INICIO DE DASHBOARD
+
+Objetivo de este paquete:
+1. Validar con SQL de solo lectura la fuente de objetivos y ventas 2025.
+2. Dejar lista una consulta de fuente para Google Data Studio (ex Looker Studio).
+
+ORDEN
+1) En Supabase SQL Editor ejecutar 43_validar_fuente_dashboard_2025.sql.
+2) Confirmar que el resultado coincide con las cifras esperadas de las ejecuciones anteriores.
+3) Luego, preparar acceso restringido de solo lectura para el dashboard; no usar la contraseña del usuario administrador en herramientas externas.
+4) En Google Data Studio, seleccionar el conector PostgreSQL y Custom Query para el esquema ticketup_bi.
+5) Pegar la consulta del archivo consulta_data_studio_fuente_2025.sql.
+6) La conexión debe emplear TLS/SSL y permisos mínimos. Obtener host, puerto y nombre de usuario desde el panel Connect > Session pooler de Supabase. Normalmente puerto 5432. Nunca comunicar contraseñas en el chat.
+
+NOTAS IMPORTANTES
+- Las 9 ventas y los 9 objetivos son de un escenario SIMULADO enero-marzo 2025.
+- El cumplimiento llamado "real" en SQL representa la relacion venta/objetivo dentro del escenario simulado, NO ventas reales de TicketUP SA.
+- Esta consulta no cubre todavia el panel 2024 de eventos, asistencia y fidelidad: requerira otras vistas o consultas.
+- Los 100000 tickets del CSV original no equivalen a 100000 ventas cobradas.
+
+Fuentes oficiales:
+https://docs.cloud.google.com/data-studio/connect-to-postgresql
+https://supabase.com/docs/guides/database/connecting-to-postgres

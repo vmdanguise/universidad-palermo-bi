@@ -1,0 +1,102 @@
+===== 04_consultas_oltp.sql
+event_code | evento | fecha | capacidad | ocupados | vendidos | disponibles | pct_ocupacion
+RCA_VS_BAQ_1_2025I | Racing Caribe vs Barranquilla Unidos | 2025-02-08 | 472 | 71 | 67 | 401 | 15.0
+ALZ_VS_ENV_1_2025I | Alianza del Norte FC vs Envigado Sur | 2025-02-15 | 472 | 40 | 38 | 432 | 8.5
+LLA_VS_LEO_1_2025I | Llaneros del Meta vs Leones del Valle | 2025-02-22 | 472 | 25 | 19 | 447 | 5.3
+TIT_VS_CAI_1_2025I | Titanes de Barranquilla vs Caimanes de Cali | 2025-02-23 | 298 | 35 | 32 | 263 | 11.7
+ATS_2025_PARTIDO_1 | Atletico Sierra vs Aguilas Metropolitanas | 2025-03-01 | 472 | 84 | 82 | 388 | 17.8
+SAN_2025_PARTIDO_1 | Santos del Desierto vs Monterrey Norte | 2025-03-08 | 472 | 44 | 36 | 428 | 9.3
+(6 filas)
+
+tribuna | sector | es_numerado | precio | capacidad | vendidos | sin_cargo | disponibles | pct_ocupacion
+SUR_GRANDSTAND | SUR_GRANDSTAND | False | 16000.00 | 400 | 49 | 0 | 351 | 12.3
+OCCIDENTAL_BAJA_GRANDSTAND | OCCIDENTAL_BAJA | True | 78000.00 | 60 | 10 | 0 | 50 | 16.7
+BOX_RCA | PALCO_2 | True | 468000.00 | 12 | 8 | 4 | 0 | 100.0
+(3 filas)
+
+caso | ticket_id | evento | localidad | asiento | tipo | estado_pago | esta_pago | habilita_ingreso | motivo
+Pago, evento 2025, sin ingreso previo | 0287b9cb08983855c20ac181 | Racing Caribe vs Barranquilla Unidos | OCCIDENTAL_BAJA_GRANDSTAND / OCCIDENTAL_BAJA | E-8 | TICKET | PAGADA | True | True | HABILITAR
+Cortesia (sin cargo) | 364a88b08e36485210dfceb8 | Atletico Sierra vs Aguilas Metropolitanas | VIP / PALCOS | A-5 | EVENT_COURTESY | SIN_CARGO | True | True | HABILITAR
+Transferencia pendiente | 0086c981dcee7c03da9fec0c | Atletico Sierra vs Aguilas Metropolitanas | ZONA_A_NORTE / SECCION_40 |  | TICKET | PENDIENTE | False | False | RECHAZAR: compra pendiente
+Pago rechazado (ticket anulado) | 0a9b1021a01517e31eeb687d | Santos del Desierto vs Monterrey Norte | CABECERA_NORTE / SECCION_15 |  | TICKET | IMPAGA | False | False | RECHAZAR: ticket anulado
+Evento suspendido | 0271445330838d0c6a24cb79 | Santos del Desierto vs Puebla Real (femenino) | CABECERA_NORTE / SECCION_15 |  | TICKET | PAGADA | True | False | RECHAZAR: evento suspendido (ticket anulado)
+QR que ya ingreso | 00042640561323814e97c788 | Santos del Desierto vs Puebla Real | CABECERA_NORTE / SECCION_15 |  | SUBSCRIPTION | PAGADA | True | False | RECHAZAR: el QR ya registro un ingreso
+QR inexistente | ffffffffffffffffffffffff |  |  |  |  |  | False | False | RECHAZAR: QR inexistente
+(7 filas)
+
+tribuna | sector | precio | asientos_libres | libres_fila_a
+ZONA_PREF_PONIENTE | SECCION_7 | 1170.00 | 28 | A1, A2, A3, A4, A6, A11
+VIP | PALCOS | 7800.00 | 7 | A1, A2, A3, A6
+(2 filas)
+
+ticket_id | asiento_actual | sector_destino | asiento_libre | diferencia_precio | tipo_cambio
+0308661248c754f406ad0242 | D1 | SECCION_7 | D3 | 0.00 | Mismo sector
+0308661248c754f406ad0242 | D1 | SECCION_7 | D4 | 0.00 | Mismo sector
+0308661248c754f406ad0242 | D1 | SECCION_7 | D5 | 0.00 | Mismo sector
+0308661248c754f406ad0242 | D1 | SECCION_7 | D6 | 0.00 | Mismo sector
+0308661248c754f406ad0242 | D1 | SECCION_7 | D7 | 0.00 | Mismo sector
+0308661248c754f406ad0242 | D1 | SECCION_7 | D8 | 0.00 | Mismo sector
+0308661248c754f406ad0242 | D1 | SECCION_7 | D9 | 0.00 | Mismo sector
+0308661248c754f406ad0242 | D1 | SECCION_7 | D10 | 0.00 | Mismo sector
+(8 filas)
+
+fecha | ticket_id | evento | sector | asiento_anterior | asiento_nuevo | motivo
+2024-02-15 | 05d76477dc804451aa689d3e | Atletico Sierra vs Toluca Valle | SECCION_7 | A2 | E6 | Butaca en reparacion
+2024-06-16 | bec07ede1d3c5fb0b5f82a47 | Open de Bogota 2024 - Final | PREFERENCIAL | C6 | D10 | Visibilidad reducida por estructura de TV
+2024-07-26 | 692155c409dc346521855545 | Alianza del Norte FC vs Once Andino | SECTOR_2 | E2 | C10 | Pedido del cliente: ubicarse junto a sus acompanantes
+2024-08-06 | cfc4fdfa1a76db4e0e9657a1 | Titanes de Barranquilla vs Piratas de Bogota | PREFERENCIAL | A2 | B7 | Upgrade de cortesia por reclamo
+2024-08-06 | 3ed5c4cb04d14728768cf412 | Titanes de Barranquilla vs Piratas de Bogota | PREFERENCIAL | B4 | A4 | Visibilidad reducida por estructura de TV
+2024-08-21 | 47e4ee390d4b02b1d231f5eb | Racing Caribe vs Once Andino | OCCIDENTAL_BAJA | B2 | D12 | Upgrade de cortesia por reclamo
+2024-08-24 | 7561cb6d118b4f01535009bc | Racing Caribe vs Once Andino | OCCIDENTAL_BAJA | A8 | D11 | Pedido del cliente: ubicarse junto a sus acompanantes
+2024-09-27 | ca1b0ccb9c2b28fa79e6fe16 | Halcones de Jalisco vs Soles de Mexicali | PREFERENCIAL | D9 | A10 | Visibilidad reducida por estructura de TV
+2024-09-28 | f451f436fbcd18469a64f0de | Racing Caribe vs Barranquilla Unidos | OCCIDENTAL_BAJA | A10 | B8 | Visibilidad reducida por estructura de TV
+2024-11-01 | d684e637bfbb5cc5ce93b17f | Llaneros del Meta vs Atletico Litoral | OCCIDENTAL_GRANDSTAND | C10 | B8 | Upgrade de cortesia por reclamo
+(10 filas)
+
+event_code | nombre | disciplina | tickets_vigentes | ingresaron | no_show | pct_no_show | pct_no_show_abonos | pct_no_show_cortesias
+HAL_VS_SOL_1_2024I | Halcones de Jalisco vs Soles de Mexicali | Basquet | 45 | 36 | 9 | 20.0 |  | 33.3
+HAL_VS_ABE_1_2024II | Halcones de Jalisco vs Abejas de Leon | Basquet | 42 | 34 | 8 | 19.0 |  | 40.0
+SAN_2024_PARTIDO_2_II | Santos del Desierto vs Toluca Valle | Futbol | 93 | 76 | 17 | 18.3 | 14.3 | 20.0
+ALZ_VS_LEO_4_2024II | Alianza del Norte FC vs Leones del Valle | Futbol | 102 | 84 | 18 | 17.6 | 57.1 | 25.0
+SAN_2024_PARTIDO_3_II | Santos del Desierto vs Aguilas Metropolitanas | Futbol | 150 | 124 | 26 | 17.3 | 42.9 | 40.0
+ALZ_VS_ONC_1_2024II | Alianza del Norte FC vs Once Andino | Futbol | 104 | 87 | 17 | 16.3 | 28.6 | 12.5
+ALZ_VS_QUI_2_2024II | Alianza del Norte FC vs Quindio Deportivo | Futbol | 105 | 88 | 17 | 16.2 | 14.3 | 25.0
+RCA_VS_ONC_3_2024II | Racing Caribe vs Once Andino | Futbol | 143 | 120 | 23 | 16.1 | 22.2 | 25.0
+ALZ_VS_ENV_1_2024I | Alianza del Norte FC vs Envigado Sur | Futbol | 96 | 81 | 15 | 15.6 | 28.6 | 50.0
+AMX_2024_JORNADA_2 | Abierto de Monterrey 2024 - Final | Tenis | 98 | 83 | 15 | 15.3 |  | 50.0
+(10 filas)
+
+canal | medio | intentos | aprobados | rechazados | pendientes | pct_rechazo | usd_pendiente
+app | credito | 506 | 457 | 49 | 0 | 9.7 | 
+app | debito | 271 | 269 | 2 | 0 | 0.7 | 
+app | transferencia | 240 | 231 | 1 | 8 | 0.4 | 342.81
+boleteria | efectivo | 385 | 385 | 0 | 0 | 0.0 | 
+web | credito | 462 | 417 | 45 | 0 | 9.7 | 
+web | debito | 308 | 308 | 0 | 0 | 0.0 | 
+web | transferencia | 226 | 213 | 0 | 13 | 0.0 | 1242.97
+(7 filas)
+
+club | moneda | unidades_merch | ingreso_merch | personas_tour | ingreso_tours | pct_compras_ticket_con_merch
+Racing Caribe | COP | 129 | 9915000.00 | 19 | 760000.00 | 12.5
+Alianza del Norte FC | COP | 91 | 8405000.00 | 14 | 560000.00 | 16.4
+Titanes de Barranquilla | COP | 50 | 4240000.00 | 17 | 425000.00 | 14.3
+Llaneros del Meta | COP | 36 | 2985000.00 | 18 | 720000.00 | 14.8
+Open de Bogota | COP | 42 | 2320000.00 |  |  | 17.2
+Atletico Sierra | MXN | 151 | 108100.00 | 15 | 3750.00 | 17.1
+Santos del Desierto | MXN | 100 | 81750.00 | 19 | 4750.00 | 19.8
+Halcones de Jalisco | MXN | 43 | 27600.00 | 19 | 2850.00 | 18.3
+Abierto de Monterrey | MXN | 29 | 12350.00 |  |  | 10.3
+(9 filas)
+
+disciplina | minutos_antes_inicio | puerta | ingresos | ingresos_por_evento
+Futbol | 45 | P1 | 413 | 12.9
+Futbol | 30 | P1 | 397 | 12.4
+Futbol | 60 | P1 | 317 | 9.9
+Tenis | 45 | P1 | 46 | 9.2
+Futbol | 75 | P1 | 291 | 9.1
+Tenis | 30 | P1 | 39 | 7.8
+Futbol | 90 | P1 | 231 | 7.7
+Tenis | 60 | P1 | 38 | 7.6
+Futbol | 45 | P2 | 197 | 6.4
+Basquet | 45 | P1 | 66 | 6.0
+(10 filas)

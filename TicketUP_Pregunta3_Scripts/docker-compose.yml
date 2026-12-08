@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16
+    container_name: ticketup_db
+    environment:
+      POSTGRES_DB: ticketup
+      POSTGRES_USER: ticketup
+      POSTGRES_PASSWORD: ticketup
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./datos:/datos
+      - ./sql:/sql
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

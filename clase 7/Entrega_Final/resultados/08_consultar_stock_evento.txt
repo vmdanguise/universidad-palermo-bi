@@ -1,0 +1,6 @@
+===== 08_consultar_stock_evento.sql
+modalidad | capacidad | bloqueadas | reservadas | confirmadas | disponibles
+NO NUMERADAS | 100 | 6 | 10 | 60 | 24
+NUMERADAS | 10 | 1 | 1 | 2 | 6
+TOTAL | 110 | 7 | 11 | 62 | 30
+(3 filas)

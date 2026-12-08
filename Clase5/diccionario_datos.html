@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>TicketUP – Diccionario de datos</title>
+<style>
+  :root { --azul: #1F4E79; --azul2: #2E75B6; --gris: #f4f6f9; --borde: #d6dce5; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 13px; color: #222; margin: 0; background: #fff; }
+  header { background: var(--azul); color: #fff; padding: 22px 32px; }
+  header h1 { margin: 0 0 4px; font-size: 24px; }
+  header p { margin: 0; opacity: .85; }
+  main { padding: 20px 32px 40px; max-width: 1500px; }
+  h2 { color: var(--azul); border-bottom: 2px solid var(--azul2); padding-bottom: 4px; margin-top: 34px; }
+  h3 { color: var(--azul2); margin-bottom: 6px; }
+  nav a { margin-right: 14px; color: var(--azul2); text-decoration: none; font-weight: 600; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 18px; }
+  th { background: var(--azul); color: #fff; text-align: left; padding: 7px 9px; position: sticky; top: 0; z-index: 1; }
+  td { border-bottom: 1px solid var(--borde); padding: 5px 9px; vertical-align: top; }
+  tbody tr:nth-child(even) { background: var(--gris); }
+  tr.nueva td { border-top: 2px solid var(--azul2); }
+  td.tabla { font-weight: 600; color: var(--azul); white-space: nowrap; }
+  td.campo { font-family: Consolas, monospace; white-space: nowrap; }
+  td.tipo { font-family: Consolas, monospace; color: #555; white-space: nowrap; }
+  td.num, td.card { text-align: center; }
+  .clave { display: inline-block; min-width: 34px; text-align: center; border-radius: 3px; padding: 1px 5px; font-weight: 700; font-size: 11px; }
+  .pk { background: #fde9a9; color: #7a5b00; }
+  .fk { background: #d6e9fb; color: #1F4E79; }
+  .uk { background: #e2f0d9; color: #375623; }
+  .barra { position: sticky; top: 0; background: #fff; padding: 10px 0; z-index: 2; display: flex; gap: 10px; align-items: center; }
+  .barra input { padding: 6px 10px; width: 340px; border: 1px solid var(--borde); border-radius: 4px; }
+  .barra button { padding: 6px 12px; border: 1px solid var(--azul2); background: #fff; color: var(--azul2); border-radius: 4px; cursor: pointer; }
+  .nota { background: #eef5fc; border-left: 4px solid var(--azul2); padding: 8px 12px; margin: 10px 0; }
+  .leyenda span { margin-right: 12px; }
+  @media print { .barra, nav { display: none; } th { position: static; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>TicketUP SA – Diccionario de datos</h1>
+  <p>TP Final · Business Intelligence &amp; Analytics · PostgreSQL 16 · Modelo operacional (esquema <b>oltp</b>) y analítico (esquema <b>dw</b>) · Generado el 24/11/2026</p>
+</header>
+<main>
+<nav>
+  <a href="#resumen">Resumen</a><a href="#oltp">Modelo operacional</a><a href="#dw">Modelo analítico</a>
+  <a href="#relaciones">Relaciones</a><a href="#reglas">Reglas de integridad</a><a href="#vistas">Vistas y funciones</a>
+</nav>
+
+<div class="nota">
+  Columnas del diccionario: <b>Tabla | Campo | Descripción | Tipo | Clave | Regla</b>.
+  Tipo y clave se extraen del catálogo de PostgreSQL después de ejecutar los scripts de <code>Clase6/sql</code>, por lo que coinciden con el DDL.
+  <span class="leyenda"><br><span><span class="clave pk">PK</span> clave primaria</span>
+  <span><span class="clave fk">FK</span> clave foránea</span><span><span class="clave uk">UK</span> clave única / natural</span>
+  <span><b>-</b> atributo o medida</span></span>
+</div>
+
+<h2 id="resumen">1. Resumen de tablas</h2>
+<h3>Modelo operacional – esquema oltp (121 campos)</h3>
+<table><thead><tr><th>Tabla</th><th>Significado de negocio</th><th>Campos</th></tr></thead><tbody>
+<tr><td class="tabla"><a href="#" data-filtro="pais">pais</a></td><td>Países donde opera TicketUP y su moneda.</td><td class="num">4</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="tipo_cambio">tipo_cambio</a></td><td>Cotización mensual de cada moneda contra el dólar, para convertir montos a USD.</td><td class="num">4</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="disciplina">disciplina</a></td><td>Tipo de evento deportivo (fútbol, básquet, tenis).</td><td class="num">3</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="organizacion">organizacion</a></td><td>Clubes y torneos: clientes de TicketUP y rivales que solo aparecen como visitantes.</td><td class="num">6</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="recinto">recinto</a></td><td>Estadio, arena o complejo donde se juega un evento.</td><td class="num">5</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="tribuna">tribuna</a></td><td>Tribuna dentro de un recinto (grandstand del CSV).</td><td class="num">3</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="sector">sector</a></td><td>Localidad dentro de una tribuna; puede ser numerada o de ubicación libre.</td><td class="num">4</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="asiento">asiento</a></td><td>Butaca física de un sector numerado.</td><td class="num">4</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="temporada">temporada</a></td><td>Temporada o semestre deportivo que agrupa eventos.</td><td class="num">6</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="evento">evento</a></td><td>Partido, jornada o final que se vende con TicketUP.</td><td class="num">12</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="evento_sector">evento_sector</a></td><td>Localidad habilitada para un evento: precio y cupo (stock inicial).</td><td class="num">4</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="usuario">usuario</a></td><td>Comprador registrado en la plataforma (0 = venta anónima de boletería).</td><td class="num">9</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="compra">compra</a></td><td>Transacción de compra: agrupa tickets y productos de un mismo pago.</td><td class="num">5</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="pago">pago</a></td><td>Intento de cobro de una compra (puede haber rechazos y reintentos).</td><td class="num">6</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="tipo_ticket">tipo_ticket</a></td><td>Catálogo de tipos de entrada del CSV (type).</td><td class="num">5</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="ticket">ticket</a></td><td>Entrada electrónica individual identificada por su código QR.</td><td class="num">9</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="ticket_escaneado">ticket_escaneado</a></td><td>Lectura del QR en la puerta del recinto.</td><td class="num">7</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="relocalizacion">relocalizacion</a></td><td>Historial de cambios de asiento de un ticket.</td><td class="num">6</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="producto">producto</a></td><td>Merchandising y tours de estadio que vende cada club.</td><td class="num">6</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="compra_producto">compra_producto</a></td><td>Línea de producto dentro de una compra.</td><td class="num">4</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="objetivo_venta">objetivo_venta</a></td><td>Meta mensual de tickets y monto por club, cargada por los analistas.</td><td class="num">9</td></tr>
+</tbody></table>
+<h3>Modelo analítico – esquema dw, constelación (111 campos)</h3>
+<table><thead><tr><th>Tabla</th><th>Significado de negocio / grano</th><th>Campos</th></tr></thead><tbody>
+<tr><td class="tabla"><a href="#" data-filtro="dim_fecha">dim_fecha</a></td><td>Dimensión calendario diaria (rol fecha de evento y fecha de compra).</td><td class="num">13</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="dim_mes">dim_mes</a></td><td>Dimensión reducida de dim_fecha a nivel mes; conformada por mes_key.</td><td class="num">7</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="dim_organizacion">dim_organizacion</a></td><td>Club / torneo con país, moneda y disciplina desnormalizados.</td><td class="num">8</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="dim_evento">dim_evento</a></td><td>Evento con organizador, rival, temporada y recinto desnormalizados.</td><td class="num">13</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="dim_ubicacion">dim_ubicacion</a></td><td>Sector del recinto con tribuna y categoría de precio.</td><td class="num">7</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="dim_cliente">dim_cliente</a></td><td>Comprador con atributos de segmentación.</td><td class="num">7</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="dim_tipo_ticket">dim_tipo_ticket</a></td><td>Tipo de entrada y sus banderas de negocio.</td><td class="num">6</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="dim_canal">dim_canal</a></td><td>Canal de venta y su agrupación.</td><td class="num">3</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="dim_producto">dim_producto</a></td><td>Producto de merchandising o tour.</td><td class="num">4</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="fact_ticket">fact_ticket</a></td><td>Hecho transaccional. Grano: 1 ticket vigente (venta + asistencia).</td><td class="num">16</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="fact_evento">fact_evento</a></td><td>Snapshot por evento. Grano: 1 evento (capacidad, ocupación, recaudación).</td><td class="num">12</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="fact_venta_producto">fact_venta_producto</a></td><td>Hecho transaccional. Grano: 1 producto dentro de una compra pagada.</td><td class="num">9</td></tr>
+<tr><td class="tabla"><a href="#" data-filtro="fact_objetivo_venta">fact_objetivo_venta</a></td><td>Hecho de metas. Grano: 1 club × 1 mes.</td><td class="num">6</td></tr>
+</tbody></table>
+
+<div class="barra">
+  <input id="buscar" type="search" placeholder="Filtrar por tabla, campo, descripción o regla...">
+  <button id="limpiar">Mostrar todo</button>
+</div>
+
+<h2 id="oltp">2. Modelo operacional (OLTP)</h2>
+<table class="dic"><thead><tr><th>Tabla</th><th>Campo</th><th>Descripción</th><th>Tipo</th><th>Clave</th><th>Regla</th></tr></thead><tbody>
+<tr class="nueva" data-tabla="pais"><td class="tabla">pais</td><td class="campo">country_code</td><td>Código ISO-3 del país (CSV country_code)</td><td class="tipo">CHAR(3)</td><td><span class="clave pk">PK</span></td><td>COL, MEX</td></tr>
+<tr data-tabla="pais"><td class="tabla">pais</td><td class="campo">country_name</td><td>Nombre del país (CSV)</td><td class="tipo">VARCHAR(60)</td><td><span class="clave uk">UK</span></td><td>Único</td></tr>
+<tr data-tabla="pais"><td class="tabla">pais</td><td class="campo">descripcion</td><td>Descripción de la operación en el país</td><td class="tipo">VARCHAR(200)</td><td><span class="clave ">-</span></td><td>Opcional</td></tr>
+<tr data-tabla="pais"><td class="tabla">pais</td><td class="campo">moneda</td><td>Moneda local ISO 4217</td><td class="tipo">CHAR(3)</td><td><span class="clave ">-</span></td><td>COP, MXN</td></tr>
+<tr class="nueva" data-tabla="tipo_cambio"><td class="tabla">tipo_cambio</td><td class="campo">moneda</td><td>Moneda cotizada</td><td class="tipo">CHAR(3)</td><td><span class="clave pk">PK</span></td><td>ISO 4217</td></tr>
+<tr data-tabla="tipo_cambio"><td class="tabla">tipo_cambio</td><td class="campo">anio</td><td>Año de la cotización</td><td class="tipo">SMALLINT</td><td><span class="clave pk">PK</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="tipo_cambio"><td class="tabla">tipo_cambio</td><td class="campo">mes</td><td>Mes de la cotización</td><td class="tipo">SMALLINT</td><td><span class="clave pk">PK</span></td><td>Entre 1 y 12</td></tr>
+<tr data-tabla="tipo_cambio"><td class="tabla">tipo_cambio</td><td class="campo">unidades_por_usd</td><td>Unidades de moneda local por 1 USD</td><td class="tipo">NUMERIC(12,4)</td><td><span class="clave ">-</span></td><td>&gt; 0</td></tr>
+<tr class="nueva" data-tabla="disciplina"><td class="tabla">disciplina</td><td class="campo">disciplina_code</td><td>Código de la disciplina</td><td class="tipo">VARCHAR(10)</td><td><span class="clave pk">PK</span></td><td>FUTBOL, BASQUET, TENIS</td></tr>
+<tr data-tabla="disciplina"><td class="tabla">disciplina</td><td class="campo">nombre</td><td>Nombre visible de la disciplina</td><td class="tipo">VARCHAR(30)</td><td><span class="clave uk">UK</span></td><td>Único</td></tr>
+<tr data-tabla="disciplina"><td class="tabla">disciplina</td><td class="campo">es_por_equipos</td><td>Indica si hay club rival</td><td class="tipo">BOOLEAN</td><td><span class="clave ">-</span></td><td>Tenis = false</td></tr>
+<tr class="nueva" data-tabla="organizacion"><td class="tabla">organizacion</td><td class="campo">sport_organization_code</td><td>Código del club o torneo (CSV)</td><td class="tipo">VARCHAR(10)</td><td><span class="clave pk">PK</span></td><td>Único; RCA, ATS, SAN...</td></tr>
+<tr data-tabla="organizacion"><td class="tabla">organizacion</td><td class="campo">nombre</td><td>Nombre del club o torneo</td><td class="tipo">VARCHAR(80)</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="organizacion"><td class="tabla">organizacion</td><td class="campo">ciudad</td><td>Ciudad sede</td><td class="tipo">VARCHAR(60)</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="organizacion"><td class="tabla">organizacion</td><td class="campo">country_code</td><td>País de la organización</td><td class="tipo">CHAR(3)</td><td><span class="clave fk">FK</span></td><td>Relación con pais(country_code); Define la moneda de sus precios</td></tr>
+<tr data-tabla="organizacion"><td class="tabla">organizacion</td><td class="campo">disciplina_code</td><td>Disciplina que practica</td><td class="tipo">VARCHAR(10)</td><td><span class="clave fk">FK</span></td><td>Relación con disciplina(disciplina_code); Obligatorio</td></tr>
+<tr data-tabla="organizacion"><td class="tabla">organizacion</td><td class="campo">es_cliente</td><td>true si vende con TicketUP; false si solo es rival</td><td class="tipo">BOOLEAN</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr class="nueva" data-tabla="recinto"><td class="tabla">recinto</td><td class="campo">recinto_id</td><td>Identificador del recinto</td><td class="tipo">SERIAL</td><td><span class="clave pk">PK</span></td><td>Autonumérico</td></tr>
+<tr data-tabla="recinto"><td class="tabla">recinto</td><td class="campo">nombre</td><td>Nombre del recinto</td><td class="tipo">VARCHAR(80)</td><td><span class="clave ">-</span></td><td>Único por organización</td></tr>
+<tr data-tabla="recinto"><td class="tabla">recinto</td><td class="campo">ciudad</td><td>Ciudad del recinto</td><td class="tipo">VARCHAR(60)</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="recinto"><td class="tabla">recinto</td><td class="campo">capacidad_total</td><td>Aforo total del recinto</td><td class="tipo">INT</td><td><span class="clave ">-</span></td><td>&gt; 0</td></tr>
+<tr data-tabla="recinto"><td class="tabla">recinto</td><td class="campo">organizacion_code</td><td>Organización que administra el recinto</td><td class="tipo">VARCHAR(10)</td><td><span class="clave fk">FK</span></td><td>Relación con organizacion(sport_organization_code); Obligatorio</td></tr>
+<tr class="nueva" data-tabla="tribuna"><td class="tabla">tribuna</td><td class="campo">tribuna_id</td><td>Identificador de la tribuna</td><td class="tipo">SERIAL</td><td><span class="clave pk">PK</span></td><td>Autonumérico</td></tr>
+<tr data-tabla="tribuna"><td class="tabla">tribuna</td><td class="campo">grandstand</td><td>Nombre de la tribuna (CSV grandstand)</td><td class="tipo">VARCHAR(60)</td><td><span class="clave ">-</span></td><td>Único por recinto</td></tr>
+<tr data-tabla="tribuna"><td class="tabla">tribuna</td><td class="campo">recinto_id</td><td>Recinto al que pertenece</td><td class="tipo">INT</td><td><span class="clave fk">FK</span></td><td>Relación con recinto(recinto_id); Obligatorio</td></tr>
+<tr class="nueva" data-tabla="sector"><td class="tabla">sector</td><td class="campo">sector_id</td><td>Identificador del sector</td><td class="tipo">SERIAL</td><td><span class="clave pk">PK</span></td><td>Autonumérico</td></tr>
+<tr data-tabla="sector"><td class="tabla">sector</td><td class="campo">sector</td><td>Nombre del sector (CSV sector)</td><td class="tipo">VARCHAR(60)</td><td><span class="clave ">-</span></td><td>Único por tribuna</td></tr>
+<tr data-tabla="sector"><td class="tabla">sector</td><td class="campo">es_numerado</td><td>true si tiene asientos asignados</td><td class="tipo">BOOLEAN</td><td><span class="clave ">-</span></td><td>Si es true, el ticket debe tener asiento</td></tr>
+<tr data-tabla="sector"><td class="tabla">sector</td><td class="campo">tribuna_id</td><td>Tribuna a la que pertenece</td><td class="tipo">INT</td><td><span class="clave fk">FK</span></td><td>Relación con tribuna(tribuna_id); Obligatorio</td></tr>
+<tr class="nueva" data-tabla="asiento"><td class="tabla">asiento</td><td class="campo">asiento_id</td><td>Identificador del asiento</td><td class="tipo">SERIAL</td><td><span class="clave pk">PK</span></td><td>Autonumérico</td></tr>
+<tr data-tabla="asiento"><td class="tabla">asiento</td><td class="campo">fila</td><td>Fila de la butaca</td><td class="tipo">VARCHAR(5)</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="asiento"><td class="tabla">asiento</td><td class="campo">numero</td><td>Número de butaca en la fila</td><td class="tipo">INT</td><td><span class="clave ">-</span></td><td>&gt; 0; (sector, fila, número) único</td></tr>
+<tr data-tabla="asiento"><td class="tabla">asiento</td><td class="campo">sector_id</td><td>Sector numerado que contiene el asiento</td><td class="tipo">INT</td><td><span class="clave fk">FK</span></td><td>Relación con sector(sector_id); Obligatorio</td></tr>
+<tr class="nueva" data-tabla="temporada"><td class="tabla">temporada</td><td class="campo">temporada_id</td><td>Identificador de la temporada</td><td class="tipo">SMALLSERIAL</td><td><span class="clave pk">PK</span></td><td>Autonumérico</td></tr>
+<tr data-tabla="temporada"><td class="tabla">temporada</td><td class="campo">codigo</td><td>Código de la temporada</td><td class="tipo">VARCHAR(10)</td><td><span class="clave uk">UK</span></td><td>Único; ej. 2024-II</td></tr>
+<tr data-tabla="temporada"><td class="tabla">temporada</td><td class="campo">anio</td><td>Año de la temporada</td><td class="tipo">SMALLINT</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="temporada"><td class="tabla">temporada</td><td class="campo">semestre</td><td>Semestre</td><td class="tipo">SMALLINT</td><td><span class="clave ">-</span></td><td>1 o 2</td></tr>
+<tr data-tabla="temporada"><td class="tabla">temporada</td><td class="campo">fecha_desde</td><td>Inicio de la temporada</td><td class="tipo">DATE</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="temporada"><td class="tabla">temporada</td><td class="campo">fecha_hasta</td><td>Fin de la temporada</td><td class="tipo">DATE</td><td><span class="clave ">-</span></td><td>&gt;= fecha_desde</td></tr>
+<tr class="nueva" data-tabla="evento"><td class="tabla">evento</td><td class="campo">event_code</td><td>Código del evento (CSV event_code)</td><td class="tipo">VARCHAR(40)</td><td><span class="clave pk">PK</span></td><td>Único</td></tr>
+<tr data-tabla="evento"><td class="tabla">evento</td><td class="campo">event_type</td><td>Tipo de evento del CSV</td><td class="tipo">VARCHAR(20)</td><td><span class="clave ">-</span></td><td>Default &#x27;EVENT&#x27;</td></tr>
+<tr data-tabla="evento"><td class="tabla">evento</td><td class="campo">disciplina_code</td><td>Tipo de evento deportivo</td><td class="tipo">VARCHAR(10)</td><td><span class="clave fk">FK</span></td><td>Relación con disciplina(disciplina_code); Filtro &#x27;tipo de evento&#x27; del tablero</td></tr>
+<tr data-tabla="evento"><td class="tabla">evento</td><td class="campo">nombre</td><td>Nombre comercial del evento</td><td class="tipo">VARCHAR(120)</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="evento"><td class="tabla">evento</td><td class="campo">fecha_hora</td><td>Fecha y hora de inicio</td><td class="tipo">TIMESTAMP</td><td><span class="clave ">-</span></td><td>Define la ventana de ingreso del QR</td></tr>
+<tr data-tabla="evento"><td class="tabla">evento</td><td class="campo">estado</td><td>Estado del evento</td><td class="tipo">VARCHAR(12)</td><td><span class="clave ">-</span></td><td>programado, finalizado, suspendido</td></tr>
+<tr data-tabla="evento"><td class="tabla">evento</td><td class="campo">rama</td><td>Rama del torneo</td><td class="tipo">VARCHAR(10)</td><td><span class="clave ">-</span></td><td>GENERAL, FEMENINO</td></tr>
+<tr data-tabla="evento"><td class="tabla">evento</td><td class="campo">es_clasico</td><td>Clásico o final con precio diferencial</td><td class="tipo">BOOLEAN</td><td><span class="clave ">-</span></td><td>Default false</td></tr>
+<tr data-tabla="evento"><td class="tabla">evento</td><td class="campo">temporada_id</td><td>Temporada a la que pertenece</td><td class="tipo">SMALLINT</td><td><span class="clave fk">FK</span></td><td>Relación con temporada(temporada_id); Obligatorio</td></tr>
+<tr data-tabla="evento"><td class="tabla">evento</td><td class="campo">recinto_id</td><td>Recinto donde se juega</td><td class="tipo">INT</td><td><span class="clave fk">FK</span></td><td>Relación con recinto(recinto_id); Obligatorio</td></tr>
+<tr data-tabla="evento"><td class="tabla">evento</td><td class="campo">organizacion_code</td><td>Club o torneo organizador (local)</td><td class="tipo">VARCHAR(10)</td><td><span class="clave fk">FK</span></td><td>Relación con organizacion(sport_organization_code); Obligatorio</td></tr>
+<tr data-tabla="evento"><td class="tabla">evento</td><td class="campo">rival_code</td><td>Club visitante</td><td class="tipo">VARCHAR(10)</td><td><span class="clave fk">FK</span></td><td>Relación con organizacion(sport_organization_code); NULL en tenis; distinto del organizador</td></tr>
+<tr class="nueva" data-tabla="evento_sector"><td class="tabla">evento_sector</td><td class="campo">event_code</td><td>Evento</td><td class="tipo">VARCHAR(40)</td><td><span class="clave pk">PK/FK</span></td><td>Relación con evento(event_code); PK compuesta (evento, sector)</td></tr>
+<tr data-tabla="evento_sector"><td class="tabla">evento_sector</td><td class="campo">sector_id</td><td>Localidad habilitada</td><td class="tipo">INT</td><td><span class="clave pk">PK/FK</span></td><td>Relación con sector(sector_id); PK compuesta (evento, sector)</td></tr>
+<tr data-tabla="evento_sector"><td class="tabla">evento_sector</td><td class="campo">precio</td><td>Precio de lista de la localidad</td><td class="tipo">NUMERIC(12,2)</td><td><span class="clave ">-</span></td><td>&gt;= 0; moneda del país del organizador</td></tr>
+<tr data-tabla="evento_sector"><td class="tabla">evento_sector</td><td class="campo">capacidad</td><td>Cupo vendible de la localidad</td><td class="tipo">INT</td><td><span class="clave ">-</span></td><td>&gt; 0; disponibles = capacidad - tickets no anulados</td></tr>
+<tr class="nueva" data-tabla="usuario"><td class="tabla">usuario</td><td class="campo">dim_user</td><td>Identificador del usuario (CSV dim_user)</td><td class="tipo">INT</td><td><span class="clave pk">PK</span></td><td>Único; 0 = anónimo</td></tr>
+<tr data-tabla="usuario"><td class="tabla">usuario</td><td class="campo">nombre</td><td>Nombre</td><td class="tipo">VARCHAR(60)</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="usuario"><td class="tabla">usuario</td><td class="campo">apellido</td><td>Apellido</td><td class="tipo">VARCHAR(60)</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="usuario"><td class="tabla">usuario</td><td class="campo">documento</td><td>Documento de identidad</td><td class="tipo">VARCHAR(20)</td><td><span class="clave uk">UK</span></td><td>Único; obligatorio si no es anónimo; Admite NULL</td></tr>
+<tr data-tabla="usuario"><td class="tabla">usuario</td><td class="campo">email</td><td>Correo electrónico</td><td class="tipo">VARCHAR(120)</td><td><span class="clave uk">UK</span></td><td>Único; obligatorio si no es anónimo; Admite NULL</td></tr>
+<tr data-tabla="usuario"><td class="tabla">usuario</td><td class="campo">fecha_nacimiento</td><td>Fecha de nacimiento</td><td class="tipo">DATE</td><td><span class="clave ">-</span></td><td>Opcional; base del rango etario</td></tr>
+<tr data-tabla="usuario"><td class="tabla">usuario</td><td class="campo">country_code</td><td>País de residencia</td><td class="tipo">CHAR(3)</td><td><span class="clave fk">FK</span></td><td>Relación con pais(country_code); Opcional</td></tr>
+<tr data-tabla="usuario"><td class="tabla">usuario</td><td class="campo">fecha_alta</td><td>Fecha de registro en la plataforma</td><td class="tipo">DATE</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="usuario"><td class="tabla">usuario</td><td class="campo">es_anonimo</td><td>true para la venta sin usuario</td><td class="tipo">BOOLEAN</td><td><span class="clave ">-</span></td><td>Default false</td></tr>
+<tr class="nueva" data-tabla="compra"><td class="tabla">compra</td><td class="campo">purchase_reference</td><td>Referencia de la compra (CSV purchase_reference)</td><td class="tipo">UUID</td><td><span class="clave pk">PK</span></td><td>Único</td></tr>
+<tr data-tabla="compra"><td class="tabla">compra</td><td class="campo">dim_user</td><td>Usuario que compra</td><td class="tipo">INT</td><td><span class="clave fk">FK</span></td><td>Relación con usuario(dim_user); Obligatorio (0 si es boletería)</td></tr>
+<tr data-tabla="compra"><td class="tabla">compra</td><td class="campo">fecha_compra</td><td>Fecha y hora de la compra</td><td class="tipo">TIMESTAMP</td><td><span class="clave ">-</span></td><td>Mes de referencia para objetivos y tipo de cambio</td></tr>
+<tr data-tabla="compra"><td class="tabla">compra</td><td class="campo">monto_total</td><td>Importe total de tickets + productos</td><td class="tipo">NUMERIC(12,2)</td><td><span class="clave ">-</span></td><td>&gt;= 0; 0 = sin cargo</td></tr>
+<tr data-tabla="compra"><td class="tabla">compra</td><td class="campo">canal</td><td>Canal de venta</td><td class="tipo">VARCHAR(12)</td><td><span class="clave ">-</span></td><td>web, app, boleteria, cortesia, carga_lote</td></tr>
+<tr class="nueva" data-tabla="pago"><td class="tabla">pago</td><td class="campo">pago_id</td><td>Identificador del intento de pago</td><td class="tipo">SERIAL</td><td><span class="clave pk">PK</span></td><td>Autonumérico</td></tr>
+<tr data-tabla="pago"><td class="tabla">pago</td><td class="campo">purchase_reference</td><td>Compra que se cobra</td><td class="tipo">UUID</td><td><span class="clave fk">FK</span></td><td>Relación con compra(purchase_reference); Una compra puede tener varios intentos</td></tr>
+<tr data-tabla="pago"><td class="tabla">pago</td><td class="campo">monto</td><td>Importe del intento</td><td class="tipo">NUMERIC(12,2)</td><td><span class="clave ">-</span></td><td>&gt; 0</td></tr>
+<tr data-tabla="pago"><td class="tabla">pago</td><td class="campo">medio</td><td>Medio de pago</td><td class="tipo">VARCHAR(15)</td><td><span class="clave ">-</span></td><td>credito, debito, efectivo, transferencia</td></tr>
+<tr data-tabla="pago"><td class="tabla">pago</td><td class="campo">estado</td><td>Resultado del cobro</td><td class="tipo">VARCHAR(10)</td><td><span class="clave ">-</span></td><td>aprobado, rechazado, pendiente; compra PAGADA si Σaprobado &gt;= monto_total</td></tr>
+<tr data-tabla="pago"><td class="tabla">pago</td><td class="campo">fecha_pago</td><td>Fecha y hora del intento</td><td class="tipo">TIMESTAMP</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr class="nueva" data-tabla="tipo_ticket"><td class="tabla">tipo_ticket</td><td class="campo">type</td><td>Tipo de entrada (CSV type)</td><td class="tipo">VARCHAR(30)</td><td><span class="clave pk">PK</span></td><td>TICKET, SUBSCRIPTION, EVENT_COURTESY, SUBSCRIPTION_COURTESY, OTHERS</td></tr>
+<tr data-tabla="tipo_ticket"><td class="tabla">tipo_ticket</td><td class="campo">descripcion</td><td>Descripción del tipo</td><td class="tipo">VARCHAR(120)</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="tipo_ticket"><td class="tabla">tipo_ticket</td><td class="campo">es_cortesia</td><td>Entrada sin cargo por invitación</td><td class="tipo">BOOLEAN</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="tipo_ticket"><td class="tabla">tipo_ticket</td><td class="campo">es_abono</td><td>Entrada emitida por abono de temporada</td><td class="tipo">BOOLEAN</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="tipo_ticket"><td class="tabla">tipo_ticket</td><td class="campo">genera_ingreso</td><td>Cuenta como ticket vendido</td><td class="tipo">BOOLEAN</td><td><span class="clave ">-</span></td><td>true solo TICKET y SUBSCRIPTION</td></tr>
+<tr class="nueva" data-tabla="ticket"><td class="tabla">ticket</td><td class="campo">ticket_id</td><td>Código QR del ticket (CSV)</td><td class="tipo">CHAR(24)</td><td><span class="clave pk">PK</span></td><td>Único; 24 caracteres</td></tr>
+<tr data-tabla="ticket"><td class="tabla">ticket</td><td class="campo">purchase_reference</td><td>Compra que lo emitió</td><td class="tipo">UUID</td><td><span class="clave fk">FK</span></td><td>Relación con compra(purchase_reference); Obligatorio</td></tr>
+<tr data-tabla="ticket"><td class="tabla">ticket</td><td class="campo">type</td><td>Tipo de entrada</td><td class="tipo">VARCHAR(30)</td><td><span class="clave fk">FK</span></td><td>Relación con tipo_ticket(type); Obligatorio</td></tr>
+<tr data-tabla="ticket"><td class="tabla">ticket</td><td class="campo">event_code</td><td>Evento al que da acceso</td><td class="tipo">VARCHAR(40)</td><td><span class="clave fk">FK</span></td><td>Relación con evento_sector(event_code); FK compuesta (evento, sector) → evento_sector</td></tr>
+<tr data-tabla="ticket"><td class="tabla">ticket</td><td class="campo">sector_id</td><td>Localidad del ticket</td><td class="tipo">INT</td><td><span class="clave fk">FK</span></td><td>Relación con evento_sector(sector_id); Debe estar habilitada para el evento</td></tr>
+<tr data-tabla="ticket"><td class="tabla">ticket</td><td class="campo">asiento_id</td><td>Asiento vigente (después de relocalizaciones)</td><td class="tipo">INT</td><td><span class="clave fk">FK</span></td><td>Relación con asiento(asiento_id); NULL en sectores no numerados; un ticket vigente por (evento, asiento)</td></tr>
+<tr data-tabla="ticket"><td class="tabla">ticket</td><td class="campo">mean_price</td><td>Precio pagado (CSV mean_price)</td><td class="tipo">NUMERIC(12,2)</td><td><span class="clave ">-</span></td><td>&gt;= 0; moneda local; 0 en cortesías</td></tr>
+<tr data-tabla="ticket"><td class="tabla">ticket</td><td class="campo">estado</td><td>Estado del ticket</td><td class="tipo">VARCHAR(10)</td><td><span class="clave ">-</span></td><td>activo, usado, anulado; anulado libera stock</td></tr>
+<tr data-tabla="ticket"><td class="tabla">ticket</td><td class="campo">updated_at</td><td>Última modificación (CSV updated_at)</td><td class="tipo">TIMESTAMP</td><td><span class="clave ">-</span></td><td>Obligatorio; base de la carga incremental</td></tr>
+<tr class="nueva" data-tabla="ticket_escaneado"><td class="tabla">ticket_escaneado</td><td class="campo">escaneo_id</td><td>Identificador de la lectura</td><td class="tipo">BIGSERIAL</td><td><span class="clave pk">PK</span></td><td>Autonumérico</td></tr>
+<tr data-tabla="ticket_escaneado"><td class="tabla">ticket_escaneado</td><td class="campo">ticket_id</td><td>QR leído</td><td class="tipo">CHAR(24)</td><td><span class="clave fk">FK</span></td><td>Relación con ticket(ticket_id); Obligatorio</td></tr>
+<tr data-tabla="ticket_escaneado"><td class="tabla">ticket_escaneado</td><td class="campo">fila</td><td>Fila informada en la lectura</td><td class="tipo">VARCHAR(5)</td><td><span class="clave ">-</span></td><td>Opcional</td></tr>
+<tr data-tabla="ticket_escaneado"><td class="tabla">ticket_escaneado</td><td class="campo">numero_asiento</td><td>Número de asiento informado en la lectura</td><td class="tipo">INT</td><td><span class="clave ">-</span></td><td>Opcional</td></tr>
+<tr data-tabla="ticket_escaneado"><td class="tabla">ticket_escaneado</td><td class="campo">fecha_hora_escaneo</td><td>Momento de la lectura</td><td class="tipo">TIMESTAMP</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="ticket_escaneado"><td class="tabla">ticket_escaneado</td><td class="campo">puerta</td><td>Puerta de acceso</td><td class="tipo">VARCHAR(10)</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="ticket_escaneado"><td class="tabla">ticket_escaneado</td><td class="campo">resultado</td><td>Resultado de la validación</td><td class="tipo">VARCHAR(10)</td><td><span class="clave ">-</span></td><td>OK, rechazado, duplicado; un solo OK por ticket = asistencia</td></tr>
+<tr class="nueva" data-tabla="relocalizacion"><td class="tabla">relocalizacion</td><td class="campo">reloc_id</td><td>Identificador de la relocalización</td><td class="tipo">SERIAL</td><td><span class="clave pk">PK</span></td><td>Autonumérico</td></tr>
+<tr data-tabla="relocalizacion"><td class="tabla">relocalizacion</td><td class="campo">ticket_id</td><td>Ticket reubicado</td><td class="tipo">CHAR(24)</td><td><span class="clave fk">FK</span></td><td>Relación con ticket(ticket_id); Obligatorio</td></tr>
+<tr data-tabla="relocalizacion"><td class="tabla">relocalizacion</td><td class="campo">asiento_anterior</td><td>Asiento original</td><td class="tipo">INT</td><td><span class="clave fk">FK</span></td><td>Relación con asiento(asiento_id); Distinto de asiento_nuevo; Admite NULL</td></tr>
+<tr data-tabla="relocalizacion"><td class="tabla">relocalizacion</td><td class="campo">asiento_nuevo</td><td>Asiento asignado</td><td class="tipo">INT</td><td><span class="clave fk">FK</span></td><td>Relación con asiento(asiento_id); Debe estar libre en el evento</td></tr>
+<tr data-tabla="relocalizacion"><td class="tabla">relocalizacion</td><td class="campo">fecha</td><td>Fecha del cambio</td><td class="tipo">TIMESTAMP</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="relocalizacion"><td class="tabla">relocalizacion</td><td class="campo">motivo</td><td>Motivo del cambio</td><td class="tipo">VARCHAR(200)</td><td><span class="clave ">-</span></td><td>Opcional</td></tr>
+<tr class="nueva" data-tabla="producto"><td class="tabla">producto</td><td class="campo">producto_id</td><td>Identificador del producto</td><td class="tipo">SERIAL</td><td><span class="clave pk">PK</span></td><td>Autonumérico</td></tr>
+<tr data-tabla="producto"><td class="tabla">producto</td><td class="campo">organizacion_code</td><td>Club que vende el producto</td><td class="tipo">VARCHAR(10)</td><td><span class="clave fk">FK</span></td><td>Relación con organizacion(sport_organization_code); Obligatorio</td></tr>
+<tr data-tabla="producto"><td class="tabla">producto</td><td class="campo">tipo</td><td>Tipo de producto</td><td class="tipo">VARCHAR(15)</td><td><span class="clave ">-</span></td><td>MERCHANDISING, TOUR</td></tr>
+<tr data-tabla="producto"><td class="tabla">producto</td><td class="campo">nombre</td><td>Nombre del producto</td><td class="tipo">VARCHAR(80)</td><td><span class="clave ">-</span></td><td>Único por club</td></tr>
+<tr data-tabla="producto"><td class="tabla">producto</td><td class="campo">precio_lista</td><td>Precio de lista</td><td class="tipo">NUMERIC(12,2)</td><td><span class="clave ">-</span></td><td>&gt;= 0; moneda del club</td></tr>
+<tr data-tabla="producto"><td class="tabla">producto</td><td class="campo">activo</td><td>Disponible para la venta</td><td class="tipo">BOOLEAN</td><td><span class="clave ">-</span></td><td>Default true</td></tr>
+<tr class="nueva" data-tabla="compra_producto"><td class="tabla">compra_producto</td><td class="campo">purchase_reference</td><td>Compra</td><td class="tipo">UUID</td><td><span class="clave pk">PK/FK</span></td><td>Relación con compra(purchase_reference); PK compuesta (compra, producto)</td></tr>
+<tr data-tabla="compra_producto"><td class="tabla">compra_producto</td><td class="campo">producto_id</td><td>Producto comprado</td><td class="tipo">INT</td><td><span class="clave pk">PK/FK</span></td><td>Relación con producto(producto_id); PK compuesta (compra, producto)</td></tr>
+<tr data-tabla="compra_producto"><td class="tabla">compra_producto</td><td class="campo">cantidad</td><td>Unidades (o personas en un tour)</td><td class="tipo">SMALLINT</td><td><span class="clave ">-</span></td><td>&gt; 0</td></tr>
+<tr data-tabla="compra_producto"><td class="tabla">compra_producto</td><td class="campo">precio_unitario</td><td>Precio cobrado por unidad</td><td class="tipo">NUMERIC(12,2)</td><td><span class="clave ">-</span></td><td>&gt;= 0</td></tr>
+<tr class="nueva" data-tabla="objetivo_venta"><td class="tabla">objetivo_venta</td><td class="campo">organizacion_code</td><td>Club al que se fija la meta</td><td class="tipo">VARCHAR(10)</td><td><span class="clave pk">PK/FK</span></td><td>Relación con organizacion(sport_organization_code); PK compuesta (club, año, mes)</td></tr>
+<tr data-tabla="objetivo_venta"><td class="tabla">objetivo_venta</td><td class="campo">anio</td><td>Año del objetivo</td><td class="tipo">SMALLINT</td><td><span class="clave pk">PK</span></td><td>PK compuesta</td></tr>
+<tr data-tabla="objetivo_venta"><td class="tabla">objetivo_venta</td><td class="campo">mes</td><td>Mes del objetivo</td><td class="tipo">SMALLINT</td><td><span class="clave pk">PK</span></td><td>Entre 1 y 12</td></tr>
+<tr data-tabla="objetivo_venta"><td class="tabla">objetivo_venta</td><td class="campo">tickets_objetivo</td><td>Tickets a vender en el mes</td><td class="tipo">INT</td><td><span class="clave ">-</span></td><td>&gt;= 0</td></tr>
+<tr data-tabla="objetivo_venta"><td class="tabla">objetivo_venta</td><td class="campo">monto_objetivo</td><td>Monto a vender en el mes</td><td class="tipo">NUMERIC(14,2)</td><td><span class="clave ">-</span></td><td>&gt;= 0; moneda del club</td></tr>
+<tr data-tabla="objetivo_venta"><td class="tabla">objetivo_venta</td><td class="campo">pct_cumplimiento_estimado</td><td>% de cumplimiento estimado por el analista</td><td class="tipo">NUMERIC(5,1)</td><td><span class="clave ">-</span></td><td>&gt;= 0; opcional; Admite NULL</td></tr>
+<tr data-tabla="objetivo_venta"><td class="tabla">objetivo_venta</td><td class="campo">registrado_por</td><td>Analista que cargó la meta</td><td class="tipo">VARCHAR(30)</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="objetivo_venta"><td class="tabla">objetivo_venta</td><td class="campo">fecha_registro</td><td>Fecha de carga</td><td class="tipo">TIMESTAMP</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="objetivo_venta"><td class="tabla">objetivo_venta</td><td class="campo">observaciones</td><td>Comentarios del analista</td><td class="tipo">VARCHAR(200)</td><td><span class="clave ">-</span></td><td>Opcional</td></tr>
+</tbody></table>
+
+<h2 id="dw">3. Modelo analítico (DW – constelación)</h2>
+<table class="dic"><thead><tr><th>Tabla</th><th>Campo</th><th>Descripción</th><th>Tipo</th><th>Clave</th><th>Regla</th></tr></thead><tbody>
+<tr class="nueva" data-tabla="dim_fecha"><td class="tabla">dim_fecha</td><td class="campo">fecha_key</td><td>Clave de fecha</td><td class="tipo">INT</td><td><span class="clave pk">PK</span></td><td>Formato AAAAMMDD</td></tr>
+<tr data-tabla="dim_fecha"><td class="tabla">dim_fecha</td><td class="campo">fecha</td><td>Fecha calendario</td><td class="tipo">DATE</td><td><span class="clave uk">UK</span></td><td>Único</td></tr>
+<tr data-tabla="dim_fecha"><td class="tabla">dim_fecha</td><td class="campo">anio</td><td>Año</td><td class="tipo">SMALLINT</td><td><span class="clave ">-</span></td><td>Jerarquía año &gt; semestre &gt; trimestre &gt; mes &gt; día</td></tr>
+<tr data-tabla="dim_fecha"><td class="tabla">dim_fecha</td><td class="campo">semestre</td><td>Semestre</td><td class="tipo">SMALLINT</td><td><span class="clave ">-</span></td><td>1 o 2</td></tr>
+<tr data-tabla="dim_fecha"><td class="tabla">dim_fecha</td><td class="campo">trimestre</td><td>Trimestre</td><td class="tipo">SMALLINT</td><td><span class="clave ">-</span></td><td>Entre 1 y 4</td></tr>
+<tr data-tabla="dim_fecha"><td class="tabla">dim_fecha</td><td class="campo">mes</td><td>Número de mes</td><td class="tipo">SMALLINT</td><td><span class="clave ">-</span></td><td>Entre 1 y 12</td></tr>
+<tr data-tabla="dim_fecha"><td class="tabla">dim_fecha</td><td class="campo">nombre_mes</td><td>Nombre del mes en español</td><td class="tipo">VARCHAR(12)</td><td><span class="clave ">-</span></td><td>Ordenar por mes</td></tr>
+<tr data-tabla="dim_fecha"><td class="tabla">dim_fecha</td><td class="campo">anio_mes</td><td>Año-mes (AAAA-MM)</td><td class="tipo">CHAR(7)</td><td><span class="clave ">-</span></td><td>Atributo conformado con dim_mes</td></tr>
+<tr data-tabla="dim_fecha"><td class="tabla">dim_fecha</td><td class="campo">mes_key</td><td>Clave del mes (AAAAMM)</td><td class="tipo">INT</td><td><span class="clave ">-</span></td><td>Une dim_fecha con dim_mes</td></tr>
+<tr data-tabla="dim_fecha"><td class="tabla">dim_fecha</td><td class="campo">dia</td><td>Día del mes</td><td class="tipo">SMALLINT</td><td><span class="clave ">-</span></td><td>Entre 1 y 31</td></tr>
+<tr data-tabla="dim_fecha"><td class="tabla">dim_fecha</td><td class="campo">dia_semana</td><td>Día de la semana ISO</td><td class="tipo">SMALLINT</td><td><span class="clave ">-</span></td><td>1 = lunes ... 7 = domingo</td></tr>
+<tr data-tabla="dim_fecha"><td class="tabla">dim_fecha</td><td class="campo">nombre_dia</td><td>Nombre del día</td><td class="tipo">VARCHAR(10)</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="dim_fecha"><td class="tabla">dim_fecha</td><td class="campo">es_fin_semana</td><td>Sábado o domingo</td><td class="tipo">BOOLEAN</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr class="nueva" data-tabla="dim_mes"><td class="tabla">dim_mes</td><td class="campo">mes_key</td><td>Clave del mes</td><td class="tipo">INT</td><td><span class="clave pk">PK</span></td><td>Formato AAAAMM</td></tr>
+<tr data-tabla="dim_mes"><td class="tabla">dim_mes</td><td class="campo">anio</td><td>Año</td><td class="tipo">SMALLINT</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="dim_mes"><td class="tabla">dim_mes</td><td class="campo">semestre</td><td>Semestre</td><td class="tipo">SMALLINT</td><td><span class="clave ">-</span></td><td>1 o 2</td></tr>
+<tr data-tabla="dim_mes"><td class="tabla">dim_mes</td><td class="campo">trimestre</td><td>Trimestre</td><td class="tipo">SMALLINT</td><td><span class="clave ">-</span></td><td>Entre 1 y 4</td></tr>
+<tr data-tabla="dim_mes"><td class="tabla">dim_mes</td><td class="campo">mes</td><td>Número de mes</td><td class="tipo">SMALLINT</td><td><span class="clave ">-</span></td><td>Entre 1 y 12</td></tr>
+<tr data-tabla="dim_mes"><td class="tabla">dim_mes</td><td class="campo">nombre_mes</td><td>Nombre del mes</td><td class="tipo">VARCHAR(12)</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="dim_mes"><td class="tabla">dim_mes</td><td class="campo">anio_mes</td><td>Año-mes (AAAA-MM)</td><td class="tipo">CHAR(7)</td><td><span class="clave uk">UK</span></td><td>Único</td></tr>
+<tr class="nueva" data-tabla="dim_organizacion"><td class="tabla">dim_organizacion</td><td class="campo">org_key</td><td>Clave subrogada de la organización</td><td class="tipo">SERIAL</td><td><span class="clave pk">PK</span></td><td>Autonumérico</td></tr>
+<tr data-tabla="dim_organizacion"><td class="tabla">dim_organizacion</td><td class="campo">codigo_org</td><td>Clave natural (sport_organization_code)</td><td class="tipo">VARCHAR(10)</td><td><span class="clave uk">UK</span></td><td>Único</td></tr>
+<tr data-tabla="dim_organizacion"><td class="tabla">dim_organizacion</td><td class="campo">nombre</td><td>Nombre del club o torneo</td><td class="tipo">VARCHAR(80)</td><td><span class="clave ">-</span></td><td>Filtro &#x27;club&#x27; del tablero</td></tr>
+<tr data-tabla="dim_organizacion"><td class="tabla">dim_organizacion</td><td class="campo">ciudad</td><td>Ciudad sede</td><td class="tipo">VARCHAR(60)</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="dim_organizacion"><td class="tabla">dim_organizacion</td><td class="campo">pais</td><td>País (desnormalizado de pais)</td><td class="tipo">VARCHAR(60)</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="dim_organizacion"><td class="tabla">dim_organizacion</td><td class="campo">moneda</td><td>Moneda local</td><td class="tipo">CHAR(3)</td><td><span class="clave ">-</span></td><td>COP, MXN</td></tr>
+<tr data-tabla="dim_organizacion"><td class="tabla">dim_organizacion</td><td class="campo">disciplina</td><td>Disciplina (desnormalizada)</td><td class="tipo">VARCHAR(30)</td><td><span class="clave ">-</span></td><td>Futbol, Basquet, Tenis</td></tr>
+<tr data-tabla="dim_organizacion"><td class="tabla">dim_organizacion</td><td class="campo">es_cliente</td><td>Vende con TicketUP</td><td class="tipo">BOOLEAN</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr class="nueva" data-tabla="dim_evento"><td class="tabla">dim_evento</td><td class="campo">evento_key</td><td>Clave subrogada del evento</td><td class="tipo">SERIAL</td><td><span class="clave pk">PK</span></td><td>Autonumérico</td></tr>
+<tr data-tabla="dim_evento"><td class="tabla">dim_evento</td><td class="campo">codigo</td><td>Clave natural (event_code)</td><td class="tipo">VARCHAR(40)</td><td><span class="clave uk">UK</span></td><td>Único</td></tr>
+<tr data-tabla="dim_evento"><td class="tabla">dim_evento</td><td class="campo">nombre</td><td>Nombre del evento</td><td class="tipo">VARCHAR(120)</td><td><span class="clave ">-</span></td><td>Filtro &#x27;evento&#x27; del tablero</td></tr>
+<tr data-tabla="dim_evento"><td class="tabla">dim_evento</td><td class="campo">disciplina</td><td>Tipo de evento</td><td class="tipo">VARCHAR(30)</td><td><span class="clave ">-</span></td><td>Filtro &#x27;tipo de evento&#x27; del tablero</td></tr>
+<tr data-tabla="dim_evento"><td class="tabla">dim_evento</td><td class="campo">rama</td><td>Rama</td><td class="tipo">VARCHAR(10)</td><td><span class="clave ">-</span></td><td>GENERAL, FEMENINO</td></tr>
+<tr data-tabla="dim_evento"><td class="tabla">dim_evento</td><td class="campo">temporada</td><td>Código de temporada</td><td class="tipo">VARCHAR(10)</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="dim_evento"><td class="tabla">dim_evento</td><td class="campo">organizador</td><td>Nombre del organizador</td><td class="tipo">VARCHAR(80)</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="dim_evento"><td class="tabla">dim_evento</td><td class="campo">rival</td><td>Nombre del rival</td><td class="tipo">VARCHAR(80)</td><td><span class="clave ">-</span></td><td>&#x27;No aplica&#x27; en tenis</td></tr>
+<tr data-tabla="dim_evento"><td class="tabla">dim_evento</td><td class="campo">es_clasico</td><td>Clásico o final</td><td class="tipo">BOOLEAN</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="dim_evento"><td class="tabla">dim_evento</td><td class="campo">recinto</td><td>Nombre del recinto</td><td class="tipo">VARCHAR(80)</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="dim_evento"><td class="tabla">dim_evento</td><td class="campo">ciudad</td><td>Ciudad del recinto</td><td class="tipo">VARCHAR(60)</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="dim_evento"><td class="tabla">dim_evento</td><td class="campo">fecha_hora</td><td>Fecha y hora de inicio</td><td class="tipo">TIMESTAMP</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="dim_evento"><td class="tabla">dim_evento</td><td class="campo">estado</td><td>Estado del evento</td><td class="tipo">VARCHAR(12)</td><td><span class="clave ">-</span></td><td>programado, finalizado, suspendido</td></tr>
+<tr class="nueva" data-tabla="dim_ubicacion"><td class="tabla">dim_ubicacion</td><td class="campo">ubicacion_key</td><td>Clave subrogada de la ubicación</td><td class="tipo">SERIAL</td><td><span class="clave pk">PK</span></td><td>Autonumérico</td></tr>
+<tr data-tabla="dim_ubicacion"><td class="tabla">dim_ubicacion</td><td class="campo">sector_id</td><td>Clave natural (sector_id)</td><td class="tipo">INT</td><td><span class="clave uk">UK</span></td><td>Único</td></tr>
+<tr data-tabla="dim_ubicacion"><td class="tabla">dim_ubicacion</td><td class="campo">recinto</td><td>Recinto</td><td class="tipo">VARCHAR(80)</td><td><span class="clave ">-</span></td><td>Jerarquía recinto &gt; tribuna &gt; sector</td></tr>
+<tr data-tabla="dim_ubicacion"><td class="tabla">dim_ubicacion</td><td class="campo">tribuna</td><td>Tribuna</td><td class="tipo">VARCHAR(60)</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="dim_ubicacion"><td class="tabla">dim_ubicacion</td><td class="campo">sector</td><td>Sector</td><td class="tipo">VARCHAR(60)</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="dim_ubicacion"><td class="tabla">dim_ubicacion</td><td class="campo">categoria</td><td>Categoría por precio dentro del recinto</td><td class="tipo">VARCHAR(10)</td><td><span class="clave ">-</span></td><td>POPULAR, PLATEA, PALCO</td></tr>
+<tr data-tabla="dim_ubicacion"><td class="tabla">dim_ubicacion</td><td class="campo">es_numerado</td><td>Sector con asiento asignado</td><td class="tipo">BOOLEAN</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr class="nueva" data-tabla="dim_cliente"><td class="tabla">dim_cliente</td><td class="campo">cliente_key</td><td>Clave subrogada del cliente</td><td class="tipo">SERIAL</td><td><span class="clave pk">PK</span></td><td>Autonumérico</td></tr>
+<tr data-tabla="dim_cliente"><td class="tabla">dim_cliente</td><td class="campo">dim_user</td><td>Clave natural (dim_user)</td><td class="tipo">INT</td><td><span class="clave uk">UK</span></td><td>Único; 0 = anónimo</td></tr>
+<tr data-tabla="dim_cliente"><td class="tabla">dim_cliente</td><td class="campo">nombre_completo</td><td>Nombre y apellido</td><td class="tipo">VARCHAR(130)</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="dim_cliente"><td class="tabla">dim_cliente</td><td class="campo">pais</td><td>País de residencia</td><td class="tipo">VARCHAR(60)</td><td><span class="clave ">-</span></td><td>&#x27;Sin dato&#x27; si falta</td></tr>
+<tr data-tabla="dim_cliente"><td class="tabla">dim_cliente</td><td class="campo">rango_etario</td><td>Rango de edad al 31/12/2024</td><td class="tipo">VARCHAR(10)</td><td><span class="clave ">-</span></td><td>18-25, 26-35, 36-50, 51+, Sin dato</td></tr>
+<tr data-tabla="dim_cliente"><td class="tabla">dim_cliente</td><td class="campo">anio_alta</td><td>Año de registro</td><td class="tipo">SMALLINT</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="dim_cliente"><td class="tabla">dim_cliente</td><td class="campo">es_anonimo</td><td>Venta sin usuario</td><td class="tipo">BOOLEAN</td><td><span class="clave ">-</span></td><td>Excluido de rankings de fans</td></tr>
+<tr class="nueva" data-tabla="dim_tipo_ticket"><td class="tabla">dim_tipo_ticket</td><td class="campo">tipo_key</td><td>Clave subrogada del tipo</td><td class="tipo">SERIAL</td><td><span class="clave pk">PK</span></td><td>Autonumérico</td></tr>
+<tr data-tabla="dim_tipo_ticket"><td class="tabla">dim_tipo_ticket</td><td class="campo">tipo</td><td>Tipo de entrada</td><td class="tipo">VARCHAR(30)</td><td><span class="clave uk">UK</span></td><td>Único</td></tr>
+<tr data-tabla="dim_tipo_ticket"><td class="tabla">dim_tipo_ticket</td><td class="campo">descripcion</td><td>Descripción</td><td class="tipo">VARCHAR(120)</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="dim_tipo_ticket"><td class="tabla">dim_tipo_ticket</td><td class="campo">es_cortesia</td><td>Entrada sin cargo</td><td class="tipo">BOOLEAN</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="dim_tipo_ticket"><td class="tabla">dim_tipo_ticket</td><td class="campo">es_abono</td><td>Entrada de abono</td><td class="tipo">BOOLEAN</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="dim_tipo_ticket"><td class="tabla">dim_tipo_ticket</td><td class="campo">genera_ingreso</td><td>Cuenta como vendido</td><td class="tipo">BOOLEAN</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr class="nueva" data-tabla="dim_canal"><td class="tabla">dim_canal</td><td class="campo">canal_key</td><td>Clave subrogada del canal</td><td class="tipo">SMALLSERIAL</td><td><span class="clave pk">PK</span></td><td>Autonumérico</td></tr>
+<tr data-tabla="dim_canal"><td class="tabla">dim_canal</td><td class="campo">canal</td><td>Canal de venta</td><td class="tipo">VARCHAR(12)</td><td><span class="clave uk">UK</span></td><td>Web / App / Boletería / Cortesía / Carga lote</td></tr>
+<tr data-tabla="dim_canal"><td class="tabla">dim_canal</td><td class="campo">grupo</td><td>Agrupación del canal</td><td class="tipo">VARCHAR(12)</td><td><span class="clave ">-</span></td><td>DIGITAL, PRESENCIAL, SIN_CARGO</td></tr>
+<tr class="nueva" data-tabla="dim_producto"><td class="tabla">dim_producto</td><td class="campo">producto_key</td><td>Clave subrogada del producto</td><td class="tipo">SERIAL</td><td><span class="clave pk">PK</span></td><td>Autonumérico</td></tr>
+<tr data-tabla="dim_producto"><td class="tabla">dim_producto</td><td class="campo">producto_id</td><td>Clave natural (producto_id)</td><td class="tipo">INT</td><td><span class="clave uk">UK</span></td><td>Único</td></tr>
+<tr data-tabla="dim_producto"><td class="tabla">dim_producto</td><td class="campo">nombre</td><td>Nombre del producto</td><td class="tipo">VARCHAR(80)</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="dim_producto"><td class="tabla">dim_producto</td><td class="campo">tipo</td><td>Tipo de producto</td><td class="tipo">VARCHAR(15)</td><td><span class="clave ">-</span></td><td>MERCHANDISING, TOUR</td></tr>
+<tr class="nueva" data-tabla="fact_ticket"><td class="tabla">fact_ticket</td><td class="campo">ticket_id</td><td>QR del ticket (dimensión degenerada)</td><td class="tipo">CHAR(24)</td><td><span class="clave pk">PK</span></td><td>Único; solo tickets no anulados</td></tr>
+<tr data-tabla="fact_ticket"><td class="tabla">fact_ticket</td><td class="campo">purchase_reference</td><td>Compra (dimensión degenerada)</td><td class="tipo">UUID</td><td><span class="clave ">-</span></td><td>Obligatorio</td></tr>
+<tr data-tabla="fact_ticket"><td class="tabla">fact_ticket</td><td class="campo">fecha_evento_key</td><td>Fecha del evento (rol 1)</td><td class="tipo">INT</td><td><span class="clave fk">FK</span></td><td>Relación con dim_fecha(fecha_key); Relación activa en Power BI</td></tr>
+<tr data-tabla="fact_ticket"><td class="tabla">fact_ticket</td><td class="campo">fecha_compra_key</td><td>Fecha de la compra (rol 2)</td><td class="tipo">INT</td><td><span class="clave fk">FK</span></td><td>Relación con dim_fecha(fecha_key); Usada para objetivos (USERELATIONSHIP)</td></tr>
+<tr data-tabla="fact_ticket"><td class="tabla">fact_ticket</td><td class="campo">evento_key</td><td>Evento</td><td class="tipo">INT</td><td><span class="clave fk">FK</span></td><td>Relación con dim_evento(evento_key); Obligatorio</td></tr>
+<tr data-tabla="fact_ticket"><td class="tabla">fact_ticket</td><td class="campo">org_key</td><td>Organización del evento</td><td class="tipo">INT</td><td><span class="clave fk">FK</span></td><td>Relación con dim_organizacion(org_key); Obligatorio</td></tr>
+<tr data-tabla="fact_ticket"><td class="tabla">fact_ticket</td><td class="campo">ubicacion_key</td><td>Sector del ticket</td><td class="tipo">INT</td><td><span class="clave fk">FK</span></td><td>Relación con dim_ubicacion(ubicacion_key); Obligatorio</td></tr>
+<tr data-tabla="fact_ticket"><td class="tabla">fact_ticket</td><td class="campo">cliente_key</td><td>Cliente comprador</td><td class="tipo">INT</td><td><span class="clave fk">FK</span></td><td>Relación con dim_cliente(cliente_key); Obligatorio</td></tr>
+<tr data-tabla="fact_ticket"><td class="tabla">fact_ticket</td><td class="campo">tipo_key</td><td>Tipo de entrada</td><td class="tipo">INT</td><td><span class="clave fk">FK</span></td><td>Relación con dim_tipo_ticket(tipo_key); Obligatorio</td></tr>
+<tr data-tabla="fact_ticket"><td class="tabla">fact_ticket</td><td class="campo">canal_key</td><td>Canal de venta</td><td class="tipo">SMALLINT</td><td><span class="clave fk">FK</span></td><td>Relación con dim_canal(canal_key); Obligatorio</td></tr>
+<tr data-tabla="fact_ticket"><td class="tabla">fact_ticket</td><td class="campo">cantidad</td><td>Tickets emitidos</td><td class="tipo">SMALLINT</td><td><span class="clave ">-</span></td><td>Siempre 1; aditiva</td></tr>
+<tr data-tabla="fact_ticket"><td class="tabla">fact_ticket</td><td class="campo">vendido</td><td>1 si el tipo genera ingreso</td><td class="tipo">SMALLINT</td><td><span class="clave ">-</span></td><td>0 o 1; aditiva</td></tr>
+<tr data-tabla="fact_ticket"><td class="tabla">fact_ticket</td><td class="campo">cortesia</td><td>1 si es cortesía</td><td class="tipo">SMALLINT</td><td><span class="clave ">-</span></td><td>0 o 1; aditiva</td></tr>
+<tr data-tabla="fact_ticket"><td class="tabla">fact_ticket</td><td class="campo">asistio</td><td>1 si tuvo escaneo OK</td><td class="tipo">SMALLINT</td><td><span class="clave ">-</span></td><td>0 o 1; aditiva</td></tr>
+<tr data-tabla="fact_ticket"><td class="tabla">fact_ticket</td><td class="campo">monto_local</td><td>Precio pagado en moneda local</td><td class="tipo">NUMERIC(12,2)</td><td><span class="clave ">-</span></td><td>&gt;= 0; sumar solo dentro de una moneda</td></tr>
+<tr data-tabla="fact_ticket"><td class="tabla">fact_ticket</td><td class="campo">monto_usd</td><td>Precio pagado en USD</td><td class="tipo">NUMERIC(12,2)</td><td><span class="clave ">-</span></td><td>&gt;= 0; TC del mes de la compra</td></tr>
+<tr class="nueva" data-tabla="fact_evento"><td class="tabla">fact_evento</td><td class="campo">evento_key</td><td>Evento</td><td class="tipo">INT</td><td><span class="clave pk">PK/FK</span></td><td>Relación con dim_evento(evento_key); Único (un registro por evento)</td></tr>
+<tr data-tabla="fact_evento"><td class="tabla">fact_evento</td><td class="campo">org_key</td><td>Organizador</td><td class="tipo">INT</td><td><span class="clave fk">FK</span></td><td>Relación con dim_organizacion(org_key); Obligatorio</td></tr>
+<tr data-tabla="fact_evento"><td class="tabla">fact_evento</td><td class="campo">fecha_evento_key</td><td>Fecha del evento</td><td class="tipo">INT</td><td><span class="clave fk">FK</span></td><td>Relación con dim_fecha(fecha_key); Obligatorio</td></tr>
+<tr data-tabla="fact_evento"><td class="tabla">fact_evento</td><td class="campo">realizado</td><td>1 si el evento finalizó</td><td class="tipo">SMALLINT</td><td><span class="clave ">-</span></td><td>0 o 1; Σ = cantidad de eventos</td></tr>
+<tr data-tabla="fact_evento"><td class="tabla">fact_evento</td><td class="campo">capacidad</td><td>Capacidad habilitada (Σ localidades)</td><td class="tipo">INT</td><td><span class="clave ">-</span></td><td>Aditiva</td></tr>
+<tr data-tabla="fact_evento"><td class="tabla">fact_evento</td><td class="campo">tickets_emitidos</td><td>Tickets vigentes emitidos</td><td class="tipo">INT</td><td><span class="clave ">-</span></td><td>Aditiva</td></tr>
+<tr data-tabla="fact_evento"><td class="tabla">fact_evento</td><td class="campo">tickets_vendidos</td><td>Tickets que generan ingreso</td><td class="tipo">INT</td><td><span class="clave ">-</span></td><td>Aditiva</td></tr>
+<tr data-tabla="fact_evento"><td class="tabla">fact_evento</td><td class="campo">cortesias</td><td>Tickets de cortesía</td><td class="tipo">INT</td><td><span class="clave ">-</span></td><td>Aditiva</td></tr>
+<tr data-tabla="fact_evento"><td class="tabla">fact_evento</td><td class="campo">asistentes</td><td>Ingresos con escaneo OK</td><td class="tipo">INT</td><td><span class="clave ">-</span></td><td>Aditiva</td></tr>
+<tr data-tabla="fact_evento"><td class="tabla">fact_evento</td><td class="campo">fans_distintos</td><td>Clientes identificados distintos que asistieron</td><td class="tipo">INT</td><td><span class="clave ">-</span></td><td>NO aditiva (no sumar entre eventos)</td></tr>
+<tr data-tabla="fact_evento"><td class="tabla">fact_evento</td><td class="campo">recaudacion_local</td><td>Recaudación en moneda local</td><td class="tipo">NUMERIC(14,2)</td><td><span class="clave ">-</span></td><td>Aditiva dentro de una moneda</td></tr>
+<tr data-tabla="fact_evento"><td class="tabla">fact_evento</td><td class="campo">recaudacion_usd</td><td>Recaudación en USD</td><td class="tipo">NUMERIC(14,2)</td><td><span class="clave ">-</span></td><td>Aditiva</td></tr>
+<tr class="nueva" data-tabla="fact_venta_producto"><td class="tabla">fact_venta_producto</td><td class="campo">purchase_reference</td><td>Compra (dimensión degenerada)</td><td class="tipo">UUID</td><td><span class="clave pk">PK</span></td><td>PK compuesta (compra, producto)</td></tr>
+<tr data-tabla="fact_venta_producto"><td class="tabla">fact_venta_producto</td><td class="campo">producto_key</td><td>Producto</td><td class="tipo">INT</td><td><span class="clave pk">PK/FK</span></td><td>Relación con dim_producto(producto_key); PK compuesta (compra, producto)</td></tr>
+<tr data-tabla="fact_venta_producto"><td class="tabla">fact_venta_producto</td><td class="campo">fecha_compra_key</td><td>Fecha de la compra</td><td class="tipo">INT</td><td><span class="clave fk">FK</span></td><td>Relación con dim_fecha(fecha_key); Obligatorio</td></tr>
+<tr data-tabla="fact_venta_producto"><td class="tabla">fact_venta_producto</td><td class="campo">org_key</td><td>Club que vende</td><td class="tipo">INT</td><td><span class="clave fk">FK</span></td><td>Relación con dim_organizacion(org_key); Obligatorio</td></tr>
+<tr data-tabla="fact_venta_producto"><td class="tabla">fact_venta_producto</td><td class="campo">cliente_key</td><td>Cliente comprador</td><td class="tipo">INT</td><td><span class="clave fk">FK</span></td><td>Relación con dim_cliente(cliente_key); Obligatorio</td></tr>
+<tr data-tabla="fact_venta_producto"><td class="tabla">fact_venta_producto</td><td class="campo">canal_key</td><td>Canal de venta</td><td class="tipo">SMALLINT</td><td><span class="clave fk">FK</span></td><td>Relación con dim_canal(canal_key); Obligatorio</td></tr>
+<tr data-tabla="fact_venta_producto"><td class="tabla">fact_venta_producto</td><td class="campo">cantidad</td><td>Unidades vendidas</td><td class="tipo">SMALLINT</td><td><span class="clave ">-</span></td><td>&gt; 0; aditiva</td></tr>
+<tr data-tabla="fact_venta_producto"><td class="tabla">fact_venta_producto</td><td class="campo">monto_local</td><td>Importe en moneda local</td><td class="tipo">NUMERIC(12,2)</td><td><span class="clave ">-</span></td><td>&gt;= 0; solo compras pagadas</td></tr>
+<tr data-tabla="fact_venta_producto"><td class="tabla">fact_venta_producto</td><td class="campo">monto_usd</td><td>Importe en USD</td><td class="tipo">NUMERIC(12,2)</td><td><span class="clave ">-</span></td><td>&gt;= 0</td></tr>
+<tr class="nueva" data-tabla="fact_objetivo_venta"><td class="tabla">fact_objetivo_venta</td><td class="campo">org_key</td><td>Club</td><td class="tipo">INT</td><td><span class="clave pk">PK/FK</span></td><td>Relación con dim_organizacion(org_key); PK compuesta (club, mes)</td></tr>
+<tr data-tabla="fact_objetivo_venta"><td class="tabla">fact_objetivo_venta</td><td class="campo">mes_key</td><td>Mes del objetivo</td><td class="tipo">INT</td><td><span class="clave pk">PK/FK</span></td><td>Relación con dim_mes(mes_key); PK compuesta (club, mes)</td></tr>
+<tr data-tabla="fact_objetivo_venta"><td class="tabla">fact_objetivo_venta</td><td class="campo">tickets_objetivo</td><td>Meta de tickets</td><td class="tipo">INT</td><td><span class="clave ">-</span></td><td>&gt;= 0; aditiva</td></tr>
+<tr data-tabla="fact_objetivo_venta"><td class="tabla">fact_objetivo_venta</td><td class="campo">monto_objetivo_local</td><td>Meta de monto en moneda local</td><td class="tipo">NUMERIC(14,2)</td><td><span class="clave ">-</span></td><td>&gt;= 0; aditiva dentro de una moneda</td></tr>
+<tr data-tabla="fact_objetivo_venta"><td class="tabla">fact_objetivo_venta</td><td class="campo">monto_objetivo_usd</td><td>Meta de monto en USD</td><td class="tipo">NUMERIC(14,2)</td><td><span class="clave ">-</span></td><td>&gt;= 0; TC del mes objetivo</td></tr>
+<tr data-tabla="fact_objetivo_venta"><td class="tabla">fact_objetivo_venta</td><td class="campo">pct_cumplimiento_estimado</td><td>Estimación del analista</td><td class="tipo">NUMERIC(5,1)</td><td><span class="clave ">-</span></td><td>NO aditiva (promediar); Admite NULL</td></tr>
+</tbody></table>
+
+<h2 id="relaciones">4. Relaciones (46 claves foráneas)</h2>
+<table><thead><tr><th>Tabla hija</th><th>Campo(s)</th><th>Cardinalidad</th><th>Tabla padre</th><th>Campo(s)</th><th>Restricción</th></tr></thead><tbody>
+<tr><td class="tabla">oltp.organizacion</td><td class="campo">country_code</td><td class="card">N : 1</td><td class="tabla">oltp.pais</td><td class="campo">country_code</td><td class="tipo">organizacion_country_code_fkey</td></tr>
+<tr><td class="tabla">oltp.organizacion</td><td class="campo">disciplina_code</td><td class="card">N : 1</td><td class="tabla">oltp.disciplina</td><td class="campo">disciplina_code</td><td class="tipo">organizacion_disciplina_code_fkey</td></tr>
+<tr><td class="tabla">oltp.recinto</td><td class="campo">organizacion_code</td><td class="card">N : 1</td><td class="tabla">oltp.organizacion</td><td class="campo">sport_organization_code</td><td class="tipo">recinto_organizacion_code_fkey</td></tr>
+<tr><td class="tabla">oltp.tribuna</td><td class="campo">recinto_id</td><td class="card">N : 1</td><td class="tabla">oltp.recinto</td><td class="campo">recinto_id</td><td class="tipo">tribuna_recinto_id_fkey</td></tr>
+<tr><td class="tabla">oltp.sector</td><td class="campo">tribuna_id</td><td class="card">N : 1</td><td class="tabla">oltp.tribuna</td><td class="campo">tribuna_id</td><td class="tipo">sector_tribuna_id_fkey</td></tr>
+<tr><td class="tabla">oltp.asiento</td><td class="campo">sector_id</td><td class="card">N : 1</td><td class="tabla">oltp.sector</td><td class="campo">sector_id</td><td class="tipo">asiento_sector_id_fkey</td></tr>
+<tr><td class="tabla">oltp.evento</td><td class="campo">disciplina_code</td><td class="card">N : 1</td><td class="tabla">oltp.disciplina</td><td class="campo">disciplina_code</td><td class="tipo">evento_disciplina_code_fkey</td></tr>
+<tr><td class="tabla">oltp.evento</td><td class="campo">organizacion_code</td><td class="card">N : 1</td><td class="tabla">oltp.organizacion</td><td class="campo">sport_organization_code</td><td class="tipo">evento_organizacion_code_fkey</td></tr>
+<tr><td class="tabla">oltp.evento</td><td class="campo">recinto_id</td><td class="card">N : 1</td><td class="tabla">oltp.recinto</td><td class="campo">recinto_id</td><td class="tipo">evento_recinto_id_fkey</td></tr>
+<tr><td class="tabla">oltp.evento</td><td class="campo">rival_code</td><td class="card">N : 1</td><td class="tabla">oltp.organizacion</td><td class="campo">sport_organization_code</td><td class="tipo">evento_rival_code_fkey</td></tr>
+<tr><td class="tabla">oltp.evento</td><td class="campo">temporada_id</td><td class="card">N : 1</td><td class="tabla">oltp.temporada</td><td class="campo">temporada_id</td><td class="tipo">evento_temporada_id_fkey</td></tr>
+<tr><td class="tabla">oltp.evento_sector</td><td class="campo">event_code</td><td class="card">N : 1</td><td class="tabla">oltp.evento</td><td class="campo">event_code</td><td class="tipo">evento_sector_event_code_fkey</td></tr>
+<tr><td class="tabla">oltp.evento_sector</td><td class="campo">sector_id</td><td class="card">N : 1</td><td class="tabla">oltp.sector</td><td class="campo">sector_id</td><td class="tipo">evento_sector_sector_id_fkey</td></tr>
+<tr><td class="tabla">oltp.usuario</td><td class="campo">country_code</td><td class="card">N : 1</td><td class="tabla">oltp.pais</td><td class="campo">country_code</td><td class="tipo">usuario_country_code_fkey</td></tr>
+<tr><td class="tabla">oltp.compra</td><td class="campo">dim_user</td><td class="card">N : 1</td><td class="tabla">oltp.usuario</td><td class="campo">dim_user</td><td class="tipo">compra_dim_user_fkey</td></tr>
+<tr><td class="tabla">oltp.pago</td><td class="campo">purchase_reference</td><td class="card">N : 1</td><td class="tabla">oltp.compra</td><td class="campo">purchase_reference</td><td class="tipo">pago_purchase_reference_fkey</td></tr>
+<tr><td class="tabla">oltp.ticket</td><td class="campo">asiento_id</td><td class="card">N : 1</td><td class="tabla">oltp.asiento</td><td class="campo">asiento_id</td><td class="tipo">ticket_asiento_id_fkey</td></tr>
+<tr><td class="tabla">oltp.ticket</td><td class="campo">event_code, sector_id</td><td class="card">N : 1</td><td class="tabla">oltp.evento_sector</td><td class="campo">event_code, sector_id</td><td class="tipo">ticket_event_code_sector_id_fkey</td></tr>
+<tr><td class="tabla">oltp.ticket</td><td class="campo">purchase_reference</td><td class="card">N : 1</td><td class="tabla">oltp.compra</td><td class="campo">purchase_reference</td><td class="tipo">ticket_purchase_reference_fkey</td></tr>
+<tr><td class="tabla">oltp.ticket</td><td class="campo">type</td><td class="card">N : 1</td><td class="tabla">oltp.tipo_ticket</td><td class="campo">type</td><td class="tipo">ticket_type_fkey</td></tr>
+<tr><td class="tabla">oltp.ticket_escaneado</td><td class="campo">ticket_id</td><td class="card">N : 1</td><td class="tabla">oltp.ticket</td><td class="campo">ticket_id</td><td class="tipo">ticket_escaneado_ticket_id_fkey</td></tr>
+<tr><td class="tabla">oltp.relocalizacion</td><td class="campo">asiento_anterior</td><td class="card">N : 1</td><td class="tabla">oltp.asiento</td><td class="campo">asiento_id</td><td class="tipo">relocalizacion_asiento_anterior_fkey</td></tr>
+<tr><td class="tabla">oltp.relocalizacion</td><td class="campo">asiento_nuevo</td><td class="card">N : 1</td><td class="tabla">oltp.asiento</td><td class="campo">asiento_id</td><td class="tipo">relocalizacion_asiento_nuevo_fkey</td></tr>
+<tr><td class="tabla">oltp.relocalizacion</td><td class="campo">ticket_id</td><td class="card">N : 1</td><td class="tabla">oltp.ticket</td><td class="campo">ticket_id</td><td class="tipo">relocalizacion_ticket_id_fkey</td></tr>
+<tr><td class="tabla">oltp.producto</td><td class="campo">organizacion_code</td><td class="card">N : 1</td><td class="tabla">oltp.organizacion</td><td class="campo">sport_organization_code</td><td class="tipo">producto_organizacion_code_fkey</td></tr>
+<tr><td class="tabla">oltp.compra_producto</td><td class="campo">producto_id</td><td class="card">N : 1</td><td class="tabla">oltp.producto</td><td class="campo">producto_id</td><td class="tipo">compra_producto_producto_id_fkey</td></tr>
+<tr><td class="tabla">oltp.compra_producto</td><td class="campo">purchase_reference</td><td class="card">N : 1</td><td class="tabla">oltp.compra</td><td class="campo">purchase_reference</td><td class="tipo">compra_producto_purchase_reference_fkey</td></tr>
+<tr><td class="tabla">oltp.objetivo_venta</td><td class="campo">organizacion_code</td><td class="card">N : 1</td><td class="tabla">oltp.organizacion</td><td class="campo">sport_organization_code</td><td class="tipo">objetivo_venta_organizacion_code_fkey</td></tr>
+<tr><td class="tabla">dw.fact_ticket</td><td class="campo">canal_key</td><td class="card">N : 1</td><td class="tabla">dw.dim_canal</td><td class="campo">canal_key</td><td class="tipo">fact_ticket_canal_key_fkey</td></tr>
+<tr><td class="tabla">dw.fact_ticket</td><td class="campo">cliente_key</td><td class="card">N : 1</td><td class="tabla">dw.dim_cliente</td><td class="campo">cliente_key</td><td class="tipo">fact_ticket_cliente_key_fkey</td></tr>
+<tr><td class="tabla">dw.fact_ticket</td><td class="campo">evento_key</td><td class="card">N : 1</td><td class="tabla">dw.dim_evento</td><td class="campo">evento_key</td><td class="tipo">fact_ticket_evento_key_fkey</td></tr>
+<tr><td class="tabla">dw.fact_ticket</td><td class="campo">fecha_compra_key</td><td class="card">N : 1</td><td class="tabla">dw.dim_fecha</td><td class="campo">fecha_key</td><td class="tipo">fact_ticket_fecha_compra_key_fkey</td></tr>
+<tr><td class="tabla">dw.fact_ticket</td><td class="campo">fecha_evento_key</td><td class="card">N : 1</td><td class="tabla">dw.dim_fecha</td><td class="campo">fecha_key</td><td class="tipo">fact_ticket_fecha_evento_key_fkey</td></tr>
+<tr><td class="tabla">dw.fact_ticket</td><td class="campo">org_key</td><td class="card">N : 1</td><td class="tabla">dw.dim_organizacion</td><td class="campo">org_key</td><td class="tipo">fact_ticket_org_key_fkey</td></tr>
+<tr><td class="tabla">dw.fact_ticket</td><td class="campo">tipo_key</td><td class="card">N : 1</td><td class="tabla">dw.dim_tipo_ticket</td><td class="campo">tipo_key</td><td class="tipo">fact_ticket_tipo_key_fkey</td></tr>
+<tr><td class="tabla">dw.fact_ticket</td><td class="campo">ubicacion_key</td><td class="card">N : 1</td><td class="tabla">dw.dim_ubicacion</td><td class="campo">ubicacion_key</td><td class="tipo">fact_ticket_ubicacion_key_fkey</td></tr>
+<tr><td class="tabla">dw.fact_evento</td><td class="campo">evento_key</td><td class="card">N : 1</td><td class="tabla">dw.dim_evento</td><td class="campo">evento_key</td><td class="tipo">fact_evento_evento_key_fkey</td></tr>
+<tr><td class="tabla">dw.fact_evento</td><td class="campo">fecha_evento_key</td><td class="card">N : 1</td><td class="tabla">dw.dim_fecha</td><td class="campo">fecha_key</td><td class="tipo">fact_evento_fecha_evento_key_fkey</td></tr>
+<tr><td class="tabla">dw.fact_evento</td><td class="campo">org_key</td><td class="card">N : 1</td><td class="tabla">dw.dim_organizacion</td><td class="campo">org_key</td><td class="tipo">fact_evento_org_key_fkey</td></tr>
+<tr><td class="tabla">dw.fact_venta_producto</td><td class="campo">canal_key</td><td class="card">N : 1</td><td class="tabla">dw.dim_canal</td><td class="campo">canal_key</td><td class="tipo">fact_venta_producto_canal_key_fkey</td></tr>
+<tr><td class="tabla">dw.fact_venta_producto</td><td class="campo">cliente_key</td><td class="card">N : 1</td><td class="tabla">dw.dim_cliente</td><td class="campo">cliente_key</td><td class="tipo">fact_venta_producto_cliente_key_fkey</td></tr>
+<tr><td class="tabla">dw.fact_venta_producto</td><td class="campo">fecha_compra_key</td><td class="card">N : 1</td><td class="tabla">dw.dim_fecha</td><td class="campo">fecha_key</td><td class="tipo">fact_venta_producto_fecha_compra_key_fkey</td></tr>
+<tr><td class="tabla">dw.fact_venta_producto</td><td class="campo">org_key</td><td class="card">N : 1</td><td class="tabla">dw.dim_organizacion</td><td class="campo">org_key</td><td class="tipo">fact_venta_producto_org_key_fkey</td></tr>
+<tr><td class="tabla">dw.fact_venta_producto</td><td class="campo">producto_key</td><td class="card">N : 1</td><td class="tabla">dw.dim_producto</td><td class="campo">producto_key</td><td class="tipo">fact_venta_producto_producto_key_fkey</td></tr>
+<tr><td class="tabla">dw.fact_objetivo_venta</td><td class="campo">mes_key</td><td class="card">N : 1</td><td class="tabla">dw.dim_mes</td><td class="campo">mes_key</td><td class="tipo">fact_objetivo_venta_mes_key_fkey</td></tr>
+<tr><td class="tabla">dw.fact_objetivo_venta</td><td class="campo">org_key</td><td class="card">N : 1</td><td class="tabla">dw.dim_organizacion</td><td class="campo">org_key</td><td class="tipo">fact_objetivo_venta_org_key_fkey</td></tr>
+</tbody></table>
+
+<h2 id="reglas">5. Reglas de integridad y de negocio</h2>
+<table><thead><tr><th>Regla</th><th>Definición</th></tr></thead><tbody>
+<tr><td class='tabla'>Stock</td><td>Disponibles por localidad = evento_sector.capacidad − tickets no anulados (vista v_stock_evento_sector).</td></tr>
+<tr><td class='tabla'>Asiento único</td><td>Índice único parcial ux_asiento_evento (event_code, asiento_id) WHERE estado IN (&#x27;activo&#x27;,&#x27;usado&#x27;): un asiento no puede venderse dos veces para el mismo evento.</td></tr>
+<tr><td class='tabla'>Localidad habilitada</td><td>FK compuesta ticket(event_code, sector_id) → evento_sector: no se emiten tickets en sectores no habilitados para el evento.</td></tr>
+<tr><td class='tabla'>Un ingreso por QR</td><td>Índice único parcial ux_escaneo_ok (ticket_id) WHERE resultado = &#x27;OK&#x27;. Asistencia = escaneos OK.</td></tr>
+<tr><td class='tabla'>Estado de pago</td><td>Compra PAGADA si Σ pagos aprobados ≥ monto_total; SIN_CARGO si monto_total = 0; PENDIENTE si hay pagos pendientes; si no, IMPAGA (vista v_estado_pago_compra).</td></tr>
+<tr><td class='tabla'>Habilitación de ingreso</td><td>fn_validar_qr: el QR existe, el ticket no está anulado, la compra está PAGADA o SIN_CARGO, el evento no está suspendido, no tiene un ingreso OK previo y la lectura cae entre 4 h antes y 2 h después del inicio.</td></tr>
+<tr><td class='tabla'>Relocalización</td><td>asiento_nuevo debe estar libre en el evento (fn_asientos_libres) y ser distinto del anterior; ticket.asiento_id guarda siempre el asiento vigente.</td></tr>
+<tr><td class='tabla'>Usuario identificado</td><td>CHECK: si es_anonimo = false, documento y email son obligatorios.</td></tr>
+<tr><td class='tabla'>Rival</td><td>CHECK: rival_code distinto de organizacion_code; NULL permitido (tenis).</td></tr>
+<tr><td class='tabla'>Borrado</td><td>Todas las FK son ON DELETE NO ACTION: no se puede borrar un registro padre con hijos.</td></tr>
+<tr><td class='tabla'>Ticket vendido</td><td>Vendido = tipo con genera_ingreso (TICKET, SUBSCRIPTION) y no anulado. Las cortesías ocupan stock pero no son ventas.</td></tr>
+<tr><td class='tabla'>Moneda</td><td>Montos operativos en moneda local del club; conversión a USD con tipo_cambio del mes de la compra (en objetivos, del mes objetivo).</td></tr>
+<tr><td class='tabla'>Carga al DW</td><td>Los tickets anulados no entran al DW; los productos solo de compras PAGADAS. El ETL es re-ejecutable y reconcilia conteos y montos OLTP vs DW.</td></tr>
+<tr><td class='tabla'>Cumplimiento</td><td>% cumplimiento = Σ real / Σ objetivo en el nivel de agregación pedido (club × mes, trimestre, año). Real por fecha de compra. No se almacena: se calcula on-the-fly (v_cumplimiento_objetivo, medidas DAX).</td></tr>
+<tr><td class='tabla'>Medidas no aditivas</td><td>fact_evento.fans_distintos y fact_objetivo_venta.pct_cumplimiento_estimado no se suman; montos locales solo se suman dentro de una misma moneda.</td></tr>
+</tbody></table>
+
+<h2 id="vistas">6. Vistas y funciones</h2>
+<table><thead><tr><th>Objeto</th><th>Tipo</th><th>Propósito</th></tr></thead><tbody>
+<tr><td class='campo'>oltp.v_stock_evento_sector</td><td>Vista</td><td>Capacidad, ocupados, vendidos, sin cargo y disponibles por evento y localidad.</td></tr>
+<tr><td class='campo'>oltp.v_stock_evento</td><td>Vista</td><td>Stock total por evento.</td></tr>
+<tr><td class='campo'>oltp.v_estado_pago_compra</td><td>Vista</td><td>Estado de pago de cada compra (PAGADA / PENDIENTE / IMPAGA / SIN_CARGO).</td></tr>
+<tr><td class='campo'>oltp.fn_validar_qr(qr, momento)</td><td>Función</td><td>¿Está pago? ¿Habilita el ingreso? Devuelve el motivo del rechazo.</td></tr>
+<tr><td class='campo'>oltp.fn_asientos_libres(evento, sector)</td><td>Función</td><td>Asientos numerados libres para venta o relocalización.</td></tr>
+<tr><td class='campo'>dw.v_cumplimiento_objetivo</td><td>Vista</td><td>Drill-across objetivo vs. real por club y mes, con % de cumplimiento.</td></tr>
+<tr><td class='campo'>dw.v_bi_ventas</td><td>Vista</td><td>Ventas a nivel ticket con todos los atributos de filtro (Metabase / Excel).</td></tr>
+<tr><td class='campo'>dw.v_bi_eventos</td><td>Vista</td><td>Un registro por evento con asistencia, ocupación y recaudación.</td></tr>
+<tr><td class='campo'>dw.v_bi_fans</td><td>Vista</td><td>Ranking de fidelidad por club y año.</td></tr>
+</tbody></table>
+</main>
+<script>
+  const input = document.getElementById('buscar');
+  const filas = document.querySelectorAll('table.dic tbody tr');
+  function filtrar(txt) {
+    const q = txt.trim().toLowerCase();
+    filas.forEach(tr => { tr.style.display = !q || tr.textContent.toLowerCase().includes(q) ? '' : 'none'; });
+  }
+  input.addEventListener('input', () => filtrar(input.value));
+  document.getElementById('limpiar').addEventListener('click', () => { input.value = ''; filtrar(''); });
+  document.querySelectorAll('a[data-filtro]').forEach(a => a.addEventListener('click', ev => {
+    ev.preventDefault();
+    const t = a.dataset.filtro;
+    input.value = t;
+    filas.forEach(tr => { tr.style.display = tr.dataset.tabla === t ? '' : 'none'; });
+    const destino = document.querySelector('tr[data-tabla="' + t + '"]');
+    if (destino) destino.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }));
+</script>
+</body>
+</html>

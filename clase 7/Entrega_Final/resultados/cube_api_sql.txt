@@ -1,0 +1,22 @@
+# API SQL de Cube en 127.0.0.1:15433 (usuario cube, db db) - 07/12/2026 22:12
+
+-- Tickets 2024 por club (roll-up evento -> club)
+SELECT eventos.club, MEASURE(ventas.tickets) AS tickets, MEASURE(ventas.monto) AS monto FROM ventas CROSS JOIN eventos WHERE ventas.universo_2024 GROUP BY 1 ORDER BY 1;
+club | tickets | monto
+ATS | 78 | 3610000.0
+RCA | 88 | 3680000.0
+SAN | 78 | 2610000.0
+
+-- Asistencia 2024 por club (slice)
+SELECT eventos.club, MEASURE(accesos.ingresos) AS ingresos, MEASURE(accesos.fans_unicos) AS fans_unicos FROM accesos CROSS JOIN eventos WHERE accesos.fecha_evento >= '2024-01-01' AND accesos.fecha_evento < '2025-01-01' GROUP BY 1 ORDER BY 1;
+club | ingresos | fans_unicos
+ATS | 7.0 | 5
+RCA | 6.0 | 4
+SAN | 6.0 | 3
+
+-- Cumplimiento de objetivos ene-mar 2025 por club (drill-down)
+SELECT objetivos.club, MEASURE(objetivos.cumplimiento_tickets_pct) AS tickets_pct, MEASURE(objetivos.cumplimiento_monto_pct) AS monto_pct FROM objetivos GROUP BY 1 ORDER BY 1;
+club | tickets_pct | monto_pct
+ATS | 98.29 | 99.04
+RCA | 84.17 | 85.34
+SAN | 98.36 | 99.69

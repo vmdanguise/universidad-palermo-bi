@@ -1,0 +1,8 @@
+===== 08_vistas_bi.sql
+vista | filas
+v_bi_ventas | 5247
+v_bi_eventos | 55
+v_bi_fans | 454
+v_cumplimiento_objetivo | 77
+v_bi_objetivos | 77
+(5 filas)

@@ -1,0 +1,16 @@
+===== 42_control_integral_clase4.sql
+control | esperado | obtenido | estado
+Cumplimiento global monto % | 93.09 | 93.09 | OK
+Cumplimiento global tickets % | 92.17 | 92.17 | OK
+Entidades | 3 | 3 | OK
+Monto vendido ARS total | 123350000 | 123350000.00 | OK
+Objetivo ARS total | 132500000 | 132500000.00 | OK
+Objetivos | 9 | 9 | OK
+Objetivo tickets total | 11050 | 11050 | OK
+Periodos | 3 | 3 | OK
+Registros del CSV | 100000 | 100000 | OK
+Tablas del esquema ticketup_bi | 4 | 4 | OK
+Tickets originales presentes | 100000 | 100000 | OK
+Tickets vendidos total | 10185 | 10185 | OK
+Ventas mensuales | 9 | 9 | OK
+(13 filas)

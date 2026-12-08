@@ -1,0 +1,25 @@
+===== 04_conciliacion_datos.sql
+filas_origen | filas_destino | tickets_no_cargados
+100000 | 100000 | 0
+(1 filas)
+
+registros_con_diferencias
+0
+(1 filas)
+
+pais | tickets
+Colombia | 50537
+Mexico | 49463
+(2 filas)
+
+type | tickets
+TICKET | 57507
+EVENT_COURTESY | 19915
+SUBSCRIPTION | 15629
+OTHERS | 5456
+SUBSCRIPTION_COURTESY | 1493
+(5 filas)
+
+tickets_usuario_sin_identificar
+5459
+(1 filas)

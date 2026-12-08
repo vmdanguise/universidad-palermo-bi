@@ -1,0 +1,146 @@
+erDiagram
+    aforo_sector {
+        bigint ubicacion_evento_id PK, FK
+        integer capacidad_total
+        integer cupos_bloqueados
+        integer cupos_reservados
+    }
+    asignacion_localidad {
+        bigint asignacion_id PK
+        text ticket_id FK
+        bigint localidad_id FK
+        text estado
+        timestamptz vigente_desde
+        timestamptz vigente_hasta
+    }
+    compra {
+        bigint compra_id PK
+        text dim_user FK
+        timestamptz fecha_compra
+        text estado_compra
+        char moneda
+    }
+    credencial_qr {
+        bigint qr_id PK
+        text ticket_id FK
+        text codigo_qr UK
+        boolean activo
+        timestamptz emitido_en
+    }
+    detalle_compra {
+        text ticket_id PK, FK
+        bigint compra_id FK
+        numeric precio_lista
+        numeric descuento
+        numeric importe_pagado
+    }
+    equipo {
+        text equipo_id PK
+        text nombre_equipo
+    }
+    equipo_evento {
+        text event_code PK, FK
+        text equipo_id PK, FK
+        text rol
+    }
+    evento {
+        text event_code PK
+        text sport_organization_code FK
+        text country_code FK
+        text event_type
+        date fecha_evento
+    }
+    historial_relocalizacion {
+        bigint relocalizacion_id PK
+        text ticket_id FK
+        bigint localidad_origen_id FK
+        bigint localidad_destino_id FK
+        timestamptz fecha_cambio
+        text motivo
+    }
+    localidad {
+        bigint localidad_id PK
+        bigint ubicacion_evento_id FK
+        text fila
+        text numero
+        text estado_fisico
+    }
+    organizacion_deportiva {
+        text sport_organization_code PK
+    }
+    pago_ticket {
+        text ticket_id PK, FK
+        text estado_pago
+        numeric importe
+        char moneda
+    }
+    pais {
+        text country_code PK
+        text country_name
+    }
+    registro_acceso {
+        bigint acceso_id PK
+        bigint qr_id FK
+        text ticket_id FK
+        text event_code FK
+        timestamptz fecha_intento
+        text resultado
+        text motivo
+        text asistente_dim_user FK
+    }
+    stg_scanned_tickets {
+        text ticket_id
+        text purchase_reference
+        text type
+    }
+    ticket {
+        text ticket_id PK
+        bigint ubicacion_evento_id FK
+        text dim_user FK
+        text type FK
+        text purchase_reference
+        numeric mean_price
+        timestamp updated_at
+    }
+    tipo_ticket {
+        text type PK
+    }
+    ubicacion_evento {
+        bigint ubicacion_evento_id PK
+        text event_code FK
+        text grandstand
+        text sector
+    }
+    usuario {
+        text dim_user PK
+    }
+    usuario_equipo {
+        text dim_user PK, FK
+        text equipo_id PK, FK
+        date fecha_declaracion
+    }
+    ubicacion_evento ||--o| aforo_sector : "ubicacion_evento_id"
+    localidad ||--o{ asignacion_localidad : "localidad_id"
+    ticket ||--o{ asignacion_localidad : "ticket_id"
+    usuario ||--o{ compra : "dim_user"
+    ticket ||--o{ credencial_qr : "ticket_id"
+    compra ||--o{ detalle_compra : "compra_id"
+    ticket ||--o| detalle_compra : "ticket_id"
+    equipo ||--o{ equipo_evento : "equipo_id"
+    evento ||--o{ equipo_evento : "event_code"
+    pais ||--o{ evento : "country_code"
+    organizacion_deportiva ||--o{ evento : "sport_organization_code"
+    localidad ||--o{ historial_relocalizacion : "localidad_destino_id"
+    localidad ||--o{ historial_relocalizacion : "localidad_origen_id"
+    ticket ||--o{ historial_relocalizacion : "ticket_id"
+    ubicacion_evento ||--o{ localidad : "ubicacion_evento_id"
+    ticket ||--o| pago_ticket : "ticket_id"
+    credencial_qr ||--o{ registro_acceso : "qr_id, ticket_id"
+    usuario |o--o{ registro_acceso : "asistente_dim_user"
+    evento ||--o{ registro_acceso : "event_code"
+    usuario |o--o{ ticket : "dim_user"
+    tipo_ticket ||--o{ ticket : "type"
+    ubicacion_evento ||--o{ ticket : "ubicacion_evento_id"
+    evento ||--o{ ubicacion_evento : "event_code"
+    usuario ||--o{ usuario_equipo : "dim_user"
+    equipo ||--o{ usuario_equipo : "equipo_id"

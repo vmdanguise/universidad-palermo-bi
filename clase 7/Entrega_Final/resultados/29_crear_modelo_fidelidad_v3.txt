@@ -1,0 +1,4 @@
+===== 29_crear_modelo_fidelidad_v3.sql
+total_tablas | tablas_fidelidad | registros_csv | tickets_originales_presentes
+20 | 3 | 100000 | 100000
+(1 filas)

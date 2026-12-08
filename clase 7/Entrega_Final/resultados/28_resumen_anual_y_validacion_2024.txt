@@ -1,0 +1,14 @@
+===== 28_resumen_anual_y_validacion_2024.sql
+eventos_2024 | asistencias_2024 | asistencia_media_anual_por_evento | asistencia_media_mensual_12_meses | meses_con_eventos | asistencia_media_por_mes_con_eventos | procedencia
+6 | 19 | 3.17 | 1.58 | 5 | 3.80 | DATOS SIMULADOS
+(1 filas)
+
+anio_evento | resultado | intentos
+2024 | DENEGADO | 1
+2024 | PERMITIDO | 19
+2025 | PERMITIDO | 2
+(3 filas)
+
+registros_csv | tickets_originales_presentes
+100000 | 100000
+(1 filas)

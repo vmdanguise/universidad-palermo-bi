@@ -1,0 +1,263 @@
+===== 07_consultas_dw.sql
+codigo | nombre | disciplina | club | tickets_vendidos | tickets_emitidos | recaudacion_usd
+ATS_2024_PARTIDO_3_II | Atletico Sierra vs Aguilas Metropolitanas | Futbol | Atletico Sierra | 198 | 202 | 6447.26
+ATS_2024_PARTIDO_2 | Atletico Sierra vs Monterrey Norte | Futbol | Atletico Sierra | 183 | 189 | 9688.10
+RCA_VS_BAQ_4_2024II | Racing Caribe vs Barranquilla Unidos | Futbol | Racing Caribe | 179 | 182 | 2952.74
+ATS_2024_PARTIDO_2_II | Atletico Sierra vs Monterrey Norte | Futbol | Atletico Sierra | 169 | 176 | 8988.19
+ATS_2024_PARTIDO_3 | Atletico Sierra vs Puebla Real | Futbol | Atletico Sierra | 155 | 166 | 7992.36
+RCA_VS_BAQ_3_2024I | Racing Caribe vs Barranquilla Unidos | Futbol | Racing Caribe | 151 | 154 | 2442.92
+SAN_2024_PARTIDO_3_II | Santos del Desierto vs Aguilas Metropolitanas | Futbol | Santos del Desierto | 145 | 150 | 5617.75
+RCA_VS_BCH_5_2024II | Racing Caribe vs Bochica FC | Futbol | Racing Caribe | 145 | 152 | 1503.65
+RCA_VS_ENV_2_2024I | Racing Caribe vs Envigado Sur | Futbol | Racing Caribe | 145 | 151 | 1252.12
+ATS_2024_PARTIDO_1 | Atletico Sierra vs Toluca Valle | Futbol | Atletico Sierra | 139 | 146 | 5988.04
+(10 filas)
+
+club | disciplina | pais | eventos | asistentes | asistentes_por_evento | pct_ocupacion | fans_distintos
+Racing Caribe | Futbol | Colombia | 9 | 1176 | 130.7 | 27.7 | 71
+Atletico Sierra | Futbol | Mexico | 8 | 1003 | 125.4 | 26.6 | 63
+Alianza del Norte FC | Futbol | Colombia | 6 | 495 | 82.5 | 17.5 | 43
+Santos del Desierto | Futbol | Mexico | 5 | 482 | 96.4 | 20.4 | 48
+Titanes de Barranquilla | Basquet | Colombia | 6 | 393 | 65.5 | 22.0 | 25
+Open de Bogota | Tenis | Colombia | 3 | 216 | 72.0 | 29.3 | 44
+Llaneros del Meta | Futbol | Colombia | 4 | 211 | 52.8 | 11.2 | 27
+Halcones de Jalisco | Basquet | Mexico | 5 | 199 | 39.8 | 13.4 | 23
+Abierto de Monterrey | Tenis | Mexico | 2 | 145 | 72.5 | 29.5 | 29
+(9 filas)
+
+anio_mes | nombre_mes | eventos | asistentes | asistencia_media_por_evento
+2024-08 | Agosto | 8 | 677 | 84.6
+2024-10 | Octubre | 7 | 729 | 104.1
+2024-03 | Marzo | 5 | 467 | 93.4
+2024-04 | Abril | 5 | 423 | 84.6
+2024-09 | Septiembre | 5 | 387 | 77.4
+2024-06 | Junio | 5 | 314 | 62.8
+2024-11 | Noviembre | 4 | 370 | 92.5
+2024-02 | Febrero | 3 | 343 | 114.3
+2024-05 | Mayo | 3 | 310 | 103.3
+2024-07 | Julio | 3 | 300 | 100.0
+(10 filas)
+
+anio | eventos | meses_con_eventos | asistentes_anio | asistencia_media_por_evento | asistencia_media_mensual
+2024 | 48 | 10 | 4320 | 90.0 | 432.0
+(1 filas)
+
+club | puesto | fan | tickets | monto_local | moneda
+Abierto de Monterrey | 1 | Carlos Castillo | 13 | 12260.00 | MXN
+Abierto de Monterrey | 2 | Emiliano Restrepo | 9 | 10940.00 | MXN
+Abierto de Monterrey | 3 | Felipe Jimenez | 9 | 6600.00 | MXN
+Abierto de Monterrey | 4 | Carlos Navarro | 7 | 3530.00 | MXN
+Abierto de Monterrey | 5 | Paula Salazar | 7 | 3140.00 | MXN
+Abierto de Monterrey | 6 | Alejandro Herrera | 6 | 8080.00 | MXN
+Abierto de Monterrey | 7 | Emiliano Hernandez | 6 | 7450.00 | MXN
+Abierto de Monterrey | 8 | Jorge Mejia | 6 | 3360.00 | MXN
+Abierto de Monterrey | 9 | Carlos Ramirez | 5 | 4480.00 | MXN
+Abierto de Monterrey | 10 | Santiago Jimenez | 4 | 4320.00 | MXN
+Alianza del Norte FC | 1 | Lucia Suarez | 77 | 5132600.00 | COP
+Alianza del Norte FC | 2 | Lucia Navarro | 76 | 2619400.00 | COP
+Alianza del Norte FC | 3 | Camila Lopez | 41 | 1290800.00 | COP
+Alianza del Norte FC | 4 | Santiago Jimenez | 25 | 608800.00 | COP
+Alianza del Norte FC | 5 | Mariana Mendoza | 23 | 806000.00 | COP
+Alianza del Norte FC | 6 | Santiago Perez | 22 | 974000.00 | COP
+Alianza del Norte FC | 7 | Daniela Rodriguez | 22 | 719000.00 | COP
+Alianza del Norte FC | 8 | Laura Vargas | 19 | 613000.00 | COP
+Alianza del Norte FC | 9 | Juliana Gomez | 13 | 503000.00 | COP
+Alianza del Norte FC | 10 | Isabella Castro | 13 | 340000.00 | COP
+Atletico Sierra | 1 | Carlos Castillo | 136 | 143974.00 | MXN
+Atletico Sierra | 2 | Felipe Jimenez | 84 | 58952.00 | MXN
+Atletico Sierra | 3 | Emiliano Restrepo | 80 | 78848.00 | MXN
+Atletico Sierra | 4 | Alejandro Herrera | 66 | 49556.00 | MXN
+Atletico Sierra | 5 | Regina Gomez | 35 | 36540.00 | MXN
+Atletico Sierra | 6 | Paula Salazar | 30 | 34508.00 | MXN
+Atletico Sierra | 7 | Tomas Gomez | 28 | 53340.00 | MXN
+Atletico Sierra | 8 | Camila Reyes | 26 | 9500.00 | MXN
+Atletico Sierra | 9 | Natalia Gomez | 25 | 13822.00 | MXN
+Atletico Sierra | 10 | Fernanda Castillo | 23 | 24960.00 | MXN
+Halcones de Jalisco | 1 | Laura Gomez | 44 | 7940.00 | MXN
+Halcones de Jalisco | 2 | Carlos Ramirez | 15 | 6630.00 | MXN
+Halcones de Jalisco | 3 | Valentina Restrepo | 13 | 3810.00 | MXN
+Halcones de Jalisco | 4 | Luis Diaz | 13 | 1780.00 | MXN
+Halcones de Jalisco | 5 | Ximena Restrepo | 12 | 6460.00 | MXN
+Halcones de Jalisco | 6 | Julian Ramirez | 12 | 6140.00 | MXN
+Halcones de Jalisco | 7 | Santiago Rojas | 11 | 1320.00 | MXN
+Halcones de Jalisco | 8 | Ximena Martinez | 10 | 2010.00 | MXN
+Halcones de Jalisco | 9 | Mateo Rojas | 9 | 1400.00 | MXN
+Halcones de Jalisco | 10 | Felipe Martinez | 5 | 130.00 | MXN
+Llaneros del Meta | 1 | Diego Suarez | 31 | 798200.00 | COP
+Llaneros del Meta | 2 | Mateo Ruiz | 27 | 410400.00 | COP
+Llaneros del Meta | 3 | Valentina Ruiz | 19 | 1012600.00 | COP
+Llaneros del Meta | 4 | Jorge Flores | 11 | 362000.00 | COP
+Llaneros del Meta | 5 | Sofia Pardo | 8 | 194000.00 | COP
+Llaneros del Meta | 6 | Juliana Ortiz | 8 | 80000.00 | COP
+Llaneros del Meta | 7 | Laura Castillo | 7 | 496000.00 | COP
+Llaneros del Meta | 8 | Daniela Jimenez | 7 | 424000.00 | COP
+Llaneros del Meta | 9 | Julian Cardenas | 6 | 48000.00 | COP
+Llaneros del Meta | 10 | Laura Navarro | 5 | 334000.00 | COP
+Open de Bogota | 1 | Carlos Herrera | 23 | 2199000.00 | COP
+Open de Bogota | 2 | Natalia Restrepo | 15 | 1610000.00 | COP
+Open de Bogota | 3 | Paula Rodriguez | 12 | 1080000.00 | COP
+Open de Bogota | 4 | Lucia Jimenez | 8 | 1472000.00 | COP
+Open de Bogota | 5 | Ricardo Pardo | 8 | 705000.00 | COP
+Open de Bogota | 6 | Jorge Jimenez | 7 | 1526000.00 | COP
+Open de Bogota | 7 | Alejandro Hernandez | 7 | 420000.00 | COP
+Open de Bogota | 8 | Nicolas Herrera | 6 | 630000.00 | COP
+Open de Bogota | 9 | Daniela Rodriguez | 5 | 300000.00 | COP
+Open de Bogota | 10 | Nicolas Lopez | 4 | 1160000.00 | COP
+Racing Caribe | 1 | Carlos Herrera | 194 | 13123200.00 | COP
+Racing Caribe | 2 | Natalia Restrepo | 98 | 3695600.00 | COP
+Racing Caribe | 3 | Paula Rodriguez | 96 | 4387800.00 | COP
+Racing Caribe | 4 | Jorge Jimenez | 72 | 4524600.00 | COP
+Racing Caribe | 5 | Alejandro Hernandez | 59 | 2597600.00 | COP
+Racing Caribe | 6 | Sebastian Castro | 59 | 1825800.00 | COP
+Racing Caribe | 7 | Gabriela Salazar | 39 | 1807000.00 | COP
+Racing Caribe | 8 | Ricardo Pardo | 32 | 1373000.00 | COP
+Racing Caribe | 9 | Regina Torres | 25 | 1170000.00 | COP
+Racing Caribe | 10 | Juliana Rodriguez | 24 | 1463000.00 | COP
+Santos del Desierto | 1 | Tomas Vargas | 72 | 46100.00 | MXN
+Santos del Desierto | 2 | Andres Cardenas | 41 | 37100.00 | MXN
+Santos del Desierto | 3 | Sebastian Diaz | 39 | 14242.00 | MXN
+Santos del Desierto | 4 | Fernanda Perez | 34 | 35174.00 | MXN
+Santos del Desierto | 5 | Juliana Ramirez | 24 | 18830.00 | MXN
+Santos del Desierto | 6 | Paula Pardo | 24 | 14550.00 | MXN
+Santos del Desierto | 7 | Santiago Morales | 18 | 16210.00 | MXN
+Santos del Desierto | 8 | Lucia Aguilar | 15 | 7350.00 | MXN
+Santos del Desierto | 9 | Sofia Torres | 14 | 12800.00 | MXN
+Santos del Desierto | 10 | Fernanda Lopez | 13 | 8760.00 | MXN
+Titanes de Barranquilla | 1 | Julian Salazar | 79 | 2870000.00 | COP
+Titanes de Barranquilla | 2 | Emiliano Perez | 36 | 1518000.00 | COP
+Titanes de Barranquilla | 3 | Sofia Aguilar | 32 | 666000.00 | COP
+Titanes de Barranquilla | 4 | Isabella Herrera | 30 | 927000.00 | COP
+Titanes de Barranquilla | 5 | Fernanda Rodriguez | 26 | 553400.00 | COP
+Titanes de Barranquilla | 6 | Fernanda Restrepo | 20 | 761000.00 | COP
+Titanes de Barranquilla | 7 | Regina Mendoza | 16 | 342000.00 | COP
+Titanes de Barranquilla | 8 | Valentina Rojas | 14 | 529000.00 | COP
+Titanes de Barranquilla | 9 | Sebastian Mejia | 13 | 687000.00 | COP
+Titanes de Barranquilla | 10 | Mariana Reyes | 12 | 460000.00 | COP
+(90 filas)
+
+puesto | fan | pais | tickets | monto_usd | eventos | clubes
+1 | Carlos Herrera | Colombia | 217 | 3803.02 | 11 | OPB, RCA
+2 | Carlos Castillo | Mexico | 151 | 8550.78 | 11 | AMX, ATS, SAN
+3 | Natalia Restrepo | Colombia | 114 | 1328.78 | 13 | ALZ, OPB, RCA
+4 | Paula Rodriguez | Colombia | 110 | 1380.78 | 13 | LLA, OPB, RCA
+5 | Felipe Jimenez | Mexico | 94 | 3736.43 | 11 | AMX, ATS, OPB
+6 | Emiliano Restrepo | Mexico | 89 | 4864.96 | 10 | AMX, ATS
+7 | Julian Salazar | Colombia | 83 | 724.90 | 8 | RCA, TIT
+8 | Lucia Navarro | Colombia | 80 | 661.85 | 7 | ALZ, RCA
+9 | Jorge Jimenez | Colombia | 79 | 1517.22 | 11 | OPB, RCA
+10 | Lucia Suarez | Colombia | 78 | 1274.78 | 7 | ALZ, LLA
+(10 filas)
+
+puesto | fan | pais | monto_usd | tickets
+1 | Carlos Castillo | Mexico | 8550.78 | 151
+2 | Emiliano Restrepo | Mexico | 4864.96 | 89
+3 | Carlos Herrera | Colombia | 3803.02 | 217
+4 | Felipe Jimenez | Mexico | 3736.43 | 94
+5 | Alejandro Herrera | Mexico | 3247.20 | 76
+6 | Tomas Gomez | Mexico | 3165.23 | 34
+7 | Mateo Pardo | Mexico | 2559.66 | 19
+8 | Tomas Vargas | Mexico | 2538.07 | 74
+9 | Regina Gomez | Mexico | 2175.97 | 41
+10 | Andres Cardenas | Mexico | 2133.24 | 42
+(10 filas)
+
+club | anio_mes | tickets_objetivo | tickets_reales | pct_cumpl_tickets | monto_objetivo_local | monto_real_local | pct_cumpl_monto | pct_cumplimiento_estimado | semaforo
+Alianza del Norte FC | 2024-07 | 170 | 146 | 85.9 | 7820000.00 | 7019600.00 | 89.8 | 82.1 | En riesgo
+Alianza del Norte FC | 2024-08 | 90 | 72 | 80.0 | 3700000.00 | 3540000.00 | 95.7 | 81.8 | En riesgo
+Alianza del Norte FC | 2024-09 | 75 | 59 | 78.7 | 3170000.00 | 1938000.00 | 61.1 | 72.0 | No cumplido
+Alianza del Norte FC | 2024-10 | 75 | 85 | 113.3 | 2960000.00 | 4274000.00 | 144.4 | 113.5 | Cumplido
+Alianza del Norte FC | 2024-11 | 20 | 0 | 0.0 | 780000.00 | 0 | 0.0 | 0.0 | No cumplido
+Llaneros del Meta | 2024-07 | 5 | 5 | 100.0 | 180000.00 | 146000.00 | 81.1 | 87.6 | En riesgo
+Llaneros del Meta | 2024-08 | 50 | 49 | 98.0 | 1600000.00 | 1435200.00 | 89.7 | 98.0 | En riesgo
+Llaneros del Meta | 2024-09 | 65 | 50 | 76.9 | 2160000.00 | 1516000.00 | 70.2 | 78.2 | No cumplido
+Llaneros del Meta | 2024-10 | 25 | 30 | 120.0 | 860000.00 | 1595000.00 | 185.5 | 123.4 | Cumplido
+Llaneros del Meta | 2024-11 | 10 | 11 | 110.0 | 370000.00 | 694000.00 | 187.6 | 92.5 | Cumplido
+Racing Caribe | 2024-07 | 260 | 220 | 84.6 | 12100000.00 | 8776800.00 | 72.5 | 93.0 | No cumplido
+Racing Caribe | 2024-08 | 195 | 175 | 89.7 | 10040000.00 | 6095000.00 | 60.7 | 82.7 | No cumplido
+Racing Caribe | 2024-09 | 120 | 114 | 95.0 | 6200000.00 | 8541000.00 | 137.8 | 89.8 | Cumplido
+Racing Caribe | 2024-10 | 125 | 140 | 112.0 | 5300000.00 | 7672000.00 | 144.8 | 88.0 | Cumplido
+Racing Caribe | 2024-11 | 65 | 54 | 83.1 | 3280000.00 | 2026000.00 | 61.8 | 89.0 | No cumplido
+(15 filas)
+
+club | disciplina | moneda | tickets_objetivo | tickets_reales | pct_cumpl_tickets | monto_objetivo_local | monto_real_local | pct_cumpl_monto | meses_cumplidos | meses_con_objetivo
+Santos del Desierto | Futbol | MXN | 530 | 534 | 100.8 | 336400.00 | 353596.00 | 105.1 | 4 | 11
+Open de Bogota | Tenis | COP | 240 | 217 | 90.4 | 26110000.00 | 24544000.00 | 94.0 | 1 | 2
+Titanes de Barranquilla | Basquet | COP | 420 | 409 | 97.4 | 13730000.00 | 12747400.00 | 92.8 | 3 | 9
+Atletico Sierra | Futbol | MXN | 1200 | 1095 | 91.3 | 947400.00 | 854790.00 | 90.2 | 2 | 11
+Racing Caribe | Futbol | COP | 1430 | 1302 | 91.0 | 66660000.00 | 59430600.00 | 89.2 | 3 | 11
+Abierto de Monterrey | Tenis | MXN | 165 | 161 | 97.6 | 155600.00 | 138690.00 | 89.1 | 1 | 2
+Llaneros del Meta | Futbol | COP | 240 | 200 | 83.3 | 8170000.00 | 7106200.00 | 87.0 | 3 | 11
+Halcones de Jalisco | Basquet | MXN | 230 | 197 | 85.7 | 61700.00 | 51670.00 | 83.7 | 2 | 9
+Alianza del Norte FC | Futbol | COP | 670 | 545 | 81.3 | 28710000.00 | 21807600.00 | 76.0 | 1 | 11
+(9 filas)
+
+pais | anio | trimestre | objetivo_usd | real_usd | pct_cumpl_usd
+Colombia | 2024 | 1 | 7348.68 | 5951.95 | 81.0
+Mexico | 2024 | 1 | 23099.45 | 21086.26 | 91.3
+ | 2024 | 1 | 30448.13 | 27038.21 | 88.8
+Colombia | 2024 | 2 | 11802.05 | 9987.15 | 84.6
+Mexico | 2024 | 2 | 12604.05 | 12181.03 | 96.6
+ | 2024 | 2 | 24406.10 | 22168.18 | 90.8
+Colombia | 2024 | 3 | 12862.50 | 10958.38 | 85.2
+Mexico | 2024 | 3 | 27941.62 | 28888.89 | 103.4
+ | 2024 | 3 | 40804.12 | 39847.27 | 97.7
+Colombia | 2024 | 4 | 3665.58 | 4286.72 | 116.9
+Mexico | 2024 | 4 | 18148.24 | 14226.23 | 78.4
+ | 2024 | 4 | 21813.82 | 18512.95 | 84.9
+(12 filas)
+
+club | estimado_medio | real_medio | error_absoluto_medio_pp
+Abierto de Monterrey | 84.8 | 97.2 | 12.4
+Santos del Desierto | 90.9 | 80.1 | 10.8
+Halcones de Jalisco | 81.2 | 73.2 | 9.7
+Llaneros del Meta | 65.7 | 65.6 | 9.5
+Atletico Sierra | 87.7 | 92.9 | 8.6
+Titanes de Barranquilla | 94.8 | 96.1 | 8.4
+Racing Caribe | 93.7 | 92.6 | 8.2
+Open de Bogota | 102.5 | 95.8 | 6.8
+Alianza del Norte FC | 60.4 | 58.8 | 6.6
+(9 filas)
+
+club | disciplina | pct_ocupacion_vendida | pct_no_show | ticket_medio_usd | pct_cortesias | pct_venta_digital | merch_usd_por_asistente
+Abierto de Monterrey | Tenis | 33.9 | 13.2 | 43.66 | 3.6 | 77.6 | 4.47
+Open de Bogota | Tenis | 32.4 | 9.6 | 28.59 | 6.3 | 79.7 | 2.70
+Racing Caribe | Futbol | 31.6 | 12.5 | 11.31 | 3.0 | 79.5 | 2.25
+Atletico Sierra | Futbol | 30.5 | 12.9 | 43.23 | 4.2 | 79.9 | 6.15
+Titanes de Barranquilla | Basquet | 24.4 | 10.1 | 7.72 | 5.5 | 79.5 | 2.94
+Santos del Desierto | Futbol | 23.8 | 14.1 | 35.81 | 4.5 | 79.6 | 9.58
+Alianza del Norte FC | Futbol | 20.7 | 15.5 | 9.85 | 6.0 | 80.6 | 4.43
+Halcones de Jalisco | Basquet | 15.6 | 14.6 | 14.68 | 11.6 | 78.7 | 8.45
+Llaneros del Meta | Futbol | 12.2 | 8.3 | 8.65 | 8.7 | 80.0 | 4.33
+(9 filas)
+
+pais | temporada | categoria | vendidos | usd
+Colombia | 2024-I | PALCO | 26 | 2609.21
+Colombia | 2024-I | PLATEA | 233 | 3551.60
+Colombia | 2024-II | PALCO | 51 | 4722.00
+Colombia | 2024-II | PLATEA | 392 | 5753.77
+Mexico | 2024-I | PALCO | 38 | 14276.48
+Mexico | 2024-I | PLATEA | 193 | 10511.57
+Mexico | 2024-II | PALCO | 37 | 12911.43
+Mexico | 2024-II | PLATEA | 261 | 13958.48
+(8 filas)
+
+disciplina | T1 | T2 | T3 | T4 | total
+Futbol | 718 | 638 | 1147 | 864 | 3367
+Basquet | 92 | 193 | 217 | 90 | 592
+Tenis |  | 216 |  | 145 | 361
+(3 filas)
+
+anio | semestre | nombre_mes | mes | recaudacion_usd | nivel
+2024 | 1 | Febrero | 2 | 11548.07 | 0
+2024 | 1 | Marzo | 3 | 12921.70 | 0
+2024 | 1 | Abril | 4 | 6966.62 | 0
+2024 | 1 | Mayo | 5 | 10142.20 | 0
+2024 | 1 | Junio | 6 | 7062.79 | 0
+2024 | 1 |  |  | 48641.38 | 1
+2024 | 2 | Julio | 7 | 5883.79 | 0
+2024 | 2 | Agosto | 8 | 12444.07 | 0
+2024 | 2 | Septiembre | 9 | 11206.88 | 0
+2024 | 2 | Octubre | 10 | 20557.23 | 0
+2024 | 2 | Noviembre | 11 | 8833.26 | 0
+2024 | 2 |  |  | 58925.23 | 1
+2024 |  |  |  | 107566.61 | 3
+(13 filas)

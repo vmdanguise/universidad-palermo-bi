@@ -1,0 +1,33 @@
+PRUEBA DEL ENTORNO DOCKER - 07/12/2026
+Docker Desktop 29.10.1, motor Linux. Proyecto compose: ticketup-bi (clase 7/Entrega_Final/docker)
+
+Imágenes propias (build desde Entrega_Final, ver docker/*/Dockerfile):
+  ticketup-bi/postgres:1.0      <- postgres:16  + init (base metabase_app)
+  ticketup-bi/cube:1.0          <- cubejs/cube:v1.8 + cube/model + healthcheck /readyz
+  ticketup-bi/herramientas:1.0  <- python:3.12-slim + psycopg + python/ sql/ configurador y pruebas
+Imagen oficial: metabase/metabase:v0.65.x
+Puertos (docker/.env): PostgreSQL 5432 | Metabase 3001 | Cube 4010 | Cube SQL 15433
+(distintos de la demo sin Docker: 55432 / 3000 / 4000 / 15432; ambas pueden convivir)
+
+Comando único:  docker compose up -d --build
+
+Orden de arranque y resultado (primer arranque, volumen vacío):
+  1) postgres      healthy
+  2) cargador      60/60 pasos OK, "Control integral: 38/38 OK"; marca la base con COMMENT
+  3) metabase      healthy (/api/health = ok)
+  4) cube          healthy (espera al cargador: el rol de lectura y la estrella deben existir)
+  5) configurador  20 preguntas creadas y ejecutadas sin error; tablero http://localhost:3001/dashboard/2
+                   probar_cube.py http://cube:4000 -> 8/8 pruebas sin error (Cube Store)
+
+Segundo "docker compose up -d" (volumen con datos):
+  cargador      "La base ticketup_tp ya está cargada (... 38/38 controles). No se recrea."
+  configurador  "El tablero ya existe: http://localhost:3001/dashboard/2 (no se rehace)" + 8/8
+
+Cifras (iguales a la demo sin Docker):
+  Ventas 2024        39 compras / 244 tickets / ARS 9.900.000 | por club ATS 78, RCA 88, SAN 78
+  Asistencia 2024    20 / 19 / 1 / 11 únicos / 6 eventos / 3,17 | ATS 7/5, RCA 6/4, SAN 6/3
+  Fidelidad          #1 DEMO_BI_C3_FID_ATS_U12: 12 tickets, ARS 580.000
+  Objetivos 2025     11.050 / 10.185 / 132,5 M / 123,35 M -> 92,17 % y 93,09 %
+                     ATS 98,29/99,04 · RCA 84,17/85,34 · SAN 98,36/99,69
+
+Salidas: resultados/cube_pruebas_api.txt (REST) y resultados/cube_api_sql.txt (API SQL, puerto 15433).

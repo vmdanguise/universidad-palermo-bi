@@ -1,0 +1,4 @@
+===== 40_cargar_ventas_mensuales_2025.sql
+filas | tickets | monto_ars
+9 | 10185 | 123350000.00
+(1 filas)

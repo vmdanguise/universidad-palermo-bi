@@ -1,0 +1,4 @@
+===== 34_ajustar_escenarios_simulados_a_ARS.sql
+moneda | compras
+ARS | 43
+(1 filas)

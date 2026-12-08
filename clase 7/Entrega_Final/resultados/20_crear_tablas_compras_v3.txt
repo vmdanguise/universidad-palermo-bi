@@ -1,0 +1,5 @@
+===== 20_crear_tablas_compras_v3.sql
+table_name
+compra
+detalle_compra
+(2 filas)

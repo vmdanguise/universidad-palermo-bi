@@ -1,0 +1,16 @@
+===== 38_validar_objetivos_mensuales.sql
+periodo_id | nombre_mes | entidad | objetivo_tickets | objetivo_monto_ars | porcentaje_cumplimiento_estimado | estimado_por | origen_dato
+202501 | Enero | ATS | 1000 | 12000000.00 | 85.00 | ANALISTA_DEMO | SIMULADO
+202501 | Enero | RCA | 1500 | 18000000.00 | 78.00 | ANALISTA_DEMO | SIMULADO
+202501 | Enero | SAN | 800 | 9000000.00 | 94.00 | ANALISTA_DEMO | SIMULADO
+202502 | Febrero | ATS | 1200 | 14500000.00 | 91.00 | ANALISTA_DEMO | SIMULADO
+202502 | Febrero | RCA | 1600 | 20000000.00 | 82.00 | ANALISTA_DEMO | SIMULADO
+202502 | Febrero | SAN | 950 | 11000000.00 | 90.00 | ANALISTA_DEMO | SIMULADO
+202503 | Marzo | ATS | 1300 | 15000000.00 | 88.00 | ANALISTA_DEMO | SIMULADO
+202503 | Marzo | RCA | 1700 | 21000000.00 | 87.00 | ANALISTA_DEMO | SIMULADO
+202503 | Marzo | SAN | 1000 | 12000000.00 | 96.00 | ANALISTA_DEMO | SIMULADO
+(9 filas)
+
+periodos | entidades | objetivos | tickets | monto_ars
+3 | 3 | 9 | 11050 | 132500000.00
+(1 filas)

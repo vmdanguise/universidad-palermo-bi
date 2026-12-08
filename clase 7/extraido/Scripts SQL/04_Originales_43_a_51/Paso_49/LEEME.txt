@@ -1,0 +1,14 @@
+TicketUP SA | Clase 6 / TP Final BI | Script 49
+
+B1 ya ejecutado: distribucion de acceso por evento.
+B2 ya ejecutado: CREATE OR REPLACE VIEW ticketup_bi.vw_asistencia_2024.
+
+Paso siguiente:
+1. Abrir 49_B3_validar_vista_asistencia_2024.sql en Supabase SQL Editor.
+2. Ejecutar primero B3.1 y comprobar: 20 / 19 / 1 / 11 / 6.
+3. Ejecutar B3.2 y comprobar ingresos por club: ATS 7, RCA 6, SAN 6. Un denegado SAN.
+4. Solo tras validar B3, abrir 49_B4_permisos_vista_asistencia_2024.sql.
+5. Ejecutar GRANTs, luego consulta de privilegios. Esperado: true / true / false / false / false.
+6. Enviar capturas para continuar con Data Studio.
+
+Los SQL no modifican datos operacionales. El B4 agrega permisos SELECT/USAGE al rol de consulta ya existente.

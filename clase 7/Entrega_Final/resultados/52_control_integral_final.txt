@@ -1,0 +1,31 @@
+===== 52_control_integral_final.sql
+control | esperado | obtenido | estado
+01 Registros del CSV | 100000 | 100000 | OK
+02 Tickets originales presentes | 100000 | 100000 | OK
+03 Tickets totales (100.000 + 3 + 13 + 22 + 239) | 100277 | 100277 | OK
+04 Tablas físicas ticketup | 20 | 20 | OK
+05 Tablas físicas ticketup_bi | 4 | 4 | OK
+06 Vistas ticketup_bi | 8 | 8 | OK
+07 Columnas de las 8 vistas | 88 | 88 | OK
+08 Eventos | 53 | 53 | OK
+09 Compras | 43 | 43 | OK
+10 Detalles de compra | 252 | 252 | OK
+11 Registros de acceso | 23 | 23 | OK
+12 Equipo / equipo_evento / usuario_equipo | 3006036 | 3006036 | OK
+13 Stock disponible DEMO_BI_STOCK_2026 | 30 | 30 | OK
+14 Ventas 2024: compras aprobadas | 39 | 39 | OK
+15 Ventas 2024: tickets | 244 | 244 | OK
+16 Ventas 2024: eventos con ventas | 9 | 9 | OK
+17 Ventas 2024: monto ARS | 9900000 | 9900000.00 | OK
+18 Asistencia 2024: intentos | 20 | 20 | OK
+19 Asistencia 2024: permitidos | 19 | 19 | OK
+20 Asistencia 2024: asistentes únicos | 11 | 11 | OK
+21 Eventos organizados 2024 (SIMULADO) | 15 | 15 | OK
+22 Filas vw_actividad_mensual_2024 | 12 | 12 | OK
+23 Media ingresos por evento con accesos | 3.17 | 3.17 | OK
+24 Top 10 global: filas | 10 | 10 | OK
+25 Top 10 por equipo: filas | 30 | 30 | OK
+26 ATS_U12: monto ARS | 580000 | 580000.00 | OK
+27 Cumplimiento global tickets 2025 % | 92.17 | 92.17 | OK
+28 Cumplimiento global monto 2025 % | 93.09 | 93.09 | OK
+(28 filas)

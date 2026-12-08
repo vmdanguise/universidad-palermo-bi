@@ -1,0 +1,1 @@
+===== 51_B3_crear_vistas_fidelizacion_2024.sql

@@ -1,0 +1,4 @@
+===== 30_cargar_fidelidad_simulada_2024.sql
+equipos | afinidades | compras | tickets
+3 | 36 | 38 | 239
+(1 filas)

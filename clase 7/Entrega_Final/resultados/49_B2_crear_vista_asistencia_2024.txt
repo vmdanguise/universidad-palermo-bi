@@ -1,0 +1,1 @@
+===== 49_B2_crear_vista_asistencia_2024.sql

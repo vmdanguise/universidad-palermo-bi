@@ -1,0 +1,19 @@
+# Salida de: python cube/probar_cube.py http://localhost:4010   (Cube v1.8 en Docker, 07/12/2026 22:11)
+OK     Ventas 2024: compras / tickets / monto
+       [(39.0, 244.0, 9900000.0)]
+INFO   Ventas 2024: eventos con ventas
+       [{'eventos.cantidad': '9'}]
+INFO   Ventas 2024 por club (roll-up de evento a club)
+       [('ATS', 78.0), ('RCA', 88.0), ('SAN', 78.0)]
+INFO   Ventas por mes del evento y club (pre-agregaci├│n mensual_por_club)
+       [9]
+OK     Asistencia 2024: intentos / ingresos / denegados / fans ├║nicos / eventos
+       [(20.0, 19.0, 1.0, 11.0, 6.0, 3.17)]
+OK     Asistencia 2024 por club: ingresos y fans ├║nicos (slice por club)
+       [('ATS', 7.0, 5.0), ('RCA', 6.0, 4.0), ('SAN', 6.0, 3.0)]
+OK     Objetivos ene-mar 2025: cumplimiento global (cociente de sumas)
+       [(11050.0, 10185.0, 132500000.0, 123350000.0, 92.17, 93.09)]
+INFO   Objetivos por club (drill-down del total a club)
+       [('ATS', 98.29, 99.04), ('RCA', 84.17, 85.34), ('SAN', 98.36, 99.69)]
+
+8/8 pruebas sin error

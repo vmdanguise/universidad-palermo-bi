@@ -1,0 +1,10 @@
+Validación de diagramas TicketUP SA - 06/12/2026 22:43
+Fuente: postgresql://postgres@127.0.0.1:55432/ticketup_tp
+
+[OK] 01_Modelo_ER_ticketup.drawio: XML válido · 20 objetos tabla/vista (esperados 20) · 25 aristas FK (catálogo: 25) · 0 aristas de dependencia de vista · referencias rotas: 0
+[OK] Mermaid er: 20 entidades de 20 · 25 relaciones
+[OK] 02_Modelo_Dimensional_Constelacion_ticketup_bi.drawio: XML válido · 5 objetos tabla/vista (esperados 5) · 4 aristas FK (catálogo: 4) · 4 aristas de dependencia de vista · referencias rotas: 0
+[OK] Mermaid bi: 5 entidades de 5 · 8 relaciones
+[OK] 03_Modelo_Estrella_ticketup_dw.drawio: XML válido · 7 objetos tabla/vista (esperados 7) · 9 aristas FK (catálogo: 9) · 0 aristas de dependencia de vista · referencias rotas: 0
+[OK] Mermaid dw: 7 entidades de 7 · 9 relaciones
+Resultado: TODO OK

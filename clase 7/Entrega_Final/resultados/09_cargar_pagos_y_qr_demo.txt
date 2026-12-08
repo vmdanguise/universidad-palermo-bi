@@ -1,0 +1,6 @@
+===== 09_cargar_pagos_y_qr_demo.sql
+codigo_qr | ticket_id | activo | estado_pago
+DEMO_BI_QR_TK01 | DEMO_BI_STOCK_TK01 | True | APROBADO
+DEMO_BI_QR_TK02 | DEMO_BI_STOCK_TK02 | True | PENDIENTE
+DEMO_BI_QR_TK03 | DEMO_BI_STOCK_TK03 | False | APROBADO
+(3 filas)

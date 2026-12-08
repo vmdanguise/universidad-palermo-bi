@@ -1,0 +1,19 @@
+===== 50_B4_validar_vista_y_promedios_2024.sql
+periodo_id | nombre_mes | eventos_organizados | eventos_con_accesos | intentos_acceso | ingresos_permitidos | accesos_denegados | asistentes_unicos_mes | promedio_ingresos_por_evento_con_accesos
+202401 | Enero | 0 | 0 | 0 | 0 | 0 | 0 | 
+202402 | Febrero | 1 | 0 | 0 | 0 | 0 | 0 | 
+202403 | Marzo | 1 | 0 | 0 | 0 | 0 | 0 | 
+202404 | Abril | 2 | 1 | 3 | 3 | 0 | 3 | 3.00
+202405 | Mayo | 1 | 1 | 4 | 4 | 0 | 4 | 4.00
+202406 | Junio | 1 | 0 | 0 | 0 | 0 | 0 | 
+202407 | Julio | 3 | 2 | 6 | 6 | 0 | 6 | 3.00
+202408 | Agosto | 1 | 0 | 0 | 0 | 0 | 0 | 
+202409 | Septiembre | 1 | 0 | 0 | 0 | 0 | 0 | 
+202410 | Octubre | 1 | 1 | 3 | 3 | 0 | 3 | 3.00
+202411 | Noviembre | 2 | 1 | 4 | 3 | 1 | 3 | 3.00
+202412 | Diciembre | 1 | 0 | 0 | 0 | 0 | 0 | 
+(12 filas)
+
+eventos_organizados_2024 | eventos_con_accesos_2024 | intentos_acceso_2024 | ingresos_permitidos_2024 | accesos_denegados_2024 | asistentes_unicos_2024 | media_ingresos_por_evento_con_registros_2024 | promedio_mensual_ingresos_calendario_2024
+15 | 6 | 20 | 19 | 1 | 11 | 3.17 | 1.58
+(1 filas)

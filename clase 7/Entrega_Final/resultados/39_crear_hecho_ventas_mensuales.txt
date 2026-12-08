@@ -1,0 +1,1 @@
+===== 39_crear_hecho_ventas_mensuales.sql

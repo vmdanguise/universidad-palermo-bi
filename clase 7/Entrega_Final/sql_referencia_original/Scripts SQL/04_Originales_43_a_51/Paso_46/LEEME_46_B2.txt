@@ -1,0 +1,24 @@
+TicketUP SA — Script 46 / Bloque 2
+
+OBJETIVO
+Identificar la distribución por evento de los tickets vendidos y del monto pagado, para compras aprobadas de 2024 vinculadas con eventos celebrados en 2024.
+
+USO EN SUPABASE
+1) Abrir SQL Editor y crear una nueva consulta llamada 46_B2_validar_ventas_por_evento_2024.
+2) Pegar el contenido del archivo .sql.
+3) Ejecutar únicamente el BLOQUE 2A. Guardar la captura o Export > CSV.
+4) Ejecutar de forma independiente el BLOQUE 2B para verificar los totales.
+5) Compartir ambos resultados antes de crear las vistas para Data Studio.
+
+RESULTADOS DE CONTROL DEL BLOQUE PREVIO
+Compras aprobadas: 39
+Tickets vendidos: 244
+Monto pagado (ARS): 99.000.000
+Los eventos con ventas y el reparto por evento todavía deben verificarse.
+
+IMPORTANTE
+No sumar el número de compras por evento cuando una compra pueda contener tickets de diferentes eventos.
+No confundir fecha de compra con fecha del evento.
+No confundir tickets vendidos con accesos permitidos o asistentes únicos.
+Es un escenario académico simulado.
+El script contiene solo SELECT: no modifica la base.

@@ -1,0 +1,16 @@
+===== 47_crear_vista_ventas_eventos_2024.sql
+evento | entidad_deportiva | fecha_evento | tickets_vendidos | monto_vendido_ars
+DEMO_BI_C3_FID_EVT_ATS_2 | ATS | 2024-09-14 | 57 | 2675000.00
+DEMO_BI_C3_FID_EVT_RCA_2 | RCA | 2024-12-07 | 57 | 2305000.00
+DEMO_BI_C3_FID_EVT_SAN_2 | SAN | 2024-08-24 | 57 | 1935000.00
+DEMO_BI_C3_FID_EVT_ATS_1 | ATS | 2024-03-09 | 21 | 935000.00
+DEMO_BI_C3_FID_EVT_RCA_1 | RCA | 2024-06-22 | 21 | 805000.00
+DEMO_BI_C3_FID_EVT_SAN_1 | SAN | 2024-02-17 | 21 | 675000.00
+DEMO_BI_C3_EVT_A | RCA | 2024-04-15 | 5 | 280000.00
+DEMO_BI_C3_EVT_B | RCA | 2024-07-20 | 3 | 200000.00
+DEMO_BI_C3_EVT_C | RCA | 2024-11-12 | 2 | 90000.00
+(9 filas)
+
+eventos_con_ventas | tickets_vendidos | monto_vendido_ars
+9 | 244 | 9900000.00
+(1 filas)

@@ -1,0 +1,11 @@
+# Contexto de build = Entrega_Final. Lista blanca: solo entra lo que usan las imágenes.
+*
+!python/
+!sql/
+!cube/model/
+!cube/probar_cube.py
+!cube/probar_cube_sql.py
+!demo_local/configurar_metabase.py
+!docker/init/
+!docker/herramientas/configurar_y_probar.sh
+**/__pycache__

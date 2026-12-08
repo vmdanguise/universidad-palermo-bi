@@ -1,0 +1,6 @@
+===== 22_ranking_eventos_ventas_2024.sql
+event_code | fecha_evento | country_code | tickets_vendidos_2024 | compras_aprobadas_2024 | evidencia
+DEMO_BI_C3_EVT_A | 2024-04-15 | COL | 5 | 1 | CONTIENE DATOS SIMULADOS
+DEMO_BI_C3_EVT_B | 2024-07-20 | COL | 3 | 1 | CONTIENE DATOS SIMULADOS
+DEMO_BI_C3_EVT_C | 2024-11-12 | COL | 2 | 1 | CONTIENE DATOS SIMULADOS
+(3 filas)

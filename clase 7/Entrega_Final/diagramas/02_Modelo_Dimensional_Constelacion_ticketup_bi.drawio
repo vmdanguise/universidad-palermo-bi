@@ -1,0 +1,929 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="generar_diagramas.py (TicketUP SA)" modified="2026-12-06T22:43:52.000Z" version="24.7.17" type="device">
+  <diagram id="constelacion_ticketup_bi" name="Constelación de hechos mensuales - ticketup_bi">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1565" pageHeight="1508" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="titulo" value="TICKETUP SA | MODELO DIMENSIONAL | CONSTELACIÓN DE HECHOS MENSUALES (&lt;i&gt;ticketup_bi&lt;/i&gt;)" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=26;fontColor=#194C80;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="30" width="1425" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitulo" value="Dos tablas de hechos comparten las dimensiones conformadas dim_periodo y dim_entidad_deportiva · la vista de cumplimiento se calcula on-the-fly · generado desde el catálogo el 06/12/2026" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=16;fontColor=#557189;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="84" width="1425" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="leyenda" value="&lt;b&gt;Verde&lt;/b&gt;: tabla de hechos · &lt;b&gt;Azul&lt;/b&gt;: dimensión conformada · &lt;b&gt;Amarillo punteado&lt;/b&gt;: vista calculada (no materializada) · &lt;b&gt;Σ&lt;/b&gt; medida · &lt;b&gt;PK&lt;/b&gt;/&lt;b&gt;FK&lt;/b&gt;/&lt;b&gt;UQ&lt;/b&gt; claves · línea sólida = FK (N:1) · línea punteada = la vista lee la tabla" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=15;fontColor=#264255;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="124" width="1425" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl__ticketup_bi__dim_periodo" value="dim_periodo" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;fontFamily=Arial;fontSize=13;fillColor=#DAE8FC;swimlaneFillColor=#FFFFFF;strokeColor=#527BA8;strokeWidth=2;fontColor=#17334B;" vertex="1" parent="1">
+          <mxGeometry x="702" y="230" width="250" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_periodo__periodo_id" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__dim_periodo">
+          <mxGeometry x="0" y="30" width="250" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_periodo__periodo_id__k" value="PK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__dim_periodo__periodo_id">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_periodo__periodo_id__n" value="periodo_id" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=5;" vertex="1" parent="col__ticketup_bi__dim_periodo__periodo_id">
+          <mxGeometry x="40" y="0" width="141" height="24" as="geometry">
+            <mxRectangle width="141" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_periodo__periodo_id__t" value="integer" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__dim_periodo__periodo_id">
+          <mxGeometry x="181" y="0" width="69" height="24" as="geometry">
+            <mxRectangle width="69" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_periodo__fecha_inicio" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__dim_periodo">
+          <mxGeometry x="0" y="54" width="250" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_periodo__fecha_inicio__k" value="UQ" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__dim_periodo__fecha_inicio">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_periodo__fecha_inicio__n" value="fecha_inicio" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__dim_periodo__fecha_inicio">
+          <mxGeometry x="40" y="0" width="141" height="24" as="geometry">
+            <mxRectangle width="141" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_periodo__fecha_inicio__t" value="date" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__dim_periodo__fecha_inicio">
+          <mxGeometry x="181" y="0" width="69" height="24" as="geometry">
+            <mxRectangle width="69" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_periodo__anio" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__dim_periodo">
+          <mxGeometry x="0" y="78" width="250" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_periodo__anio__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__dim_periodo__anio">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_periodo__anio__n" value="anio" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__dim_periodo__anio">
+          <mxGeometry x="40" y="0" width="141" height="24" as="geometry">
+            <mxRectangle width="141" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_periodo__anio__t" value="smallint" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__dim_periodo__anio">
+          <mxGeometry x="181" y="0" width="69" height="24" as="geometry">
+            <mxRectangle width="69" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_periodo__numero_mes" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__dim_periodo">
+          <mxGeometry x="0" y="102" width="250" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_periodo__numero_mes__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__dim_periodo__numero_mes">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_periodo__numero_mes__n" value="numero_mes" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__dim_periodo__numero_mes">
+          <mxGeometry x="40" y="0" width="141" height="24" as="geometry">
+            <mxRectangle width="141" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_periodo__numero_mes__t" value="smallint" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__dim_periodo__numero_mes">
+          <mxGeometry x="181" y="0" width="69" height="24" as="geometry">
+            <mxRectangle width="69" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_periodo__nombre_mes" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__dim_periodo">
+          <mxGeometry x="0" y="126" width="250" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_periodo__nombre_mes__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__dim_periodo__nombre_mes">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_periodo__nombre_mes__n" value="nombre_mes" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__dim_periodo__nombre_mes">
+          <mxGeometry x="40" y="0" width="141" height="24" as="geometry">
+            <mxRectangle width="141" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_periodo__nombre_mes__t" value="text" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__dim_periodo__nombre_mes">
+          <mxGeometry x="181" y="0" width="69" height="24" as="geometry">
+            <mxRectangle width="69" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl__ticketup_bi__dim_entidad_deportiva" value="dim_entidad_deportiva" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;fontFamily=Arial;fontSize=13;fillColor=#DAE8FC;swimlaneFillColor=#FFFFFF;strokeColor=#527BA8;strokeWidth=2;fontColor=#17334B;" vertex="1" parent="1">
+          <mxGeometry x="702" y="1062" width="250" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_entidad_deportiva__entidad_id" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__dim_entidad_deportiva">
+          <mxGeometry x="0" y="30" width="250" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_entidad_deportiva__entidad_id__k" value="PK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__dim_entidad_deportiva__entidad_id">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_entidad_deportiva__entidad_id__n" value="entidad_id" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=5;" vertex="1" parent="col__ticketup_bi__dim_entidad_deportiva__entidad_id">
+          <mxGeometry x="40" y="0" width="154" height="24" as="geometry">
+            <mxRectangle width="154" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_entidad_deportiva__entidad_id__t" value="bigint" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__dim_entidad_deportiva__entidad_id">
+          <mxGeometry x="194" y="0" width="56" height="24" as="geometry">
+            <mxRectangle width="56" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_entidad_deportiva__codigo_fuente" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__dim_entidad_deportiva">
+          <mxGeometry x="0" y="54" width="250" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_entidad_deportiva__codigo_fuente__k" value="UQ" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__dim_entidad_deportiva__codigo_fuente">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_entidad_deportiva__codigo_fuente__n" value="codigo_fuente" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__dim_entidad_deportiva__codigo_fuente">
+          <mxGeometry x="40" y="0" width="154" height="24" as="geometry">
+            <mxRectangle width="154" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_entidad_deportiva__codigo_fuente__t" value="text" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__dim_entidad_deportiva__codigo_fuente">
+          <mxGeometry x="194" y="0" width="56" height="24" as="geometry">
+            <mxRectangle width="56" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_entidad_deportiva__nombre_entidad" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__dim_entidad_deportiva">
+          <mxGeometry x="0" y="78" width="250" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_entidad_deportiva__nombre_entidad__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__dim_entidad_deportiva__nombre_entidad">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_entidad_deportiva__nombre_entidad__n" value="nombre_entidad" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__dim_entidad_deportiva__nombre_entidad">
+          <mxGeometry x="40" y="0" width="154" height="24" as="geometry">
+            <mxRectangle width="154" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_entidad_deportiva__nombre_entidad__t" value="text" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__dim_entidad_deportiva__nombre_entidad">
+          <mxGeometry x="194" y="0" width="56" height="24" as="geometry">
+            <mxRectangle width="56" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_entidad_deportiva__origen_dato" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__dim_entidad_deportiva">
+          <mxGeometry x="0" y="102" width="250" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_entidad_deportiva__origen_dato__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__dim_entidad_deportiva__origen_dato">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_entidad_deportiva__origen_dato__n" value="origen_dato" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__dim_entidad_deportiva__origen_dato">
+          <mxGeometry x="40" y="0" width="154" height="24" as="geometry">
+            <mxRectangle width="154" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__dim_entidad_deportiva__origen_dato__t" value="text" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__dim_entidad_deportiva__origen_dato">
+          <mxGeometry x="194" y="0" width="56" height="24" as="geometry">
+            <mxRectangle width="56" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl__ticketup_bi__fact_objetivo_mensual" value="fact_objetivo_mensual" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;fontFamily=Arial;fontSize=13;fillColor=#D5E8D4;swimlaneFillColor=#FFFFFF;strokeColor=#538C68;strokeWidth=2;fontColor=#17334B;" vertex="1" parent="1">
+          <mxGeometry x="60" y="586" width="393" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__objetivo_id" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__fact_objetivo_mensual">
+          <mxGeometry x="0" y="30" width="393" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__objetivo_id__k" value="PK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__fact_objetivo_mensual__objetivo_id">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__objetivo_id__n" value="objetivo_id" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=5;" vertex="1" parent="col__ticketup_bi__fact_objetivo_mensual__objetivo_id">
+          <mxGeometry x="40" y="0" width="252" height="24" as="geometry">
+            <mxRectangle width="252" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__objetivo_id__t" value="bigint" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__fact_objetivo_mensual__objetivo_id">
+          <mxGeometry x="292" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__periodo_id" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__fact_objetivo_mensual">
+          <mxGeometry x="0" y="54" width="393" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__periodo_id__k" value="FK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__fact_objetivo_mensual__periodo_id">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__periodo_id__n" value="periodo_id" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=2;" vertex="1" parent="col__ticketup_bi__fact_objetivo_mensual__periodo_id">
+          <mxGeometry x="40" y="0" width="252" height="24" as="geometry">
+            <mxRectangle width="252" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__periodo_id__t" value="integer" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__fact_objetivo_mensual__periodo_id">
+          <mxGeometry x="292" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__entidad_id" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__fact_objetivo_mensual">
+          <mxGeometry x="0" y="78" width="393" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__entidad_id__k" value="FK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__fact_objetivo_mensual__entidad_id">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__entidad_id__n" value="entidad_id" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=2;" vertex="1" parent="col__ticketup_bi__fact_objetivo_mensual__entidad_id">
+          <mxGeometry x="40" y="0" width="252" height="24" as="geometry">
+            <mxRectangle width="252" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__entidad_id__t" value="bigint" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__fact_objetivo_mensual__entidad_id">
+          <mxGeometry x="292" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__objetivo_tickets" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__fact_objetivo_mensual">
+          <mxGeometry x="0" y="102" width="393" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__objetivo_tickets__k" value="Σ" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__fact_objetivo_mensual__objetivo_tickets">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__objetivo_tickets__n" value="objetivo_tickets" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__fact_objetivo_mensual__objetivo_tickets">
+          <mxGeometry x="40" y="0" width="252" height="24" as="geometry">
+            <mxRectangle width="252" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__objetivo_tickets__t" value="integer" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__fact_objetivo_mensual__objetivo_tickets">
+          <mxGeometry x="292" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__objetivo_monto_ars" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__fact_objetivo_mensual">
+          <mxGeometry x="0" y="126" width="393" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__objetivo_monto_ars__k" value="Σ" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__fact_objetivo_mensual__objetivo_monto_ars">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__objetivo_monto_ars__n" value="objetivo_monto_ars" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__fact_objetivo_mensual__objetivo_monto_ars">
+          <mxGeometry x="40" y="0" width="252" height="24" as="geometry">
+            <mxRectangle width="252" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__objetivo_monto_ars__t" value="numeric(18,2)" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__fact_objetivo_mensual__objetivo_monto_ars">
+          <mxGeometry x="292" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__porcentaje_cumplimiento_estimado" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__fact_objetivo_mensual">
+          <mxGeometry x="0" y="150" width="393" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__porcentaje_cumplimiento_estimado__k" value="Σ" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__fact_objetivo_mensual__porcentaje_cumplimiento_estimado">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__porcentaje_cumplimiento_estimado__n" value="porcentaje_cumplimiento_estimado" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__fact_objetivo_mensual__porcentaje_cumplimiento_estimado">
+          <mxGeometry x="40" y="0" width="252" height="24" as="geometry">
+            <mxRectangle width="252" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__porcentaje_cumplimiento_estimado__t" value="numeric(7,2)" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__fact_objetivo_mensual__porcentaje_cumplimiento_estimado">
+          <mxGeometry x="292" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__estimado_por" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__fact_objetivo_mensual">
+          <mxGeometry x="0" y="174" width="393" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__estimado_por__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__fact_objetivo_mensual__estimado_por">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__estimado_por__n" value="estimado_por" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__fact_objetivo_mensual__estimado_por">
+          <mxGeometry x="40" y="0" width="252" height="24" as="geometry">
+            <mxRectangle width="252" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__estimado_por__t" value="text" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__fact_objetivo_mensual__estimado_por">
+          <mxGeometry x="292" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__fecha_estimacion" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__fact_objetivo_mensual">
+          <mxGeometry x="0" y="198" width="393" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__fecha_estimacion__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__fact_objetivo_mensual__fecha_estimacion">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__fecha_estimacion__n" value="fecha_estimacion" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__fact_objetivo_mensual__fecha_estimacion">
+          <mxGeometry x="40" y="0" width="252" height="24" as="geometry">
+            <mxRectangle width="252" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__fecha_estimacion__t" value="timestamptz" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__fact_objetivo_mensual__fecha_estimacion">
+          <mxGeometry x="292" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__observacion" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__fact_objetivo_mensual">
+          <mxGeometry x="0" y="222" width="393" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__observacion__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__fact_objetivo_mensual__observacion">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__observacion__n" value="observacion" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__fact_objetivo_mensual__observacion">
+          <mxGeometry x="40" y="0" width="252" height="24" as="geometry">
+            <mxRectangle width="252" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__observacion__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__fact_objetivo_mensual__observacion">
+          <mxGeometry x="292" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__origen_dato" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__fact_objetivo_mensual">
+          <mxGeometry x="0" y="246" width="393" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__origen_dato__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__fact_objetivo_mensual__origen_dato">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__origen_dato__n" value="origen_dato" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__fact_objetivo_mensual__origen_dato">
+          <mxGeometry x="40" y="0" width="252" height="24" as="geometry">
+            <mxRectangle width="252" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_objetivo_mensual__origen_dato__t" value="text" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__fact_objetivo_mensual__origen_dato">
+          <mxGeometry x="292" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl__ticketup_bi__fact_venta_mensual" value="fact_venta_mensual" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;fontFamily=Arial;fontSize=13;fillColor=#D5E8D4;swimlaneFillColor=#FFFFFF;strokeColor=#538C68;strokeWidth=2;fontColor=#17334B;" vertex="1" parent="1">
+          <mxGeometry x="1201" y="574" width="284" height="294" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__venta_mensual_id" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__fact_venta_mensual">
+          <mxGeometry x="0" y="30" width="284" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__venta_mensual_id__k" value="PK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__venta_mensual_id">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__venta_mensual_id__n" value="venta_mensual_id" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=5;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__venta_mensual_id">
+          <mxGeometry x="40" y="0" width="142" height="24" as="geometry">
+            <mxRectangle width="142" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__venta_mensual_id__t" value="bigint" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__venta_mensual_id">
+          <mxGeometry x="182" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__periodo_id" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__fact_venta_mensual">
+          <mxGeometry x="0" y="54" width="284" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__periodo_id__k" value="FK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__periodo_id">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__periodo_id__n" value="periodo_id" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=2;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__periodo_id">
+          <mxGeometry x="40" y="0" width="142" height="24" as="geometry">
+            <mxRectangle width="142" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__periodo_id__t" value="integer" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__periodo_id">
+          <mxGeometry x="182" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__entidad_id" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__fact_venta_mensual">
+          <mxGeometry x="0" y="78" width="284" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__entidad_id__k" value="FK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__entidad_id">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__entidad_id__n" value="entidad_id" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=2;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__entidad_id">
+          <mxGeometry x="40" y="0" width="142" height="24" as="geometry">
+            <mxRectangle width="142" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__entidad_id__t" value="bigint" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__entidad_id">
+          <mxGeometry x="182" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__tickets_vendidos" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__fact_venta_mensual">
+          <mxGeometry x="0" y="102" width="284" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__tickets_vendidos__k" value="Σ" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__tickets_vendidos">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__tickets_vendidos__n" value="tickets_vendidos" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__tickets_vendidos">
+          <mxGeometry x="40" y="0" width="142" height="24" as="geometry">
+            <mxRectangle width="142" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__tickets_vendidos__t" value="integer" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__tickets_vendidos">
+          <mxGeometry x="182" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__monto_vendido_ars" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__fact_venta_mensual">
+          <mxGeometry x="0" y="126" width="284" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__monto_vendido_ars__k" value="Σ" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__monto_vendido_ars">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__monto_vendido_ars__n" value="monto_vendido_ars" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__monto_vendido_ars">
+          <mxGeometry x="40" y="0" width="142" height="24" as="geometry">
+            <mxRectangle width="142" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__monto_vendido_ars__t" value="numeric(18,2)" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__monto_vendido_ars">
+          <mxGeometry x="182" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__moneda" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__fact_venta_mensual">
+          <mxGeometry x="0" y="150" width="284" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__moneda__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__moneda">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__moneda__n" value="moneda" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__moneda">
+          <mxGeometry x="40" y="0" width="142" height="24" as="geometry">
+            <mxRectangle width="142" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__moneda__t" value="char(3)" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__moneda">
+          <mxGeometry x="182" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__regla_atribucion" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__fact_venta_mensual">
+          <mxGeometry x="0" y="174" width="284" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__regla_atribucion__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__regla_atribucion">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__regla_atribucion__n" value="regla_atribucion" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__regla_atribucion">
+          <mxGeometry x="40" y="0" width="142" height="24" as="geometry">
+            <mxRectangle width="142" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__regla_atribucion__t" value="text" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__regla_atribucion">
+          <mxGeometry x="182" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__origen_dato" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__fact_venta_mensual">
+          <mxGeometry x="0" y="198" width="284" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__origen_dato__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__origen_dato">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__origen_dato__n" value="origen_dato" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__origen_dato">
+          <mxGeometry x="40" y="0" width="142" height="24" as="geometry">
+            <mxRectangle width="142" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__origen_dato__t" value="text" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__origen_dato">
+          <mxGeometry x="182" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__referencia_carga" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__fact_venta_mensual">
+          <mxGeometry x="0" y="222" width="284" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__referencia_carga__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__referencia_carga">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__referencia_carga__n" value="referencia_carga" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__referencia_carga">
+          <mxGeometry x="40" y="0" width="142" height="24" as="geometry">
+            <mxRectangle width="142" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__referencia_carga__t" value="text" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__referencia_carga">
+          <mxGeometry x="182" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__fecha_carga" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__fact_venta_mensual">
+          <mxGeometry x="0" y="246" width="284" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__fecha_carga__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__fecha_carga">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__fecha_carga__n" value="fecha_carga" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__fecha_carga">
+          <mxGeometry x="40" y="0" width="142" height="24" as="geometry">
+            <mxRectangle width="142" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__fecha_carga__t" value="timestamptz" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__fecha_carga">
+          <mxGeometry x="182" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__observacion" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__fact_venta_mensual">
+          <mxGeometry x="0" y="270" width="284" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__observacion__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__observacion">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__observacion__n" value="observacion" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__observacion">
+          <mxGeometry x="40" y="0" width="142" height="24" as="geometry">
+            <mxRectangle width="142" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__fact_venta_mensual__observacion__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__fact_venta_mensual__observacion">
+          <mxGeometry x="182" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales" value="«vista» vw_cumplimiento_objetivos_mensuales" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;fontFamily=Arial;fontSize=13;fillColor=#FFF2CC;swimlaneFillColor=#FFFFFF;strokeColor=#CE983B;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#17334B;" vertex="1" parent="1">
+          <mxGeometry x="623" y="490" width="408" height="462" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__periodo_id" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales">
+          <mxGeometry x="0" y="30" width="408" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__periodo_id__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__periodo_id">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__periodo_id__n" value="periodo_id" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__periodo_id">
+          <mxGeometry x="40" y="0" width="266" height="24" as="geometry">
+            <mxRectangle width="266" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__periodo_id__t" value="integer ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__periodo_id">
+          <mxGeometry x="306" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__anio" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales">
+          <mxGeometry x="0" y="54" width="408" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__anio__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__anio">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__anio__n" value="anio" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__anio">
+          <mxGeometry x="40" y="0" width="266" height="24" as="geometry">
+            <mxRectangle width="266" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__anio__t" value="smallint ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__anio">
+          <mxGeometry x="306" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__numero_mes" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales">
+          <mxGeometry x="0" y="78" width="408" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__numero_mes__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__numero_mes">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__numero_mes__n" value="numero_mes" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__numero_mes">
+          <mxGeometry x="40" y="0" width="266" height="24" as="geometry">
+            <mxRectangle width="266" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__numero_mes__t" value="smallint ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__numero_mes">
+          <mxGeometry x="306" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__nombre_mes" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales">
+          <mxGeometry x="0" y="102" width="408" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__nombre_mes__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__nombre_mes">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__nombre_mes__n" value="nombre_mes" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__nombre_mes">
+          <mxGeometry x="40" y="0" width="266" height="24" as="geometry">
+            <mxRectangle width="266" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__nombre_mes__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__nombre_mes">
+          <mxGeometry x="306" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__entidad_deportiva" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales">
+          <mxGeometry x="0" y="126" width="408" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__entidad_deportiva__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__entidad_deportiva">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__entidad_deportiva__n" value="entidad_deportiva" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__entidad_deportiva">
+          <mxGeometry x="40" y="0" width="266" height="24" as="geometry">
+            <mxRectangle width="266" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__entidad_deportiva__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__entidad_deportiva">
+          <mxGeometry x="306" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__objetivo_tickets" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales">
+          <mxGeometry x="0" y="150" width="408" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__objetivo_tickets__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__objetivo_tickets">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__objetivo_tickets__n" value="objetivo_tickets" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__objetivo_tickets">
+          <mxGeometry x="40" y="0" width="266" height="24" as="geometry">
+            <mxRectangle width="266" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__objetivo_tickets__t" value="integer ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__objetivo_tickets">
+          <mxGeometry x="306" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__objetivo_monto_ars" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales">
+          <mxGeometry x="0" y="174" width="408" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__objetivo_monto_ars__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__objetivo_monto_ars">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__objetivo_monto_ars__n" value="objetivo_monto_ars" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__objetivo_monto_ars">
+          <mxGeometry x="40" y="0" width="266" height="24" as="geometry">
+            <mxRectangle width="266" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__objetivo_monto_ars__t" value="numeric(18,2) ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__objetivo_monto_ars">
+          <mxGeometry x="306" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__cumplimiento_estimado_analista_pct" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales">
+          <mxGeometry x="0" y="198" width="408" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__cumplimiento_estimado_analista_pct__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__cumplimiento_estimado_analista_pct">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__cumplimiento_estimado_analista_pct__n" value="cumplimiento_estimado_analista_pct" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__cumplimiento_estimado_analista_pct">
+          <mxGeometry x="40" y="0" width="266" height="24" as="geometry">
+            <mxRectangle width="266" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__cumplimiento_estimado_analista_pct__t" value="numeric(7,2) ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__cumplimiento_estimado_analista_pct">
+          <mxGeometry x="306" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__tickets_vendidos" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales">
+          <mxGeometry x="0" y="222" width="408" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__tickets_vendidos__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__tickets_vendidos">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__tickets_vendidos__n" value="tickets_vendidos" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__tickets_vendidos">
+          <mxGeometry x="40" y="0" width="266" height="24" as="geometry">
+            <mxRectangle width="266" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__tickets_vendidos__t" value="integer ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__tickets_vendidos">
+          <mxGeometry x="306" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__monto_vendido_ars" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales">
+          <mxGeometry x="0" y="246" width="408" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__monto_vendido_ars__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__monto_vendido_ars">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__monto_vendido_ars__n" value="monto_vendido_ars" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__monto_vendido_ars">
+          <mxGeometry x="40" y="0" width="266" height="24" as="geometry">
+            <mxRectangle width="266" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__monto_vendido_ars__t" value="numeric(18,2) ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__monto_vendido_ars">
+          <mxGeometry x="306" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__cumplimiento_real_tickets_pct" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales">
+          <mxGeometry x="0" y="270" width="408" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__cumplimiento_real_tickets_pct__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__cumplimiento_real_tickets_pct">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__cumplimiento_real_tickets_pct__n" value="cumplimiento_real_tickets_pct" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__cumplimiento_real_tickets_pct">
+          <mxGeometry x="40" y="0" width="266" height="24" as="geometry">
+            <mxRectangle width="266" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__cumplimiento_real_tickets_pct__t" value="numeric ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__cumplimiento_real_tickets_pct">
+          <mxGeometry x="306" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__cumplimiento_real_monto_pct" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales">
+          <mxGeometry x="0" y="294" width="408" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__cumplimiento_real_monto_pct__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__cumplimiento_real_monto_pct">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__cumplimiento_real_monto_pct__n" value="cumplimiento_real_monto_pct" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__cumplimiento_real_monto_pct">
+          <mxGeometry x="40" y="0" width="266" height="24" as="geometry">
+            <mxRectangle width="266" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__cumplimiento_real_monto_pct__t" value="numeric ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__cumplimiento_real_monto_pct">
+          <mxGeometry x="306" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__brecha_tickets" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales">
+          <mxGeometry x="0" y="318" width="408" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__brecha_tickets__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__brecha_tickets">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__brecha_tickets__n" value="brecha_tickets" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__brecha_tickets">
+          <mxGeometry x="40" y="0" width="266" height="24" as="geometry">
+            <mxRectangle width="266" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__brecha_tickets__t" value="integer ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__brecha_tickets">
+          <mxGeometry x="306" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__brecha_monto_ars" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales">
+          <mxGeometry x="0" y="342" width="408" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__brecha_monto_ars__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__brecha_monto_ars">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__brecha_monto_ars__n" value="brecha_monto_ars" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__brecha_monto_ars">
+          <mxGeometry x="40" y="0" width="266" height="24" as="geometry">
+            <mxRectangle width="266" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__brecha_monto_ars__t" value="numeric ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__brecha_monto_ars">
+          <mxGeometry x="306" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__diferencia_vs_estimacion_pp" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales">
+          <mxGeometry x="0" y="366" width="408" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__diferencia_vs_estimacion_pp__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__diferencia_vs_estimacion_pp">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__diferencia_vs_estimacion_pp__n" value="diferencia_vs_estimacion_pp" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__diferencia_vs_estimacion_pp">
+          <mxGeometry x="40" y="0" width="266" height="24" as="geometry">
+            <mxRectangle width="266" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__diferencia_vs_estimacion_pp__t" value="numeric ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__diferencia_vs_estimacion_pp">
+          <mxGeometry x="306" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__estado_datos_ventas" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales">
+          <mxGeometry x="0" y="390" width="408" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__estado_datos_ventas__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__estado_datos_ventas">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__estado_datos_ventas__n" value="estado_datos_ventas" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__estado_datos_ventas">
+          <mxGeometry x="40" y="0" width="266" height="24" as="geometry">
+            <mxRectangle width="266" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__estado_datos_ventas__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__estado_datos_ventas">
+          <mxGeometry x="306" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__origen_objetivo" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales">
+          <mxGeometry x="0" y="414" width="408" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__origen_objetivo__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__origen_objetivo">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__origen_objetivo__n" value="origen_objetivo" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__origen_objetivo">
+          <mxGeometry x="40" y="0" width="266" height="24" as="geometry">
+            <mxRectangle width="266" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__origen_objetivo__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__origen_objetivo">
+          <mxGeometry x="306" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__origen_venta" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales">
+          <mxGeometry x="0" y="438" width="408" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__origen_venta__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__origen_venta">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__origen_venta__n" value="origen_venta" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__origen_venta">
+          <mxGeometry x="40" y="0" width="266" height="24" as="geometry">
+            <mxRectangle width="266" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__origen_venta__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_cumplimiento_objetivos_mensuales__origen_venta">
+          <mxGeometry x="306" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk__ticketup_bi__fact_objetivo_mensual_entidad_id_fkey" value="entidad_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Arial;fontSize=12;fontColor=#34495E;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#586D86;startArrow=ERzeroToMany;startFill=0;startSize=11;endArrow=ERmandOne;endFill=0;endSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl__ticketup_bi__fact_objetivo_mensual" target="tbl__ticketup_bi__dim_entidad_deportiva">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fk__ticketup_bi__fact_objetivo_mensual_periodo_id_fkey" value="periodo_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Arial;fontSize=12;fontColor=#34495E;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#586D86;startArrow=ERzeroToMany;startFill=0;startSize=11;endArrow=ERmandOne;endFill=0;endSize=11;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl__ticketup_bi__fact_objetivo_mensual" target="tbl__ticketup_bi__dim_periodo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fk__ticketup_bi__fact_venta_mensual_entidad_id_fkey" value="entidad_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Arial;fontSize=12;fontColor=#34495E;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#586D86;startArrow=ERzeroToMany;startFill=0;startSize=11;endArrow=ERmandOne;endFill=0;endSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl__ticketup_bi__fact_venta_mensual" target="tbl__ticketup_bi__dim_entidad_deportiva">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fk__ticketup_bi__fact_venta_mensual_periodo_id_fkey" value="periodo_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Arial;fontSize=12;fontColor=#34495E;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#586D86;startArrow=ERzeroToMany;startFill=0;startSize=11;endArrow=ERmandOne;endFill=0;endSize=11;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl__ticketup_bi__fact_venta_mensual" target="tbl__ticketup_bi__dim_periodo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep__vw_cumplimiento_objetivos_mensuales__dim_entidad_deportiva" value="JOIN" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Arial;fontSize=12;fontColor=#34495E;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#B08A2E;startArrow=none;startFill=0;startSize=11;endArrow=block;endFill=1;endSize=11;dashed=1;dashPattern=8 4;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl__ticketup_bi__dim_entidad_deportiva" target="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep__vw_cumplimiento_objetivos_mensuales__dim_periodo" value="JOIN" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Arial;fontSize=12;fontColor=#34495E;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#B08A2E;startArrow=none;startFill=0;startSize=11;endArrow=block;endFill=1;endSize=11;dashed=1;dashPattern=8 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl__ticketup_bi__dim_periodo" target="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep__vw_cumplimiento_objetivos_mensuales__fact_objetivo_mensual" value="FROM (base)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Arial;fontSize=12;fontColor=#34495E;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#B08A2E;startArrow=none;startFill=0;startSize=11;endArrow=block;endFill=1;endSize=11;dashed=1;dashPattern=8 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl__ticketup_bi__fact_objetivo_mensual" target="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep__vw_cumplimiento_objetivos_mensuales__fact_venta_mensual" value="LEFT JOIN" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Arial;fontSize=12;fontColor=#34495E;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#B08A2E;startArrow=none;startFill=0;startSize=11;endArrow=block;endFill=1;endSize=11;dashed=1;dashPattern=8 4;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl__ticketup_bi__fact_venta_mensual" target="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nota_grano" value="&lt;b&gt;Grano y medidas&lt;/b&gt;&lt;br&gt;• &lt;b&gt;fact_objetivo_mensual&lt;/b&gt; (9 filas): 1 objetivo por mes y entidad deportiva [UNIQUE (periodo_id, entidad_id)]. Medidas Σ: objetivo_tickets, objetivo_monto_ars, porcentaje_cumplimiento_estimado.&lt;br&gt;• &lt;b&gt;fact_venta_mensual&lt;/b&gt; (9 filas): ventas reales atribuidas por mes y entidad [UNIQUE (periodo_id, entidad_id)]. Medidas Σ: tickets_vendidos, monto_vendido_ars.&lt;br&gt;• Dimensiones conformadas: &lt;b&gt;dim_periodo&lt;/b&gt; (3 meses, periodo_id = AAAAMM) y &lt;b&gt;dim_entidad_deportiva&lt;/b&gt; (3 entidades). Compartirlas permite comparar objetivo vs. venta en el mismo grano (drill-across)." style="shape=note;size=18;whiteSpace=wrap;html=1;fillColor=#FFFBEA;strokeColor=#C9A53A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;spacingRight=12;fontFamily=Arial;fontSize=13;fontColor=#263238;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1258" width="698" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="nota_vista" value="&lt;b&gt;vw_cumplimiento_objetivos_mensuales&lt;/b&gt; (vista on-the-fly)&lt;br&gt;No se materializa: parte de fact_objetivo_mensual, hace JOIN con las dos dimensiones y LEFT JOIN con fact_venta_mensual por (periodo_id, entidad_id). Calcula cumplimiento real % (tickets y monto), brechas y diferencia vs. la estimación del analista; marca VENTAS_NO_DISPONIBLES si falta la venta.&lt;br&gt;&lt;i&gt;Otras vistas del esquema (presentación 2024, leen de ticketup; fuera de este modelo): vw_actividad_mensual_2024, vw_asistencia_2024, vw_detalle_ventas_2024, vw_fidelizacion_detalle_2024, vw_fidelizacion_top10_equipo_2024, vw_fidelizacion_top10_global_2024, vw_ventas_eventos_2024.&lt;/i&gt;" style="shape=note;size=18;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#CE983B;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;spacingRight=12;fontFamily=Arial;fontSize=13;fontColor=#263238;" vertex="1" parent="1">
+          <mxGeometry x="788" y="1258" width="698" height="170" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

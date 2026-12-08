@@ -1,0 +1,100 @@
+La estructura del diccionario puede tener el siguiente formato ejemplo:
+
+
+
+Tabla
+
+Campo
+
+Descripción
+
+Tipo
+
+Clave
+
+Regla
+
+fact_ventas
+
+venta_id
+
+Identificador de la venta
+
+INT
+
+PK
+
+Único
+
+fact_ventas
+
+fecha_id
+
+Fecha de la venta
+
+DATE
+
+FK
+
+Relación con dim_fecha
+
+fact_ventas
+
+evento_id
+
+Evento vendido
+
+INT
+
+FK
+
+Relación con dim_evento
+
+fact_ventas
+
+cliente_id
+
+Cliente comprador
+
+INT
+
+FK
+
+Relación con dim_cliente
+
+fact_ventas
+
+canal_id
+
+Canal de venta
+
+INT
+
+FK
+
+Web / App / Boletería
+
+fact_ventas
+
+cantidad_tickets
+
+Cantidad comprada
+
+INT
+
+-
+
+> 0
+
+fact_ventas
+
+importe_total
+
+Monto total
+
+DECIMAL(10,2)
+
+-
+
+>= 0
+

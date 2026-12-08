@@ -1,0 +1,126 @@
+# TicketUP SA - TP Final BI - entorno completo con Docker (contenedores LINUX).
+#
+# Un solo comando, desde esta carpeta:
+#     docker compose up -d --build
+# y seguir el avance con:
+#     docker compose logs -f cargador configurador
+#
+#   postgres     : PostgreSQL 16 (imagen propia, crea la base de aplicación de Metabase)
+#   cargador     : one-shot. Ejecuta los 59 scripts / 60 pasos y deja ticketup_tp con 38/38 controles OK.
+#                  Si la base ya estaba cargada (volumen pgdata), no la recrea.
+#   metabase     : herramienta BI (tablero de 4 pestañas)
+#   cube         : capa semántica / cubo OLAP (Playground, REST y API SQL), modelo copiado en la imagen
+#   configurador : one-shot. Crea el tablero de Metabase (si no existe) y concilia el cubo (8/8)
+#
+# Puertos publicados (docker/.env): PostgreSQL 5432 · Metabase 3001 · Cube 4010 · Cube SQL 15433.
+# Son distintos de los de la demo sin Docker (55432 / 3000 / 4000 / 15432): ambas pueden convivir.
+#
+# Recrear la base desde cero:  docker compose run --rm cargador python python/ejecutar_entrega.py postgresql://postgres:postgres@postgres:5432/postgres
+# Bajar todo:                  docker compose down        (con -v borra también los datos)
+name: ticketup-bi
+
+x-herramientas: &herramientas
+  build:
+    context: ..
+    dockerfile: docker/herramientas/Dockerfile
+  image: ticketup-bi/herramientas:1.0
+  restart: "no"
+
+services:
+  postgres:
+    build:
+      context: ..
+      dockerfile: docker/postgres/Dockerfile
+    image: ticketup-bi/postgres:1.0
+    environment:
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "${PG_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  cargador:
+    <<: *herramientas
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ${TICKETUP_CSV_DIR:-../datos}:/entrega/datos:ro   # carpeta con scanned_tickets.csv
+      - ../resultados:/entrega/resultados                 # salida de cada script
+    command: ["python", "python/ejecutar_entrega.py", "--si-no-existe",
+              "postgresql://postgres:postgres@postgres:5432/postgres"]
+
+  metabase:
+    image: metabase/metabase:v0.65.x          # misma rama que el JAR portable (v0.65.6)
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      MB_DB_TYPE: postgres
+      MB_DB_DBNAME: metabase_app
+      MB_DB_PORT: 5432
+      MB_DB_USER: postgres
+      MB_DB_PASS: postgres
+      MB_DB_HOST: postgres
+      MB_CHECK_FOR_UPDATES: "false"
+      MB_ANON_TRACKING_ENABLED: "false"
+      JAVA_TIMEZONE: America/Argentina/Buenos_Aires
+    ports:
+      - "${MB_PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:3000/api/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  cube:
+    build:
+      context: ..
+      dockerfile: docker/cube/Dockerfile
+    image: ticketup-bi/cube:1.0
+    depends_on:
+      cargador:
+        condition: service_completed_successfully   # el rol de lectura y la estrella deben existir
+    environment:
+      CUBEJS_DB_TYPE: postgres
+      CUBEJS_DB_HOST: postgres
+      CUBEJS_DB_PORT: 5432
+      CUBEJS_DB_NAME: ticketup_tp
+      CUBEJS_DB_USER: ticketup_dashboard_ro
+      CUBEJS_DB_PASS: TicketUP-RO-Demo-2026
+      CUBEJS_DEV_MODE: "true"
+      CUBEJS_API_SECRET: ticketup-demo-local-no-usar-en-produccion
+      CUBEJS_PG_SQL_PORT: 15432
+      CUBEJS_SQL_USER: cube
+      CUBEJS_SQL_PASSWORD: cube
+      CUBEJS_SCHEDULED_REFRESH_DEFAULT: "true"
+    ports:
+      - "${CUBE_PORT:-4000}:4000"
+      - "${CUBE_SQL_PORT:-15432}:15432"
+    restart: unless-stopped
+
+  configurador:
+    <<: *herramientas
+    depends_on:
+      cargador:
+        condition: service_completed_successfully
+      metabase:
+        condition: service_healthy
+      cube:
+        condition: service_healthy
+    environment:
+      MB_URL_PUBLICA: http://localhost:${MB_PORT:-3000}
+      CUBE_URL_PUBLICA: http://localhost:${CUBE_PORT:-4000}
+    volumes:
+      - ../demo_local:/entrega/demo_local_salida            # deja tablero_url_docker.txt en la notebook
+    command: ["sh", "-c", "configurar_y_probar && cp demo_local/tablero_url_docker.txt demo_local_salida/"]
+
+volumes:
+  pgdata:

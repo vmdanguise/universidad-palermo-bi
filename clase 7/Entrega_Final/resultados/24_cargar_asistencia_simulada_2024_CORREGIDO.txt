@@ -1,0 +1,4 @@
+===== 24_cargar_asistencia_simulada_2024_CORREGIDO.sql
+tickets_asi | intentos_asi
+22 | 22
+(1 filas)

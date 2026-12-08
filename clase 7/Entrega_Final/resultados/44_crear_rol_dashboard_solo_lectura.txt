@@ -1,0 +1,4 @@
+===== 44_crear_rol_dashboard_solo_lectura.sql
+puede_ver_esquema | puede_leer_vista | puede_insertar_hechos | ve_esquema_operacional
+True | True | False | False
+(1 filas)

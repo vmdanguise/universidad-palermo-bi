@@ -1,0 +1,89 @@
+===== 45_auditar_fuentes_dashboard_2024.sql
+area | tabla | estado | cantidad_columnas
+Asistencia | registro_acceso | PRESENTE | 9
+Base original | stg_scanned_tickets | PRESENTE | 13
+Base original | ticket | PRESENTE | 7
+Eventos | evento | PRESENTE | 6
+Eventos | organizacion_deportiva | PRESENTE | 1
+Fidelizacion | equipo | PRESENTE | 3
+Fidelizacion | equipo_evento | PRESENTE | 3
+Fidelizacion | usuario | PRESENTE | 1
+Fidelizacion | usuario_equipo | PRESENTE | 4
+Ventas | compra | PRESENTE | 7
+Ventas | detalle_compra | PRESENTE | 6
+(11 filas)
+
+tabla | posicion | columna | tipo_dato | admite_null
+compra | 1 | compra_id | bigint | NO
+compra | 2 | dim_user | text | NO
+compra | 3 | fecha_compra | timestamp with time zone | NO
+compra | 4 | estado_compra | text | NO
+compra | 5 | moneda | character | NO
+compra | 6 | referencia_externa | text | YES
+compra | 7 | origen_dato | text | NO
+detalle_compra | 1 | ticket_id | text | NO
+detalle_compra | 2 | compra_id | bigint | NO
+detalle_compra | 3 | precio_lista | numeric | NO
+detalle_compra | 4 | descuento | numeric | NO
+detalle_compra | 5 | importe_pagado | numeric | NO
+detalle_compra | 6 | origen_dato | text | NO
+equipo | 1 | equipo_id | text | NO
+equipo | 2 | nombre_equipo | text | NO
+equipo | 3 | origen_dato | text | NO
+equipo_evento | 1 | event_code | text | NO
+equipo_evento | 2 | equipo_id | text | NO
+equipo_evento | 3 | rol | text | NO
+evento | 1 | event_code | text | NO
+evento | 2 | sport_organization_code | text | NO
+evento | 3 | country_code | text | NO
+evento | 4 | event_type | text | NO
+evento | 5 | fecha_evento | date | YES
+evento | 6 | origen_fecha | text | NO
+organizacion_deportiva | 1 | sport_organization_code | text | NO
+registro_acceso | 1 | acceso_id | bigint | NO
+registro_acceso | 2 | qr_id | bigint | NO
+registro_acceso | 3 | ticket_id | text | NO
+registro_acceso | 4 | event_code | text | NO
+registro_acceso | 5 | fecha_intento | timestamp with time zone | NO
+registro_acceso | 6 | resultado | text | NO
+registro_acceso | 7 | motivo | text | YES
+registro_acceso | 8 | origen_dato | text | NO
+registro_acceso | 9 | asistente_dim_user | text | YES
+stg_scanned_tickets | 1 | ticket_id | text | YES
+stg_scanned_tickets | 2 | purchase_reference | text | YES
+stg_scanned_tickets | 3 | type | text | YES
+stg_scanned_tickets | 4 | grandstand | text | YES
+stg_scanned_tickets | 5 | sector | text | YES
+stg_scanned_tickets | 6 | event_code | text | YES
+stg_scanned_tickets | 7 | event_type | text | YES
+stg_scanned_tickets | 8 | mean_price | text | YES
+stg_scanned_tickets | 9 | country_name | text | YES
+stg_scanned_tickets | 10 | country_code | text | YES
+stg_scanned_tickets | 11 | sport_organization_code | text | YES
+stg_scanned_tickets | 12 | dim_user | text | YES
+stg_scanned_tickets | 13 | updated_at | text | YES
+ticket | 1 | ticket_id | text | NO
+ticket | 2 | ubicacion_evento_id | bigint | NO
+ticket | 3 | dim_user | text | YES
+ticket | 4 | type | text | NO
+ticket | 5 | purchase_reference | text | YES
+ticket | 6 | mean_price | numeric | NO
+ticket | 7 | updated_at | timestamp without time zone | NO
+usuario | 1 | dim_user | text | NO
+usuario_equipo | 1 | dim_user | text | NO
+usuario_equipo | 2 | equipo_id | text | NO
+usuario_equipo | 3 | fecha_declaracion | date | YES
+usuario_equipo | 4 | origen_afinidad | text | NO
+(60 filas)
+
+tabla | filas
+compra | 43
+detalle_compra | 252
+equipo | 3
+equipo_evento | 6
+evento | 53
+registro_acceso | 23
+stg_scanned_tickets | 100000
+ticket | 100277
+usuario_equipo | 36
+(9 filas)

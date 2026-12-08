@@ -1,0 +1,10 @@
+===== 53_crear_hechos_detalle_dw.sql
+tabla | filas
+dim_fecha | 1461
+dim_entidad | 9
+dim_evento | 53
+dim_cliente | 21946
+dim_ubicacion | 185
+fact_venta_ticket | 252
+fact_acceso | 23
+(7 filas)

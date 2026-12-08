@@ -1,0 +1,75 @@
+erDiagram
+    fact_venta_ticket {
+        text ticket_id PK
+        bigint compra_id "dimension degenerada"
+        integer fecha_compra_id FK
+        integer evento_key FK
+        integer cliente_key FK
+        integer ubicacion_key FK
+        text estado_compra
+        char moneda
+        text origen_dato
+        smallint cantidad "medida"
+        numeric precio_lista "medida"
+        numeric descuento "medida"
+        numeric importe_pagado "medida"
+    }
+    fact_acceso {
+        bigint acceso_id PK
+        text ticket_id "dimension degenerada"
+        integer fecha_acceso_id FK
+        integer evento_key FK
+        integer asistente_key FK
+        text resultado
+        text origen_dato
+        smallint ingreso_permitido "medida"
+        smallint acceso_denegado "medida"
+    }
+    dim_fecha {
+        integer fecha_id PK
+        date fecha UK
+        smallint anio
+        smallint trimestre
+        smallint numero_mes
+        text nombre_mes
+        integer periodo_id
+        text dia_semana
+        boolean es_fin_de_semana
+    }
+    dim_evento {
+        integer evento_key PK
+        text event_code UK
+        text tipo_evento
+        integer entidad_key FK
+        text pais
+        integer fecha_evento_id FK
+        text origen_fecha
+        text escenario
+    }
+    dim_entidad {
+        integer entidad_key PK
+        text codigo_entidad UK
+        text nombre_entidad
+        boolean es_escenario_demo
+    }
+    dim_cliente {
+        integer cliente_key PK
+        text dim_user UK
+        text equipo_afinidad
+        text nombre_equipo
+        boolean es_escenario_demo
+    }
+    dim_ubicacion {
+        integer ubicacion_key PK
+        text grandstand
+        text sector
+    }
+    dim_entidad ||--o{ dim_evento : "entidad_key"
+    dim_fecha |o--o{ dim_evento : "fecha_evento_id"
+    dim_cliente |o--o{ fact_acceso : "asistente_key"
+    dim_evento ||--o{ fact_acceso : "evento_key"
+    dim_fecha ||--o{ fact_acceso : "fecha_acceso_id"
+    dim_cliente ||--o{ fact_venta_ticket : "cliente_key"
+    dim_evento ||--o{ fact_venta_ticket : "evento_key"
+    dim_fecha ||--o{ fact_venta_ticket : "fecha_compra_id"
+    dim_ubicacion ||--o{ fact_venta_ticket : "ubicacion_key"

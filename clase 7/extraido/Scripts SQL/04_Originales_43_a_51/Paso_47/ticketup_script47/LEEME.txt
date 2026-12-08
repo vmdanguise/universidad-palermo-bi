@@ -1,0 +1,35 @@
+TICKETUP SA - SCRIPT 47 - PRIMERA VISTA DE LA PAGINA 3
+=====================================================
+
+Objetivo: conectar las ventas aprobadas de 2024 por evento a Google Data Studio.
+Se apoya en la conciliacion validada de Script 46 (39 compras, 244 tickets,
+9 eventos, ARS 9.900.000). NO incluye ventas simuladas de 2025.
+
+ORDEN DE EJECUCION EN SUPABASE SQL EDITOR
+
+1) Ejecutar 47_B1_crear_vista_ventas_eventos_2024.sql.
+   Debe finalizar sin error. CREATE OR REPLACE VIEW no modifica los datos base.
+   Si la vista ya existe con otra estructura incompatible, informar error antes
+   de intentar DROP o CASCADE.
+
+2) Ejecutar consultas de 47_B2_validar_vista_ventas_eventos_2024.sql
+   por separado (primero 2A; luego 2B).
+   Esperado: 9 filas; 244 tickets; ARS 9.900.000.
+   No sumar compras_con_tickets_en_evento para obtener compras globales.
+
+3) Solo una vez validada la vista, ejecutar el bloque de permisos
+   47_B3_permisos_dashboard_2024.sql. Debe indicar true para SELECT.
+
+4) Posteriormente en Data Studio se conectara la vista
+   ticketup_bi.vw_ventas_eventos_2024 usando el rol de solo lectura existente.
+
+NOTAS
+- Los datos son de un escenario academico simulado.
+- Compra aprobada y fecha_compra en 2024; fecha_evento en 2024; ARS.
+- El numero de eventos de 2024 en la tabla evento (15) NO es igual a
+  los eventos con compras aprobadas (9).
+- La vista tiene grano por evento. No permite inferir el numero global de
+  compras sumando las compras distintas de cada evento.
+- Si el valor cambia debido a nuevas cargas, validar antes de conectar.
+- La fecha de compra se filtra con el mismo criterio utilizado en
+  la consulta de conciliacion del script 46.

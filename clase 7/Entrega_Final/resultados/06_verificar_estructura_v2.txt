@@ -1,0 +1,23 @@
+===== 06_verificar_estructura_v2.sql
+table_name
+aforo_sector
+asignacion_localidad
+credencial_qr
+historial_relocalizacion
+localidad
+pago_ticket
+registro_acceso
+(7 filas)
+
+tabla | filas
+localidad_nueva | 0
+pago_ticket_nueva | 0
+qr_nueva | 0
+ticket_original | 100000
+staging_original | 100000
+(5 filas)
+
+trigger_name | event_object_table
+tr_validar_evento_acceso | registro_acceso
+tr_validar_evento_asignacion | asignacion_localidad
+(2 filas)

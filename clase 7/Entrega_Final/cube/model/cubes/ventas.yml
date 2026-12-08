@@ -1,0 +1,86 @@
+# Cubo de VENTAS: grano ticket vendido (ticketup_dw.fact_venta_ticket).
+# Medidas aditivas (tickets, monto) y no aditivas (compras = COUNT DISTINCT, precio medio).
+cubes:
+  - name: ventas
+    title: Ventas de tickets
+    sql: >
+      SELECT f.*,
+             TO_DATE(f.fecha_compra_id::text, 'YYYYMMDD') AS fecha_compra,
+             df.fecha AS fecha_evento
+      FROM ticketup_dw.fact_venta_ticket f
+      JOIN ticketup_dw.dim_evento e ON e.evento_key = f.evento_key
+      LEFT JOIN ticketup_dw.dim_fecha df ON df.fecha_id = e.fecha_evento_id
+
+    joins:
+      - name: eventos
+        relationship: many_to_one
+        sql: "{CUBE}.evento_key = {eventos}.evento_key"
+      - name: clientes
+        relationship: many_to_one
+        sql: "{CUBE}.cliente_key = {clientes}.cliente_key"
+      - name: ubicaciones
+        relationship: many_to_one
+        sql: "{CUBE}.ubicacion_key = {ubicaciones}.ubicacion_key"
+
+    measures:
+      - name: tickets
+        title: Tickets vendidos
+        type: count
+      - name: compras
+        title: Compras
+        type: count_distinct
+        sql: compra_id
+      - name: monto
+        title: Monto pagado
+        type: sum
+        sql: importe_pagado
+        format: currency
+      - name: precio_medio
+        title: Precio medio pagado
+        type: avg
+        sql: importe_pagado
+        format: currency
+
+    dimensions:
+      - name: ticket_id
+        sql: ticket_id
+        type: string
+        primary_key: true
+        public: true
+      - name: compra_id
+        sql: compra_id
+        type: number
+      - name: estado_compra
+        sql: estado_compra
+        type: string
+      - name: moneda
+        sql: moneda
+        type: string
+      - name: origen_dato
+        sql: origen_dato
+        type: string
+      - name: fecha_compra
+        sql: fecha_compra
+        type: time
+      - name: fecha_evento
+        title: Fecha del evento
+        sql: fecha_evento
+        type: time
+
+    segments:
+      # Mismo universo que las vistas 46_B2 / 47 / 48 / 51_B3 del tablero.
+      - name: universo_2024
+        title: Ventas aprobadas 2024 en ARS (evento 2024)
+        sql: >
+          {CUBE}.estado_compra = 'APROBADA' AND {CUBE}.moneda = 'ARS'
+          AND {CUBE}.fecha_compra >= DATE '2024-01-01' AND {CUBE}.fecha_compra < DATE '2025-01-01'
+          AND {CUBE}.fecha_evento >= DATE '2024-01-01' AND {CUBE}.fecha_evento < DATE '2025-01-01'
+
+    pre_aggregations:
+      # Roll-up mensual por club y tipo de evento: responde los gráficos del tablero sin
+      # recorrer el hecho. Cube elige automáticamente esta pre-agregación cuando sirve.
+      - name: mensual_por_club
+        measures: [tickets, monto]
+        dimensions: [eventos.club, eventos.tipo_evento, estado_compra, moneda]
+        time_dimension: fecha_evento
+        granularity: month

@@ -1,0 +1,7 @@
+===== 06_etl_oltp_a_dw.sql
+control | oltp | dw
+tickets vigentes | 5247 | 5247
+monto tickets (local) | 135239306.00 | 135239306.00
+ingresos OK | 4320 | 4320
+objetivos club-mes | 77 | 77
+(4 filas)

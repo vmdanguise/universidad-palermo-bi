@@ -1,0 +1,10 @@
+===== 12_probar_reglas_integridad.sql
+regla | prueba | resultado
+R10 | Ocupación mayor a la capacidad | BLOQUEADO OK
+R11 | Asiento duplicado | BLOQUEADO OK
+R12 | Segunda asignación vigente del mismo ticket | BLOQUEADO OK
+R13 | Asiento de otro evento | BLOQUEADO OK
+R14 | Segundo QR activo para el mismo ticket | BLOQUEADO OK
+R15 | Dos ingresos PERMITIDOS del mismo ticket | BLOQUEADO OK
+R15 | Ingreso con QR de otro evento | BLOQUEADO OK
+(7 filas)

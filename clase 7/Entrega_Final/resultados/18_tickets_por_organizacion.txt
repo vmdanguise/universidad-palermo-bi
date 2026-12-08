@@ -1,0 +1,12 @@
+===== 18_tickets_por_organizacion.sql
+organizacion | cantidad_tickets | porcentaje_total
+RCA | 39668 | 39.67
+ATS | 32164 | 32.16
+SAN | 17299 | 17.30
+ALZ | 8863 | 8.86
+LLA | 990 | 0.99
+DTO | 507 | 0.51
+TOR | 328 | 0.33
+LEO | 142 | 0.14
+NAC | 39 | 0.04
+(9 filas)

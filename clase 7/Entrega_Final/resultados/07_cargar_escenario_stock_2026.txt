@@ -1,0 +1,6 @@
+===== 07_cargar_escenario_stock_2026.sql
+ticket_id | asiento | estado
+DEMO_BI_STOCK_TK01 | A1 | CONFIRMADA
+DEMO_BI_STOCK_TK02 | A2 | RESERVADA
+DEMO_BI_STOCK_TK03 | A3 | CONFIRMADA
+(3 filas)

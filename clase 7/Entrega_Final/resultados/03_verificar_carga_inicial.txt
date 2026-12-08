@@ -1,0 +1,11 @@
+===== 03_verificar_carga_inicial.sql
+tabla | filas
+evento | 35
+organizacion_deportiva | 9
+pais | 2
+stg_scanned_tickets | 100000
+ticket | 100000
+tipo_ticket | 5
+ubicacion_evento | 518
+usuario | 21893
+(8 filas)

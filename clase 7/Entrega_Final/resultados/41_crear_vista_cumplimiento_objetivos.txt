@@ -1,0 +1,12 @@
+===== 41_crear_vista_cumplimiento_objetivos.sql
+periodo_id | entidad_deportiva | cumplimiento_real_tickets_pct | cumplimiento_real_monto_pct | brecha_tickets | brecha_monto_ars | diferencia_vs_estimacion_pp
+202501 | ATS | 87.00 | 89.17 | -130 | -1300000.00 | 2.00
+202501 | RCA | 80.67 | 82.78 | -290 | -3100000.00 | 2.67
+202501 | SAN | 96.88 | 99.44 | -25 | -50000.00 | 2.88
+202502 | ATS | 96.67 | 96.55 | -40 | -500000.00 | 5.67
+202502 | RCA | 82.50 | 83.75 | -280 | -3250000.00 | 0.50
+202502 | SAN | 96.84 | 96.36 | -30 | -400000.00 | 6.84
+202503 | ATS | 108.46 | 109.33 | 110 | 1400000.00 | 20.46
+202503 | RCA | 88.82 | 89.05 | -190 | -2300000.00 | 1.82
+202503 | SAN | 101.00 | 102.92 | 10 | 350000.00 | 5.00
+(9 filas)

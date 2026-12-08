@@ -1,0 +1,11 @@
+===== 51_B5_permisos_dashboard_vistas_2024.sql
+vista | puede_leer | puede_insertar | puede_actualizar | puede_eliminar
+vw_actividad_mensual_2024 | True | False | False | False
+vw_asistencia_2024 | True | False | False | False
+vw_cumplimiento_objetivos_mensuales | True | False | False | False
+vw_detalle_ventas_2024 | True | False | False | False
+vw_fidelizacion_detalle_2024 | True | False | False | False
+vw_fidelizacion_top10_equipo_2024 | True | False | False | False
+vw_fidelizacion_top10_global_2024 | True | False | False | False
+vw_ventas_eventos_2024 | True | False | False | False
+(8 filas)

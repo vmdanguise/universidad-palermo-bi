@@ -1,0 +1,4 @@
+===== 21_cargar_ventas_simuladas_2024.sql
+tickets_demo_clase3
+13
+(1 filas)

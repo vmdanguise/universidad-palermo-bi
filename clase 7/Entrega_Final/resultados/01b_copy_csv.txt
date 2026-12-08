@@ -1,0 +1,3 @@
+===== COPY_CSV
+Archivo: scanned_tickets.csv
+Filas importadas en staging: 100000

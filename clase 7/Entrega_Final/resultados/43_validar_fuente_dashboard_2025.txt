@@ -1,0 +1,4 @@
+===== 43_validar_fuente_dashboard_2025.sql
+combinaciones_mes_club | periodos | entidades | objetivo_tickets_total | tickets_vendidos_total | cumplimiento_tickets_global_pct | registros_csv_original | tickets_originales_presentes
+9 | 3 | 3 | 11050 | 10185 | 92.17 | 100000 | 100000
+(1 filas)

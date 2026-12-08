@@ -1,0 +1,13 @@
+===== 54_validar_hechos_detalle_dw.sql
+control | esperado | obtenido | estado
+01 fact_venta_ticket = detalle_compra | 252 | 252 | OK
+02 fact_acceso = registro_acceso | 23 | 23 | OK
+03 dim_evento = evento | 53 | 53 | OK
+04 Ventas 2024 tickets (vs vw_ventas_eventos_2024) | 244 | 244 | OK
+05 Ventas 2024 compras (vs vw_detalle_ventas_2024) | 39 | 39 | OK
+06 Ventas 2024 monto ARS | 9900000.00 | 9900000.00 | OK
+07 Asistencia 2024 ingresos permitidos | 19 | 19 | OK
+08 Asistencia 2024 asistentes únicos | 11 | 11 | OK
+09 Fidelidad: monto del top 1 global | 580000.00 | 580000.00 | OK
+10 Tickets sin evento con fecha (deben ser 0 en 2024) | 0 | 0 | OK
+(10 filas)

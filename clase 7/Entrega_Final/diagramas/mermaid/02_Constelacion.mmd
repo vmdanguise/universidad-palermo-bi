@@ -1,0 +1,67 @@
+erDiagram
+    dim_periodo {
+        integer periodo_id PK
+        date fecha_inicio UK
+        smallint anio
+        smallint numero_mes
+        text nombre_mes
+    }
+    dim_entidad_deportiva {
+        bigint entidad_id PK
+        text codigo_fuente UK
+        text nombre_entidad
+        text origen_dato
+    }
+    fact_objetivo_mensual {
+        bigint objetivo_id PK
+        integer periodo_id FK
+        bigint entidad_id FK
+        integer objetivo_tickets "medida"
+        numeric objetivo_monto_ars "medida"
+        numeric porcentaje_cumplimiento_estimado "medida"
+        text estimado_por
+        timestamptz fecha_estimacion
+        text observacion
+        text origen_dato
+    }
+    fact_venta_mensual {
+        bigint venta_mensual_id PK
+        integer periodo_id FK
+        bigint entidad_id FK
+        integer tickets_vendidos "medida"
+        numeric monto_vendido_ars "medida"
+        char moneda
+        text regla_atribucion
+        text origen_dato
+        text referencia_carga
+        timestamptz fecha_carga
+        text observacion
+    }
+    vw_cumplimiento_objetivos_mensuales {
+        integer periodo_id "vista on-the-fly"
+        smallint anio
+        smallint numero_mes
+        text nombre_mes
+        text entidad_deportiva
+        integer objetivo_tickets
+        numeric objetivo_monto_ars
+        numeric cumplimiento_estimado_analista_pct
+        integer tickets_vendidos
+        numeric monto_vendido_ars
+        numeric cumplimiento_real_tickets_pct
+        numeric cumplimiento_real_monto_pct
+        integer brecha_tickets
+        numeric brecha_monto_ars
+        numeric diferencia_vs_estimacion_pp
+        text estado_datos_ventas
+        text origen_objetivo
+        text origen_venta
+    }
+    dim_entidad_deportiva ||--o{ fact_objetivo_mensual : "entidad_id"
+    dim_periodo ||--o{ fact_objetivo_mensual : "periodo_id"
+    dim_entidad_deportiva ||--o{ fact_venta_mensual : "entidad_id"
+    dim_periodo ||--o{ fact_venta_mensual : "periodo_id"
+    dim_entidad_deportiva ||..o{ vw_cumplimiento_objetivos_mensuales : "JOIN"
+    dim_periodo ||..o{ vw_cumplimiento_objetivos_mensuales : "JOIN"
+    fact_objetivo_mensual ||..|| vw_cumplimiento_objetivos_mensuales : "FROM (base)"
+    fact_venta_mensual |o..o| vw_cumplimiento_objetivos_mensuales : "LEFT JOIN"

@@ -1,0 +1,16 @@
+===== 26_validar_convocatoria_2024.sql
+registros_csv | tickets_originales_presentes | tickets_simulados_p2 | intentos_simulados_p2
+100000 | 100000 | 22 | 22
+(1 filas)
+
+anio_evento | resultado | intentos | personas_distintas | procedencia
+2024 | DENEGADO | 1 | 1 | SIMULADO
+2024 | PERMITIDO | 19 | 11 | SIMULADO
+2025 | PERMITIDO | 2 | 2 | SIMULADO
+(3 filas)
+
+entidad_deportiva | ingresos_permitidos_2024 | fans_unicos_2024 | ingresos_repetidos_de_mismos_fans
+ATS | 7 | 5 | 2
+RCA | 6 | 4 | 2
+SAN | 6 | 3 | 3
+(3 filas)

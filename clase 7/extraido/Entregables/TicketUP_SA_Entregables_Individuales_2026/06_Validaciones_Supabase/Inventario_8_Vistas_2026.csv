@@ -1,0 +1,9 @@
+esquema,vista,cantidad_columnas
+ticketup_bi,vw_actividad_mensual_2024,11
+ticketup_bi,vw_asistencia_2024,11
+ticketup_bi,vw_cumplimiento_objetivos_mensuales,18
+ticketup_bi,vw_detalle_ventas_2024,12
+ticketup_bi,vw_fidelizacion_detalle_2024,13
+ticketup_bi,vw_fidelizacion_top10_equipo_2024,7
+ticketup_bi,vw_fidelizacion_top10_global_2024,5
+ticketup_bi,vw_ventas_eventos_2024,11

@@ -1,0 +1,4 @@
+===== 49_B4_permisos_vista_asistencia_2024.sql
+puede_ver_esquema | puede_leer_vista | puede_insertar | puede_actualizar | puede_eliminar
+True | True | False | False | False
+(1 filas)

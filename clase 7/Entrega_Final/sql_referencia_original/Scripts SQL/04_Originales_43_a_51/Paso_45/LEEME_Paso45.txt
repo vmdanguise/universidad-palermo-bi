@@ -1,0 +1,30 @@
+TicketUP SA | Página 3 del Dashboard BI | Script 45
+==================================================
+
+OBJETIVO
+Auditar, sin modificar datos, el esquema PostgreSQL 'ticketup' utilizado
+por los scripts de clase 3 (20 a 34). La página 3 mostrará eventos,
+asistencia y fidelización de 2024 como escenario académico simulado.
+
+PASOS EN SUPABASE
+1. SQL Editor > New query.
+2. Pegar el contenido de 45_auditar_fuentes_dashboard_2024.sql.
+3. Seleccionar SOLO el SELECT del BLOQUE 1, desde WITH hasta su punto y coma.
+4. Ejecutar y verificar 'PRESENTE' para las 11 tablas esperadas.
+5. Si todas están presentes, seleccionar y ejecutar SOLO el BLOQUE 2.
+   Compartir captura y, si la tabla es larga, exportar el resultado CSV.
+6. Ejecutar SOLO el BLOQUE 3 y compartir sus 9 recuentos.
+
+IMPORTANTE
+- Supabase SQL Editor puede mostrar solamente la última consulta al ejecutar
+  varias sentencias. Ejecutar los bloques de forma individual.
+- No hay INSERT, UPDATE, DELETE, CREATE ni GRANT en este script.
+- Los recuentos del bloque 3 NO son las cifras de los indicadores 2024;
+  para ello hacen falta filtros por estado, año y reglas de deduplicación.
+- No compartir contraseñas o credenciales de Supabase.
+- Si falta alguna tabla en el bloque 1, detenerse antes de ejecutar el 3.
+
+SIGUIENTE ENTREGABLE
+Con la auditoría validada, crearemos consultas/vistas específicas para
+2024, verificaremos los resultados históricos simulados de clase 3 y
+concederemos permisos limitados a la cuenta 'ticketup_dashboard_ro'.

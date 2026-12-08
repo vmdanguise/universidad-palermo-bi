@@ -1,0 +1,3 @@
+===== 05_ampliar_modelo_ticketup_v2.sql
+NOTICE: trigger "tr_validar_evento_asignacion" for relation "ticketup.asignacion_localidad" does not exist, skipping
+NOTICE: trigger "tr_validar_evento_acceso" for relation "ticketup.registro_acceso" does not exist, skipping

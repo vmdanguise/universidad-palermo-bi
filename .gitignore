@@ -1,0 +1,34 @@
+# ---------- Binarios y herramientas descargables (se reinstalan con scripts) ----------
+# Metabase portable (jar ~680 MB + Java 21 + datos locales): Clase6/metabase/instalar.ps1
+Clase6/metabase/herramientas/
+# Dependencias de Cube (~440 MB): se instalan con "npm ci" en clase 7/Entrega_Final/cube
+node_modules/
+# Datos locales de Cube Store
+.cubestore/
+
+# ---------- Duplicados y comprimidos ya extraídos ----------
+scanned_tickets (1).csv
+clase 7/Scripts SQL.zip
+clase 7/TicketUP_SA_Entregables_Individuales_2026.zip
+Clase3_Scripts/Clase3_Scripts.rar
+
+# ---------- Salidas generadas por máquina ----------
+clase 7/Entrega_Final/demo_local/tablero_url*.txt
+*.log
+*.trace.db
+pgdata/
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# ---------- Sistema / editores ----------
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*
+.vscode/
+.idea/

@@ -1,0 +1,5 @@
+1- Mediante el siguiente archivo csv adjunto scanned_tickets.
+
+2- Pensar una estructura de datos eficiente  para gestionar esta información y graficarla mediante alguna herramienta como https://www.drawio.com/
+
+3- Con base en estos datos y la esructura armada pensar la ingesta de datos en algún motor de base de datos.

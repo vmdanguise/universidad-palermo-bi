@@ -1,0 +1,22 @@
+* text=auto
+
+# Scripts que corren dentro de contenedores Linux: siempre LF
+*.sh       text eol=lf
+Dockerfile text eol=lf
+*.yml      text eol=lf
+*.yaml     text eol=lf
+.env       text eol=lf
+
+# Scripts de Windows: CRLF
+*.ps1 text eol=crlf
+
+# Datos: se versionan byte a byte (sin conversión de fin de línea)
+*.csv -text
+
+# Binarios
+*.png  binary
+*.webp binary
+*.pdf  binary
+*.xlsx binary
+*.docx binary
+*.drawio text

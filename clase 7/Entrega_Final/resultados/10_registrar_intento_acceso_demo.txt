@@ -1,0 +1,4 @@
+===== 10_registrar_intento_acceso_demo.sql
+ticket_id | event_code | resultado | motivo
+DEMO_BI_STOCK_TK02 | DEMO_BI_STOCK_2026 | DENEGADO | Pago no aprobado
+(1 filas)

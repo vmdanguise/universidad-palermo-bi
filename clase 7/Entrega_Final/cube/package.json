@@ -1,0 +1,12 @@
+{
+  "name": "ticketup-cube",
+  "private": true,
+  "description": "Capa semántica / cubo OLAP de TicketUP (alternativa sin Docker)",
+  "scripts": {
+    "dev": "cubejs-server"
+  },
+  "dependencies": {
+    "@cubejs-backend/postgres-driver": "^1.8.0",
+    "@cubejs-backend/server": "^1.8.0"
+  }
+}

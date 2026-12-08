@@ -1,0 +1,78 @@
+# Dimensiones conformadas del esquema estrella ticketup_dw (compartidas por ventas y accesos).
+cubes:
+  - name: eventos
+    title: Evento
+    sql: >
+      SELECT e.evento_key, e.event_code, e.tipo_evento, e.pais, e.origen_fecha, e.escenario,
+             en.codigo_entidad AS club, df.fecha AS fecha_evento
+      FROM ticketup_dw.dim_evento e
+      JOIN ticketup_dw.dim_entidad en ON en.entidad_key = e.entidad_key
+      LEFT JOIN ticketup_dw.dim_fecha df ON df.fecha_id = e.fecha_evento_id
+    measures:
+      - name: cantidad
+        title: Eventos
+        type: count
+    dimensions:
+      - name: evento_key
+        sql: evento_key
+        type: number
+        primary_key: true
+      - name: evento
+        sql: event_code
+        type: string
+      - name: tipo_evento
+        sql: tipo_evento
+        type: string
+      - name: club
+        title: Club / entidad deportiva
+        sql: club
+        type: string
+      - name: pais
+        sql: pais
+        type: string
+      - name: escenario
+        sql: escenario
+        type: string
+      - name: origen_fecha
+        sql: origen_fecha
+        type: string
+      - name: fecha
+        title: Fecha del evento
+        sql: fecha_evento
+        type: time
+
+  - name: clientes
+    title: Cliente
+    sql_table: ticketup_dw.dim_cliente
+    measures:
+      - name: cantidad
+        type: count
+    dimensions:
+      - name: cliente_key
+        sql: cliente_key
+        type: number
+        primary_key: true
+      - name: cliente
+        sql: dim_user
+        type: string
+      - name: equipo_afinidad
+        sql: equipo_afinidad
+        type: string
+      - name: nombre_equipo
+        sql: nombre_equipo
+        type: string
+
+  - name: ubicaciones
+    title: Ubicación
+    sql_table: ticketup_dw.dim_ubicacion
+    dimensions:
+      - name: ubicacion_key
+        sql: ubicacion_key
+        type: number
+        primary_key: true
+      - name: tribuna
+        sql: grandstand
+        type: string
+      - name: sector
+        sql: sector
+        type: string

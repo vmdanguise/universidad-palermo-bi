@@ -1,0 +1,40 @@
+TICKETUP SA - CLASE 6 - PASO 44
+
+OBJETIVO
+Crear un usuario de PostgreSQL con permisos limitados a la vista analítica
+ ticketup_bi.vw_cumplimiento_objetivos_mensuales.
+
+PASOS
+1. Abrir Supabase > SQL Editor.
+2. Ejecutar primero la consulta de comprobación previa (bloque 1).
+3. Si NO existe el usuario, configurar una contraseña fuerte y única.
+4. Descomentar y ejecutar SOLO la instrucción CREATE ROLE (bloque 2).
+5. Descomentar y ejecutar las tres sentencias GRANT (bloque 3).
+6. Descomentar y ejecutar la consulta de comprobación (bloque 4).
+7. Compartir una captura SOLO del resultado del bloque 4. NO compartir claves.
+
+SEGURIDAD
+- Los bloques 2, 3 y 4 están comentados por diseño: no se ejecutan por accidente.
+- Evitar guardar la consulta con la contraseña en un archivo o historial compartido.
+- Este rol no permite INSERT, UPDATE ni DELETE en la tabla de hechos.
+- No usar las credenciales del usuario postgres/superusuario en Data Studio.
+- Recomendada conexión SSL/TLS y restricciones IP cuando sea posible.
+
+CONEXIÓN POSTERIOR (NO ES PARTE DEL SCRIPT)
+Supabase > Connect > Session pooler (IPv4, normalmente 5432).
+En Data Studio: Crear > Fuente de datos > PostgreSQL > Básico.
+Usar host y puerto EXACTOS de Supabase; database=postgres;
+usuario=ticketup_dashboard_ro.PROJECT_REF; contraseña del nuevo usuario.
+En consulta personalizada:
+ SELECT *
+ FROM ticketup_bi.vw_cumplimiento_objetivos_mensuales
+ WHERE periodo_id BETWEEN 202501 AND 202503
+   AND entidad_deportiva IN ('ATS','RCA','SAN')
+
+El conector admite un solo SELECT, sin varias sentencias.
+Las credenciales deben introducirse directamente en la herramienta BI.
+
+DOCUMENTACIÓN OFICIAL
+https://supabase.com/docs/guides/database/postgres/roles
+https://supabase.com/docs/guides/database/connecting-to-postgres
+https://docs.cloud.google.com/data-studio/connect-to-postgresql
