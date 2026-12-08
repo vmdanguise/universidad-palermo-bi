@@ -39,7 +39,7 @@ Entrega_Final/
 ├─ docker/                   docker-compose.yml, .env, init/ y Dockerfiles (postgres/, cube/, herramientas/)
 ├─ diccionario/              generador y diccionario final
 ├─ diagramas/                generador y modelos ER, constelación y estrella
-├─ evidencias/               capturas de Metabase, Cube y Looker Studio (antecedente)
+├─ evidencias/               capturas de Metabase, Cube y las 4 páginas de Looker Studio (antecedente)
 └─ docs/                     informe, investigación, guion, validación, guía de Cube, generar_pdfs.py y pdf/
 ```
 

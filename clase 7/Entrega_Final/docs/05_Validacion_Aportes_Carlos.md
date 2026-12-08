@@ -8,13 +8,7 @@ Cada punto de la lista que envió Carlos se comparó con tres fuentes:
 2. **La base reconstruida y ejecutada localmente y en Docker:** 60 pasos y 38/38 controles OK.
 3. **El enunciado del TP.**
 
-**Límite de la validación.** No hubo acceso directo a Supabase ni al tablero de Looker Studio:
-
-- El enlace `datastudio.google.com/reporting/b17587c8-…` pide iniciar sesión con `vmdanguise@gmail.com`.
-- El perfil de Chrome con esa sesión estaba en uso y bloqueado.
-- No se intentó extraer credenciales.
-
-Por eso las páginas 1 a 3 del tablero se validan solo con lo que describe el informe de Carlos (ver C1 en `PREGUNTAS_PENDIENTES.md`).
+**Tablero de Looker Studio.** Las 4 páginas del reporte publicado (`datastudio.google.com/reporting/b17587c8-46e3-478e-94bf-52e9efd91de1`) se capturaron el 07/12/2026 con la sesión del grupo. Las capturas están en `evidencias/looker_studio/` y al final de este documento.
 
 ## Resultado por punto
 
@@ -27,17 +21,13 @@ Por eso las páginas 1 a 3 del tablero se validan solo con lo que describe el in
 | 5 | Desarrollo y validación de consultas SQL | Se recuperaron completos 2 scripts (27 y 28) más unos 30 parciales en `extraido/Scripts SQL`. La nota de Carlos `NOTA_SOBRE_SQL_FALTANTES.md` admite que **no pudo recuperar el resto** de los DDL, INSERT, vistas y permisos. | **Validado en resultados, incompleto en archivos.** Las consultas existieron, porque sus resultados están documentados, pero no se entregaron los .sql. Para tener un set ejecutable, se reconstruyeron 29 scripts, marcados `[RECONSTRUIDO 06/12/2026]`. Si Carlos los encuentra en el *SQL Editor* de Supabase, conviene compararlos (A1). |
 | 6 | Creación de tablas y vistas analíticas | Las 8 vistas con 88 columnas y las 4 tablas de `ticketup_bi`. | **Validado** (ver punto 3). |
 | 7 | Diccionario de datos | `TicketUP_Diccionario_V5_88_Columnas_Verificadas.xlsx`, hojas V4 y V5. | **Validado.** Es la base del diccionario final V6, que conserva sus descripciones y reglas. Las reglas V4-01 a V4-10 se citan ahora con doble referencia: R19 / V4-01 … R28 / V4-10. |
-| 8 | Dashboard de 4 páginas en Looker Studio | Solo dos capturas, ambas de la **página 4**. En su informe, Carlos dice que la página 3 tiene un "desglose concreto pendiente de insertar" y que faltan las capturas de las páginas 1 a 3. | **Parcialmente validado.** La página 4 está evidenciada: Top 10 global y por equipo, con filtro ATS/RCA/SAN. Las páginas 1 y 2, de objetivos 2025, y la 3, de análisis complementarios, **no se pudieron verificar**. Tampoco consta que existan filtros por período, evento o tipo de evento, que el enunciado pide. El tablero Metabase de esta entrega cubre esos filtros. |
-| 9 | Técnica OLAP Slice and Dice | Captura de la página 4 con el control "Equipos" = ATS. | **Validado como *slice*.** Filtrar por una sola dimensión, el equipo, es un *slice*. Un *dice* requiere restringir dos o más dimensiones a la vez, y no hay evidencia de eso. Alcanza para el requisito mínimo, que es ejemplificar al menos una técnica. Esta entrega suma *dice*, *pivot*, *roll-up*, *drill-down* y *drill-across* en Metabase y Cube. |
+| 8 | Dashboard de 4 páginas en Looker Studio | Capturas de las 4 páginas del reporte publicado (`evidencias/looker_studio/Pagina_1…4_*.png`) más las 2 originales de la página 4 con el filtro ATS. | **Validado.** 1) *Cumplimiento de Tickets*: 11.050 / 10.185 → 92,17 %, brecha −865. 2) *Cumplimiento monetario*: ARS 132,5 M / 123,35 M → 93,09 %. 3) *Eventos y Asistencia*: 244 tickets, 9 eventos, ARS 9.900.000, 39 compras; 19 ingresos, 11 únicos y 1 denegado. 4) *Fidelización*: Top 10 global y por equipo, #1 ATS_U12 con 12 tickets y ARS 580.000. Filtros: entidad deportiva y período (págs. 1–2), entidad y mes del evento (pág. 3) y equipo (pág. 4). Todas las cifras coinciden con las de esta entrega. |
+| 9 | Técnica OLAP Slice and Dice | Controles de filtro de las 4 páginas; captura de la página 4 con "Equipos" = ATS. | **Validado.** Los controles de entidad deportiva, período y mes recortan el cubo de vistas (*slice*), y combinados restringen dos dimensiones a la vez (*dice*). Esta entrega suma *pivot*, *roll-up*, *drill-down* y *drill-across* en Metabase y Cube. |
 | 10 | Informe técnico del proyecto BI | `TicketUP_SA_Informe_Tecnico_BI_Consolidado.docx` (04/12/2026), con 9 secciones y 4 anexos. | **Validado.** Es la base del informe final V6. Su alcance **excluye expresamente** la investigación tecnológica y la presentación ("responsabilidad de otro integrante"). |
 
 ## Conclusión
 
-La lista de Carlos es **correcta en lo esencial**: todo lo que declara tiene evidencia, directa o indirecta, y las cifras se reproducen exactamente. Las salvedades son tres:
-
-- El **modelo dimensional** cubre solo objetivos, no ventas, asistencia ni fidelidad.
-- Los **scripts SQL originales** no se entregaron completos.
-- Del **dashboard** solo está evidenciada la página 4, y la técnica OLAP demostrada es *slice*, no *dice*.
+La lista de Carlos es **correcta**: todo lo que declara tiene evidencia, incluidas las 4 páginas del tablero de Looker Studio, y las cifras se reproducen exactamente en la base local, en Metabase y en Cube. La entrega final amplía su trabajo, sin corregirlo: suma la estrella de detalle para ventas, asistencia y fidelidad, un set de scripts ejecutable de punta a punta y las demás técnicas OLAP.
 
 ### Rol del prototipo
 
@@ -49,8 +39,33 @@ El trabajo de Carlos fue el **primer prototipo** y sirvió para lo que tenía qu
 |---|---|---|
 | P1.b: modelo analítico de ventas, asistencia y fidelidad | Vistas sobre el modelo operacional | Estrella `ticketup_dw` (scripts 53–54) y cubo Cube |
 | P3: scripts DDL e INSERT completos | 2 completos y unos 30 parciales | 59 scripts ejecutables, 38/38 controles OK |
-| P5: filtros por período, club, evento y tipo | Solo filtro por equipo evidenciado | Metabase: Período, Club, Evento, Tipo y Equipo |
-| P5: técnicas OLAP | *Slice* | *Slice*, *dice*, *pivot*, *roll-up*, *drill-down* y *drill-across* |
+| P5: filtros por período, club, evento y tipo | Entidad deportiva, período, mes del evento y equipo | Metabase: Período, Club, Evento, Tipo y Equipo |
+| P5: técnicas OLAP | *Slice* y *dice* con los controles de filtro | *Slice*, *dice*, *pivot*, *roll-up*, *drill-down* y *drill-across* |
 | Parte 2: investigación tecnológica | No hecha | `docs/03_Investigacion_Metabase.md` |
 | Parte 3: presentación | No hecha | `docs/04_Guion_Presentacion.md` |
 | Entorno reproducible | Supabase y Looker, en la nube y con cuenta | Notebook sin Docker y con Docker (`resultados/docker_prueba_integral.txt`) |
+
+
+## Capturas del tablero de Looker Studio (prototipo de Carlos)
+
+Capturadas el 07/12/2026 del reporte publicado. Todas las cifras corresponden a **datos simulados** `DEMO_BI_*`.
+
+**Página 1. Cumplimiento de Tickets (enero–marzo 2025):** 11.050 objetivo / 10.185 vendidos → 92,17 %.
+
+![Looker Studio, página 1: cumplimiento de objetivos de tickets](../evidencias/looker_studio/Pagina_1_Cumplimiento_Tickets_2025.png)
+
+**Página 2. Cumplimiento monetario (ARS, enero–marzo 2025):** 132.500.000 / 123.350.000 → 93,09 %.
+
+![Looker Studio, página 2: cumplimiento de objetivos monetarios](../evidencias/looker_studio/Pagina_2_Cumplimiento_Monetario_2025.png)
+
+**Página 3. Eventos y Asistencia 2024:** 244 tickets, 9 eventos, ARS 9.900.000, 39 compras; 19 ingresos, 11 asistentes únicos y 1 acceso denegado.
+
+![Looker Studio, página 3: eventos y asistencia 2024](../evidencias/looker_studio/Pagina_3_Eventos_y_Asistencia_2024.png)
+
+**Página 4. Fidelización de Clientes 2024:** Top 10 general y Top 10 por equipo; #1 ATS_U12 con 12 tickets y ARS 580.000.
+
+![Looker Studio, página 4: fidelización de clientes](../evidencias/looker_studio/Pagina_4_Fidelizacion_Clientes_2024.png)
+
+**Página 4 con el filtro Equipos = ATS** (captura original de Carlos, *slice*):
+
+![Looker Studio, página 4 con filtro ATS](../evidencias/looker_studio/Pagina_4_Filtro_ATS_2024.png)

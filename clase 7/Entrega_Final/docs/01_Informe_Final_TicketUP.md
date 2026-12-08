@@ -88,7 +88,7 @@ La solución debe además mostrar esas respuestas en una herramienta de BI con f
 | Escenarios SQL `DEMO_BI_*` (SIMULADOS) | Reglas de stock, QR y relocalización (2026), ventas, asistencia y fidelidad 2024, y objetivos y ventas 2025. |
 | Archivos `resultados/*.txt` | Salida real de cada script en la ejecución del 06/12/2026. Todas las cifras de este informe salen de ahí. |
 | Metabase / Cube | Evidencia funcional de la capa de consumo (`evidencias/`). |
-| Looker Studio (Supabase) | Antecedente: tablero de 4 páginas de Carlos. Se conserva la captura de la página 4 como evidencia histórica. |
+| Looker Studio (Supabase) | Antecedente: tablero de 4 páginas de Carlos, con capturas de las 4 páginas en `evidencias/looker_studio/` (sección 10.4). |
 
 ### 2.4 Evolución respecto de la versión anterior
 
@@ -100,7 +100,7 @@ La versión del 04/12/2026 se implementó en **Supabase + Looker Studio**. Para 
 
 Los supuestos de la reconstrucción están en `PREGUNTAS_PENDIENTES.md`, secciones A1 a A8.
 
-> **El primer prototipo y por qué se cambió de herramienta.** El prototipo de Carlos Absueta (Supabase + Looker Studio) **cumplió su función**: validó el modelo operacional, las reglas de negocio, las vistas de 2024 y la conexión de una herramienta BI con un rol de solo lectura. También demostró la primera técnica OLAP, un *slice* por equipo en la página 4. En ese prototipo el "cubo" eran **vistas SQL agregadas en PostgreSQL** filtradas desde Looker Studio, sin un motor de cubos. Después **lo encaramos con otras herramientas, Metabase y Cube, para probar los resultados**. Las mismas cifras se reprodujeron de forma independiente: 244 tickets, ARS 9.900.000, ATS_U12 con ARS 580.000 y 92,17 % / 93,09 %. Además, se sumaron las operaciones OLAP que faltaban (roll-up, drill-down, pivot y dice) y pre-agregaciones. Que dos implementaciones distintas lleguen a los mismos números es la mejor prueba de que el modelo es correcto.
+> **El primer prototipo y por qué se cambió de herramienta.** El prototipo de Carlos Absueta (Supabase + Looker Studio) **cumplió su función**: validó el modelo operacional, las reglas de negocio, las vistas de 2024 y la conexión de una herramienta BI con un rol de solo lectura. También demostró las primeras técnicas OLAP: *slice* y *dice* con los controles de entidad deportiva, período, mes y equipo de sus 4 páginas (sección 10.4). En ese prototipo el "cubo" eran **vistas SQL agregadas en PostgreSQL** filtradas desde Looker Studio, sin un motor de cubos. Después **lo encaramos con otras herramientas, Metabase y Cube, para probar los resultados**. Las mismas cifras se reprodujeron de forma independiente: 244 tickets, ARS 9.900.000, ATS_U12 con ARS 580.000 y 92,17 % / 93,09 %. Además, se sumaron las operaciones OLAP que faltaban (roll-up, drill-down y pivot) y pre-agregaciones. Que dos implementaciones distintas lleguen a los mismos números es la mejor prueba de que el modelo es correcto.
 
 ---
 
@@ -479,7 +479,7 @@ Capturas generadas automáticamente con `demo_local/capturas_metabase.py`, sobre
 | `evidencias/metabase/02_Asistencia_2024.png` | KPIs de asistencia, convocatoria por club y actividad mensual |
 | `evidencias/metabase/03_Fidelizacion_2024.png` | Top 10 global y por equipo |
 | `evidencias/metabase/04_Objetivos_2025.png` | Cumplimiento global, objetivo vs. venta y matriz con semáforo |
-| `evidencias/looker_studio/` | Antecedente: página 4 de Looker Studio (filtro ATS = slice) |
+| `evidencias/looker_studio/` | Antecedente: las 4 páginas del tablero de Looker Studio de Carlos, más la página 4 con el filtro ATS (*slice*) |
 
 ---
 
@@ -555,6 +555,27 @@ Las capturas se generan con `python cube/capturas_cube.py` sobre el cubo real. L
 ![SQL generado contra la pre-agregación](../evidencias/cube/09_sql_generado_preagregacion.png)
 
 **Nota técnica.** En Windows, Cube Store, el almacén de pre-agregaciones, no funciona. En la demo sin Docker, las pre-agregaciones se materializan en PostgreSQL, en el esquema `ticketup_cube_preagg`, con el rol `ticketup_cube`, que solo tiene permiso de escritura en ese esquema. En Docker se usa Cube Store, que es la configuración recomendada.
+
+### 10.4 Antecedente: tablero de Looker Studio de Carlos (Supabase)
+
+El primer prototipo de Carlos Absueta tiene 4 páginas sobre las vistas de Supabase, consumidas con el rol `ticketup_dashboard_ro`. Sus cifras son las mismas que dan la base local, Metabase y Cube. Las capturas se tomaron el 07/12/2026 del reporte publicado. Todas corresponden a **datos simulados** `DEMO_BI_*`.
+
+| Página | Contenido | Filtros (*slice* / *dice*) | Cifras |
+|---|---|---|---|
+| 1. Cumplimiento de Tickets | Objetivo vs. vendido por período y club, ene–mar 2025 | Entidad deportiva, período | 11.050 / 10.185 → 92,17 %; brecha −865 |
+| 2. Cumplimiento monetario | Lo mismo en ARS | Entidad deportiva, período | 132,5 M / 123,35 M → 93,09 %; brecha −9,15 M |
+| 3. Eventos y Asistencia | Ventas por evento y club, asistencia y análisis mensual 2024 | Entidad deportiva, mes del evento | 244 tickets · 9 eventos · ARS 9.900.000 · 39 compras; 19 ingresos · 11 únicos · 1 denegado |
+| 4. Fidelización de Clientes | Top 10 general y por equipo, 2024 | Equipos | #1 ATS_U12: 12 tickets, ARS 580.000 |
+
+![Looker Studio, página 1: cumplimiento de tickets](../evidencias/looker_studio/Pagina_1_Cumplimiento_Tickets_2025.png)
+
+![Looker Studio, página 2: cumplimiento monetario](../evidencias/looker_studio/Pagina_2_Cumplimiento_Monetario_2025.png)
+
+![Looker Studio, página 3: eventos y asistencia 2024](../evidencias/looker_studio/Pagina_3_Eventos_y_Asistencia_2024.png)
+
+![Looker Studio, página 4: fidelización de clientes 2024](../evidencias/looker_studio/Pagina_4_Fidelizacion_Clientes_2024.png)
+
+![Looker Studio, página 4 con el filtro Equipos = ATS (slice)](../evidencias/looker_studio/Pagina_4_Filtro_ATS_2024.png)
 
 ---
 

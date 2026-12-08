@@ -9,7 +9,7 @@ Ninguna bloquea la ejecución: en cada caso se tomó el supuesto indicado y qued
 |---|----------|-------------------|---------------|
 | A1 | ¿Conservás los SQL originales que faltan? Con la numeración nueva son 02, 03, 05, 07, 09, 10, 12, 14, 17, 24 (corregido), 25, 30–34, 36–42, 44, 47, 48, 49_B2, 50_B3 y 51_B5 (29 scripts). | Se **reconstruyeron** a partir del diccionario V4/V5, las reglas y los resultados esperados de los scripts originales. Cada archivo comienza con `[RECONSTRUIDO 06/12/2026]`. Se **renumeraron**: el 09 original (asignar localidades) se integró al 07; 10→09, 12→10 y 13→12. Ya no hay script 13. Los permisos 47_B3, 48_B4, 50_B5 y 51_B5 quedaron en 51_B5. Los scripts 52–54 son **nuevos** (control final y estrella `ticketup_dw`). Todas las cifras de control dan OK (38/38, ver `resultados/52_*.txt` y `54_*.txt`). Si aparecen los originales, conviene compararlos con los reconstruidos. | `sql/` |
 | A2 | En 46_B2 el comentario dice "ARS 99.000.000", pero los LEEME 47/48/51 dicen 9.900.000. ¿Es una errata? | Se toma **ARS 9.900.000**, que es lo que da la base reconstruida (FID 9.330.000 + C3 570.000). | Informe, tablero |
-| A3 | ¿Tenés capturas de las páginas 1 a 3 de Looker Studio? | Las evidencias se rehicieron con el tablero local de Metabase (4 páginas). Las capturas de la página 4 de Looker se conservan como evidencia original. | `evidencias/` |
+| A3 | ¿Tenés capturas de las páginas 1 a 3 de Looker Studio? | Las evidencias se rehicieron con el tablero local de Metabase (4 páginas). **Resuelta el 07/12/2026:** se suman las capturas de las 4 páginas de Looker Studio (`evidencias/looker_studio/`). | `evidencias/` |
 | A4 | Script 24: ¿cómo se repartían por entidad los 6 eventos ASI de 2024? | ATS abril + mayo; RCA julio + octubre; SAN julio + noviembre; RCA marzo 2025. Reproduce ATS 7/5, RCA 6/4, SAN 6/3, 11 personas únicas y 1 DENEGADO de SAN. | 24, vistas 49/50 |
 | A5 | Script 30: ¿fechas de los eventos FID y precios por sector? | 2 eventos por equipo en 2024; Uk compra k tickets; cada 3.er ticket es VIP (ATS 35.000/75.000, RCA 30.000/65.000, SAN 25.000/55.000). Reproduce el Top 10 de las capturas (ATS_U12 580.000, RCA_U12 500.000, SAN_U12 420.000, ATS_U11 505.000...). Hay 2 compras de control fuera del universo: 1 PENDIENTE y 1 de 2023. | 30–33, 51 |
 | A6 | Script 34: ¿solo cambia la moneda COP→ARS sin convertir importes? | Sí (regla R03): los importes ficticios se reinterpretan como ARS. Se documenta como limitación. | 34, informe |
@@ -34,8 +34,8 @@ Ninguna bloquea la ejecución: en cada caso se tomó el supuesto indicado y qued
 
 ## C. Validación del trabajo de Carlos (07/12/2026)
 
-Ver `docs/05_Validacion_Aportes_Carlos.md`. Todo lo que Carlos declara tiene evidencia. Hay tres salvedades: el dimensional cubre solo objetivos, faltan los SQL originales y del tablero de Looker solo hay evidencia de la página 4.
+Ver `docs/05_Validacion_Aportes_Carlos.md`. Todo lo que Carlos declara tiene evidencia, incluidas las capturas de las 4 páginas del tablero de Looker Studio. El grupo confirmó que su trabajo es correcto.
 
 | # | Pregunta | Estado |
 |---|----------|--------|
-| C1 | ¿Pueden compartir las capturas de las páginas 1 a 3 del reporte de Looker Studio, o darle acceso de lectura a otra cuenta? El enlace pide iniciar sesión con vmdanguise@gmail.com. | Sin acceso automatizado. Esas páginas se validaron solo con la descripción del informe de Carlos. |
+| C1 | ¿Pueden compartir las capturas de las páginas 1 a 3 del reporte de Looker Studio? | **RESUELTA (07/12/2026).** Se capturaron las 4 páginas del reporte publicado con la sesión del grupo: `evidencias/looker_studio/Pagina_1…4_*.png`. Están en el informe (10.4) y en la validación. Por indicación del grupo, el trabajo de Carlos se da por correcto y no requiere más validación. |
