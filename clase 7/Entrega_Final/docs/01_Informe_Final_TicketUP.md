@@ -1,7 +1,8 @@
 # TicketUP SA – Informe final del Trabajo Práctico de BI
 
 **Asignatura:** Business Intelligence & Analytics · Maestría en IA – Universidad de Palermo
-**Integrantes:** Andrés Mercado · Carlos Absueta · Carlos DG · Vicente Danguise
+**Docente:** Ing. Rocío Vargas  
+**Integrantes:** Carlos Absueta E. · Vicente Matías Danguise · Carlos Delgado Garay · Andrés Mercado  
 **Versión:** Entrega final V6 – 07/12/2026 (consolida la versión de Carlos Absueta del 04/12/2026)
 
 | Componente | Herramienta (local y gratuita) | Dónde |

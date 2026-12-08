@@ -1,6 +1,7 @@
 # TicketUP SA — Diccionario de Datos Final (V6 Final)
 
-**Integrantes:** Andrés Mercado · Carlos Absueta · Carlos DG · Vicente Danguise  
+**Docente:** Ing. Rocío Vargas  
+**Integrantes:** Carlos Absueta E. · Vicente Matías Danguise · Carlos Delgado Garay · Andrés Mercado  
 
 **Fecha:** 06/12/2026 · **Fuente de verdad:** catálogo real de PostgreSQL `ticketup_tp` (tablas, columnas, tipos, PK/FK/UK, NOT NULL, CHECK, defaults y vistas) + descripciones curadas de los scripts SQL 01–54 y del diccionario V4/V5.
 

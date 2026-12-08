@@ -1,7 +1,7 @@
 # Business Intelligence & Analytics – TP Final TicketUP SA
 
 Maestría en IA, Universidad de Palermo, 2026.
-**Grupo:** Andrés Mercado · Carlos Absueta · Carlos DG · Vicente Danguise
+**Grupo:** Carlos Absueta E. · Vicente Matías Danguise · Carlos Delgado Garay · Andrés Mercado
 
 Solución de BI completa para **TicketUP SA**, una ticketera de eventos deportivos con control de acceso por QR. Incluye modelo operacional, constelación y estrella en **PostgreSQL 16**, tablero en **Metabase** y cubo OLAP en **Cube**. Todo es libre y corre local con **Docker**.
 

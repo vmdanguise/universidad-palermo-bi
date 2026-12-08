@@ -348,7 +348,8 @@ def escribir_md():
     L = [
         "# TicketUP SA – Guía paso a paso del Cube Playground",
         "",
-        "**Integrantes:** Andrés Mercado · Carlos Absueta · Carlos DG · Vicente Danguise  ",
+        "**Docente:** Ing. Rocío Vargas  ",
+        "**Integrantes:** Carlos Absueta E. · Vicente Matías Danguise · Carlos Delgado Garay · Andrés Mercado  ",
         "**Herramienta:** Cube Core v1.8 (cubo OLAP / capa semántica), sobre la estrella `ticketup_dw` y la constelación `ticketup_bi`.  ",
         "**Datos:** escenarios **simulados** `DEMO_BI_*` (2024 y 2025).",
         "",

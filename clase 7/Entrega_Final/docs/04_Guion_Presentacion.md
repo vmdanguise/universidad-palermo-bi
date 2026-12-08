@@ -1,8 +1,9 @@
 # TicketUP – TP Final – Parte 3: Guion de presentación (defensa de 30 minutos)
 
 > **Duración:** la defensa dura **30 minutos**: **26 minutos de exposición** y **4 de margen** para preguntas e imprevistos. El enunciado admite entre 10 y 30.
-> **Integrantes:** Andrés Mercado · Carlos Absueta · Carlos DG · Vicente Danguise.
-> **Oradores (propuesta, a confirmar por el grupo):** Vicente Danguise (apertura, arquitectura y cierre) · Carlos Absueta (modelos y KPIs: es el autor del ER, la constelación y el tablero Looker original) · Andrés Mercado (maneja la demo de Metabase y Cube) · Carlos DG (investigación tecnológica).
+> **Docente:** Ing. Rocío Vargas.
+> **Integrantes:** Carlos Absueta E. · Vicente Matías Danguise · Carlos Delgado Garay · Andrés Mercado.
+> **Oradores (propuesta, a confirmar por el grupo):** Vicente Danguise (apertura, arquitectura y cierre) · Carlos Absueta (modelos y KPIs: es el autor del ER, la constelación y el tablero Looker original) · Andrés Mercado (maneja la demo de Metabase y Cube) · Carlos Delgado Garay (investigación tecnológica).
 > **Pantallas de la demo:**
 >
 > | Herramienta | Docker (`levantar.ps1`) | Sin Docker |
@@ -40,7 +41,7 @@
 | 4 | Modelo dimensional, vistas y KPIs | 3:30 | 11:00 | Carlos Absueta | Constelación, estrella y `diagramas/04_Vistas_consumo.png`; tabla de KPIs |
 | 5 | **Demo Metabase en vivo** | 6:30 | 17:30 | Andrés Mercado (maneja) + Carlos Absueta (narra cifras) | Metabase |
 | 6 | **Demo Cube: movimientos OLAP** | 5:00 | 22:30 | Andrés Mercado (maneja) + Vicente Danguise (narra) | Cube Playground |
-| 7 | Investigación: Metabase (y Cube) | 2:30 | 25:00 | Carlos DG | Diapositivas de arquitectura, costos, ventajas/desventajas, comparación |
+| 7 | Investigación: Metabase (y Cube) | 2:30 | 25:00 | Carlos Delgado Garay | Diapositivas de arquitectura, costos, ventajas/desventajas, comparación |
 | 8 | Conclusiones y cierre | 1:00 | 26:00 | Vicente Danguise | Diapositiva de conclusiones |
 | — | Preguntas del jurado / margen | 4:00 | 30:00 | Los cuatro | Sección 5 de este guion |
 
@@ -53,7 +54,7 @@
 
 ### Bloque 1 – Apertura y problema (Vicente Danguise, 2:00)
 
-- "Somos Andrés Mercado, Carlos Absueta, Carlos DG y Vicente Danguise. Presentamos el proyecto de BI de **TicketUP SA**, una ticketera de eventos deportivos que vende entradas con QR."
+- "Somos Carlos Absueta, Vicente Danguise, Carlos Delgado Garay y Andrés Mercado. Presentamos el proyecto de BI de **TicketUP SA**, una ticketera de eventos deportivos que vende entradas con QR."
 - Problema de negocio: la empresa necesita **vender sin sobreventa**, **controlar el acceso** con QR y **analizar** ventas, asistencia, fidelidad de hinchas y cumplimiento de objetivos comerciales.
 - Preguntas que responde el tablero: ¿qué eventos venden más?, ¿qué club convoca más?, ¿qué mes tiene más eventos?, ¿quiénes son los hinchas más fieles?, ¿cumplimos los objetivos de venta?
 - Aclarar desde el inicio: "Los escenarios 2024 y 2025 son **simulados**; el dataset real es un CSV de 100.000 tickets escaneados."
@@ -120,7 +121,7 @@ Qué decir al empezar (20 s): "Cube es nuestro **cubo OLAP / capa semántica**. 
 
 Cierre del bloque: "Metabase es la cara visible; Cube garantiza que todos calculen igual. Y las cifras coinciden con el prototipo de Looker Studio: dos implementaciones distintas, los mismos números."
 
-### Bloque 7 – Investigación: Metabase (Carlos DG, 3:30)
+### Bloque 7 – Investigación: Metabase (Carlos Delgado Garay, 3:30)
 
 - **Qué es y arquitectura:** BI open source (AGPL); un **JAR** Java/Clojure con servidor web en el puerto 3000; **base de aplicación** H2 para demo y PostgreSQL/MySQL para producción; conectores para más de 20 motores; **query builder** (habilita pivot y drill-through) y **SQL nativo**; modelos y métricas como capa semántica liviana; caché, permisos por grupos, API REST, *embedding*, alertas y suscripciones. Despliegue: JAR, Docker (`metabase/metabase`) o Metabase Cloud.
 - **Costos (lista, verificados el 06/12/2026):** Open Source **gratis**; **Starter** USD 100/mes con 5 usuarios (+USD 6 por usuario); **Pro** USD 575/mes con 10 usuarios (+USD 12), mismo precio en la nube o autoalojado; **Enterprise** desde USD 20.000/año. Para 30 usuarios: Starter ≈ USD 2.705/año, Pro ≈ USD 8.810/año, contra USD 5.040/año de Power BI Pro.

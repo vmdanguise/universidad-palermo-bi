@@ -6,7 +6,7 @@ Contexto para que cualquier asistente de IA (Claude Code, Codex, Cursor, Copilot
 
 Es el TP Final de *Business Intelligence & Analytics* (Maestría en IA, UP, 2026). El caso es **TicketUP SA**, una ticketera de eventos deportivos con control de acceso por QR.
 
-- **Grupo:** Andrés Mercado, Carlos Absueta, Carlos DG y Vicente Danguise.
+- **Grupo:** Carlos Absueta E., Vicente Matías Danguise, Carlos Delgado Garay y Andrés Mercado.
 - **Entrega definitiva:** `clase 7/Entrega_Final/`. El resto del repo es historia de las clases y **no se modifica**, salvo que se pida explícitamente.
 - **Enunciado:** `Enunciado_TP_Final_BI_TicketUP.pdf`. Pide: ER, dimensional, diccionario, DDL e inserts, consultas, BI con filtros (período, club, evento y tipo) y al menos una técnica OLAP, una investigación tecnológica, una presentación de 10 a 30 minutos y un informe.
 

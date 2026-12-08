@@ -29,7 +29,8 @@ XLSX = os.path.join(SALIDA, "TicketUP_Diccionario_Final.xlsx")
 MD = os.path.join(SALIDA, "TicketUP_Diccionario_Final.md")
 FECHA = "06/12/2026"
 VERSION = "V6 Final"
-INTEGRANTES = "Andrés Mercado · Carlos Absueta · Carlos DG · Vicente Danguise"
+DOCENTE = "Ing. Rocío Vargas"
+INTEGRANTES = "Carlos Absueta E. · Vicente Matías Danguise · Carlos Delgado Garay · Andrés Mercado"
 
 ESQUEMA_DESC = {
     "ticketup": "Modelo operacional (OLTP) normalizado: staging del CSV scanned_tickets.csv, catálogos, "
@@ -288,6 +289,7 @@ def escribir_xlsx(tablas, vistas, conteos, resumen, base, version_pg):
     titulo(ws, "TICKETUP SA | DICCIONARIO DE DATOS FINAL", "Trabajo Práctico Final · Business Intelligence & Analytics · Maestría en IA (UP)", 2)
     datos = [
         ("Documento", "Diccionario de datos final del modelo TicketUP SA"),
+        ("Docente", DOCENTE),
         ("Integrantes", INTEGRANTES),
         ("Versión", VERSION),
         ("Fecha", FECHA),
@@ -404,7 +406,7 @@ def md_esc(v):
 
 def escribir_md(tablas, vistas, conteos, resumen):
     L = [f"# TicketUP SA — Diccionario de Datos Final ({VERSION})", "",
-         f"**Integrantes:** {INTEGRANTES}  ", "",
+         f"**Docente:** {DOCENTE}  ", f"**Integrantes:** {INTEGRANTES}  ", "",
          f"**Fecha:** {FECHA} · **Fuente de verdad:** catálogo real de PostgreSQL `ticketup_tp` "
          "(tablas, columnas, tipos, PK/FK/UK, NOT NULL, CHECK, defaults y vistas) + descripciones curadas de los scripts SQL 01–54 "
          "y del diccionario V4/V5.", "",

@@ -1,7 +1,8 @@
 # TicketUP – TP Final – Parte 2: Investigación tecnológica: Metabase
 
 > **Materia:** Business Intelligence & Analytics – Maestría en Inteligencia Artificial, Universidad de Palermo
-> **Integrantes:** Andrés Mercado · Carlos Absueta · Carlos DG · Vicente Danguise
+> **Docente:** Ing. Rocío Vargas
+> **Integrantes:** Carlos Absueta E. · Vicente Matías Danguise · Carlos Delgado Garay · Andrés Mercado
 > **Tecnología investigada:** Metabase (edición Open Source, con referencia a Metabase Cloud, Pro y Enterprise)
 > **Tecnología complementaria (anexo):** Cube, como capa semántica / cubo OLAP
 > **Contexto de aplicación:** PostgreSQL 16 local de TicketUP SA: esquema operacional `ticketup`, esquema analítico `ticketup_bi` (constelación mensual) y esquema estrella de detalle `ticketup_dw`
