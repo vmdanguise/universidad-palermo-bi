@@ -64,6 +64,52 @@ erDiagram
         text grandstand
         text sector
     }
+    vw_accesos_detalle {
+        bigint acceso_id "vista plana"
+        text ticket_id
+        date fecha_acceso
+        text evento
+        text tipo_evento
+        text club
+        text pais
+        date fecha_evento
+        smallint anio_evento
+        smallint mes_evento
+        text nombre_mes_evento
+        text escenario
+        text asistente
+        text resultado
+        text origen_dato
+        smallint ingreso_permitido
+        smallint acceso_denegado
+    }
+    vw_ventas_detalle {
+        text ticket_id "vista plana"
+        bigint compra_id
+        date fecha_compra
+        text evento
+        text tipo_evento
+        text club
+        text pais
+        date fecha_evento
+        smallint anio_evento
+        smallint mes_evento
+        text nombre_mes_evento
+        smallint trimestre_evento
+        text escenario
+        text cliente
+        text equipo_afinidad
+        text nombre_equipo
+        text tribuna
+        text sector
+        text estado_compra
+        char moneda
+        text origen_dato
+        smallint cantidad
+        numeric precio_lista
+        numeric descuento
+        numeric importe_pagado
+    }
     dim_entidad ||--o{ dim_evento : "entidad_key"
     dim_fecha |o--o{ dim_evento : "fecha_evento_id"
     dim_cliente |o--o{ fact_acceso : "asistente_key"
@@ -73,3 +119,14 @@ erDiagram
     dim_evento ||--o{ fact_venta_ticket : "evento_key"
     dim_fecha ||--o{ fact_venta_ticket : "fecha_compra_id"
     dim_ubicacion ||--o{ fact_venta_ticket : "ubicacion_key"
+    dim_cliente ||..o{ vw_accesos_detalle : "lee dim"
+    dim_entidad ||..o{ vw_accesos_detalle : "lee dim"
+    dim_evento ||..o{ vw_accesos_detalle : "lee dim"
+    dim_fecha ||..o{ vw_accesos_detalle : "lee dim"
+    fact_acceso ||..|| vw_accesos_detalle : "lee hecho"
+    dim_cliente ||..o{ vw_ventas_detalle : "lee dim"
+    dim_entidad ||..o{ vw_ventas_detalle : "lee dim"
+    dim_evento ||..o{ vw_ventas_detalle : "lee dim"
+    dim_fecha ||..o{ vw_ventas_detalle : "lee dim"
+    dim_ubicacion ||..o{ vw_ventas_detalle : "lee dim"
+    fact_venta_ticket ||..|| vw_ventas_detalle : "lee hecho"

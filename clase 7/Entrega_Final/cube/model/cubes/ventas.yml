@@ -84,3 +84,10 @@ cubes:
         dimensions: [eventos.club, eventos.tipo_evento, estado_compra, moneda]
         time_dimension: fecha_evento
         granularity: month
+      # Mismo roll-up restringido al universo 2024 del tablero (244 tickets / ARS 9.900.000).
+      - name: mensual_por_club_2024
+        measures: [tickets, monto]
+        dimensions: [eventos.club, eventos.tipo_evento]
+        segments: [universo_2024]
+        time_dimension: fecha_evento
+        granularity: month

@@ -39,6 +39,10 @@ La lista de Carlos es **correcta en lo esencial**: todo lo que declara tiene evi
 - Los **scripts SQL originales** no se entregaron completos.
 - Del **dashboard** solo está evidenciada la página 4, y la técnica OLAP demostrada es *slice*, no *dice*.
 
+### Rol del prototipo
+
+El trabajo de Carlos fue el **primer prototipo** y sirvió para lo que tenía que servir: validar el modelo, las reglas, las vistas de 2024 y la conexión de BI con un rol de solo lectura en una herramienta real. También mostró una primera técnica OLAP, el *slice* por equipo. Ahí no hubo un motor de cubos: el "cubo" eran vistas SQL agregadas en Supabase, consumidas por Looker Studio con consultas personalizadas. **Después se encaró con otra herramienta (Metabase + Cube, locales y gratuitas) para probar los resultados.** Las cifras del prototipo se reprodujeron exactamente y se completaron las técnicas OLAP restantes.
+
 ### Lo que **no** estaba en el trabajo de Carlos y se completó en esta entrega
 
 | Requisito del enunciado | Estado anterior | Cómo quedó |

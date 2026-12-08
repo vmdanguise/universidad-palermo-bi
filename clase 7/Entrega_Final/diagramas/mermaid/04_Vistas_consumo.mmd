@@ -1,0 +1,96 @@
+%%{init: {"themeCSS": ".flowchart-link.edge-pattern-dotted { stroke-dasharray: 6 4 !important; }"}}%%
+flowchart LR
+    classDef fuente fill:#F2F2F2,stroke:#8C8C8C,color:#333333
+    classDef hecho fill:#D5E8D4,stroke:#538C68,color:#17334B
+    classDef dim fill:#DAE8FC,stroke:#527BA8,color:#17334B
+    classDef vista fill:#FFF2CC,stroke:#CE983B,stroke-dasharray:6 3,color:#4A3A10
+    subgraph src_ticketup["ticketup · tablas operacionales"]
+        direction TB
+        ticketup__compra["ticketup.compra"]
+        ticketup__detalle_compra["ticketup.detalle_compra"]
+        ticketup__equipo["ticketup.equipo"]
+        ticketup__evento["ticketup.evento"]
+        ticketup__registro_acceso["ticketup.registro_acceso"]
+        ticketup__ticket["ticketup.ticket"]
+        ticketup__ubicacion_evento["ticketup.ubicacion_evento"]
+        ticketup__usuario_equipo["ticketup.usuario_equipo"]
+    end
+    subgraph src_ticketup_bi["ticketup_bi · constelación"]
+        direction TB
+        ticketup_bi__dim_entidad_deportiva["ticketup_bi.dim_entidad_deportiva"]
+        ticketup_bi__dim_periodo["ticketup_bi.dim_periodo"]
+        ticketup_bi__fact_objetivo_mensual["ticketup_bi.fact_objetivo_mensual"]
+        ticketup_bi__fact_venta_mensual["ticketup_bi.fact_venta_mensual"]
+    end
+    subgraph src_ticketup_dw["ticketup_dw · estrella"]
+        direction TB
+        ticketup_dw__dim_cliente["ticketup_dw.dim_cliente"]
+        ticketup_dw__dim_entidad["ticketup_dw.dim_entidad"]
+        ticketup_dw__dim_evento["ticketup_dw.dim_evento"]
+        ticketup_dw__dim_fecha["ticketup_dw.dim_fecha"]
+        ticketup_dw__dim_ubicacion["ticketup_dw.dim_ubicacion"]
+        ticketup_dw__fact_acceso["ticketup_dw.fact_acceso"]
+        ticketup_dw__fact_venta_ticket["ticketup_dw.fact_venta_ticket"]
+    end
+    subgraph bi_consumo["ticketup_bi · capa de consumo 2024"]
+        direction TB
+        ticketup_bi__vw_actividad_mensual_2024["<b>vw_actividad_mensual_2024</b><br/>11 columnas"]
+        ticketup_bi__vw_asistencia_2024["<b>vw_asistencia_2024</b><br/>11 columnas"]
+        ticketup_bi__vw_detalle_ventas_2024["<b>vw_detalle_ventas_2024</b><br/>12 columnas"]
+        ticketup_bi__vw_fidelizacion_detalle_2024["<b>vw_fidelizacion_detalle_2024</b><br/>13 columnas"]
+        ticketup_bi__vw_fidelizacion_top10_equipo_2024["<b>vw_fidelizacion_top10_equipo_2024</b><br/>7 columnas"]
+        ticketup_bi__vw_fidelizacion_top10_global_2024["<b>vw_fidelizacion_top10_global_2024</b><br/>5 columnas"]
+        ticketup_bi__vw_ventas_eventos_2024["<b>vw_ventas_eventos_2024</b><br/>11 columnas"]
+    end
+    subgraph bi_const["ticketup_bi · constelación mensual"]
+        direction TB
+        ticketup_bi__vw_cumplimiento_objetivos_mensuales["<b>vw_cumplimiento_objetivos_mensuales</b><br/>18 columnas"]
+    end
+    subgraph dw_planas["ticketup_dw · vistas planas de la estrella"]
+        direction TB
+        ticketup_dw__vw_accesos_detalle["<b>vw_accesos_detalle</b><br/>17 columnas"]
+        ticketup_dw__vw_ventas_detalle["<b>vw_ventas_detalle</b><br/>25 columnas"]
+    end
+    ticketup__evento -.-> ticketup_bi__vw_actividad_mensual_2024
+    ticketup_bi__vw_asistencia_2024 -.-> ticketup_bi__vw_actividad_mensual_2024
+    ticketup__evento -.-> ticketup_bi__vw_asistencia_2024
+    ticketup__registro_acceso -.-> ticketup_bi__vw_asistencia_2024
+    ticketup__compra -.-> ticketup_bi__vw_detalle_ventas_2024
+    ticketup__detalle_compra -.-> ticketup_bi__vw_detalle_ventas_2024
+    ticketup__evento -.-> ticketup_bi__vw_detalle_ventas_2024
+    ticketup__ticket -.-> ticketup_bi__vw_detalle_ventas_2024
+    ticketup__ubicacion_evento -.-> ticketup_bi__vw_detalle_ventas_2024
+    ticketup__compra -.-> ticketup_bi__vw_fidelizacion_detalle_2024
+    ticketup__detalle_compra -.-> ticketup_bi__vw_fidelizacion_detalle_2024
+    ticketup__evento -.-> ticketup_bi__vw_fidelizacion_detalle_2024
+    ticketup__ticket -.-> ticketup_bi__vw_fidelizacion_detalle_2024
+    ticketup__ubicacion_evento -.-> ticketup_bi__vw_fidelizacion_detalle_2024
+    ticketup__equipo -.-> ticketup_bi__vw_fidelizacion_top10_equipo_2024
+    ticketup__usuario_equipo -.-> ticketup_bi__vw_fidelizacion_top10_equipo_2024
+    ticketup_bi__vw_fidelizacion_detalle_2024 -.-> ticketup_bi__vw_fidelizacion_top10_equipo_2024
+    ticketup_bi__vw_fidelizacion_detalle_2024 -.-> ticketup_bi__vw_fidelizacion_top10_global_2024
+    ticketup__compra -.-> ticketup_bi__vw_ventas_eventos_2024
+    ticketup__detalle_compra -.-> ticketup_bi__vw_ventas_eventos_2024
+    ticketup__evento -.-> ticketup_bi__vw_ventas_eventos_2024
+    ticketup__ticket -.-> ticketup_bi__vw_ventas_eventos_2024
+    ticketup__ubicacion_evento -.-> ticketup_bi__vw_ventas_eventos_2024
+    ticketup_bi__dim_entidad_deportiva -.-> ticketup_bi__vw_cumplimiento_objetivos_mensuales
+    ticketup_bi__dim_periodo -.-> ticketup_bi__vw_cumplimiento_objetivos_mensuales
+    ticketup_bi__fact_objetivo_mensual -.-> ticketup_bi__vw_cumplimiento_objetivos_mensuales
+    ticketup_bi__fact_venta_mensual -.-> ticketup_bi__vw_cumplimiento_objetivos_mensuales
+    ticketup_dw__dim_cliente -.-> ticketup_dw__vw_accesos_detalle
+    ticketup_dw__dim_entidad -.-> ticketup_dw__vw_accesos_detalle
+    ticketup_dw__dim_evento -.-> ticketup_dw__vw_accesos_detalle
+    ticketup_dw__dim_fecha -.-> ticketup_dw__vw_accesos_detalle
+    ticketup_dw__fact_acceso -.-> ticketup_dw__vw_accesos_detalle
+    ticketup_dw__dim_cliente -.-> ticketup_dw__vw_ventas_detalle
+    ticketup_dw__dim_entidad -.-> ticketup_dw__vw_ventas_detalle
+    ticketup_dw__dim_evento -.-> ticketup_dw__vw_ventas_detalle
+    ticketup_dw__dim_fecha -.-> ticketup_dw__vw_ventas_detalle
+    ticketup_dw__dim_ubicacion -.-> ticketup_dw__vw_ventas_detalle
+    ticketup_dw__fact_venta_ticket -.-> ticketup_dw__vw_ventas_detalle
+    class ticketup__compra,ticketup__detalle_compra,ticketup__equipo,ticketup__evento,ticketup__registro_acceso,ticketup__ticket,ticketup__ubicacion_evento,ticketup__usuario_equipo fuente
+    class ticketup_bi__fact_objetivo_mensual,ticketup_bi__fact_venta_mensual,ticketup_dw__fact_acceso,ticketup_dw__fact_venta_ticket hecho
+    class ticketup_bi__dim_entidad_deportiva,ticketup_bi__dim_periodo,ticketup_dw__dim_cliente,ticketup_dw__dim_entidad,ticketup_dw__dim_evento,ticketup_dw__dim_fecha,ticketup_dw__dim_ubicacion dim
+    class ticketup_bi__vw_actividad_mensual_2024,ticketup_bi__vw_asistencia_2024,ticketup_bi__vw_detalle_ventas_2024,ticketup_bi__vw_fidelizacion_detalle_2024,ticketup_bi__vw_fidelizacion_top10_equipo_2024,ticketup_bi__vw_fidelizacion_top10_global_2024,ticketup_bi__vw_ventas_eventos_2024,ticketup_bi__vw_cumplimiento_objetivos_mensuales,ticketup_dw__vw_accesos_detalle,ticketup_dw__vw_ventas_detalle vista
+    linkStyle default stroke:#B08A2E,stroke-width:1.6px

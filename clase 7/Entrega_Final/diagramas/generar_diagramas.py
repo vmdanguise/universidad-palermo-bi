@@ -209,6 +209,7 @@ class Drawio:
         self.nombre = nombre
         self.celdas: list[ET.Element] = []
         self.cajas: dict[str, tuple[float, float, float, float]] = {}  # id -> caja absoluta (x, y, w, h)
+        self.resumen_consumo: dict[str, int] = {}
         self.max_x = 0.0
         self.max_y = 0.0
 
@@ -523,7 +524,6 @@ class Ruta:
     fd: float = 0.5
     clave_o: float | None = None
     clave_d: float | None = None
-    y_superior: float | None = None  # ruta larga: sube a este canal horizontal y entra por arriba del destino
     puntos: list[tuple[float, float]] = field(default_factory=list)
 
 
@@ -679,6 +679,151 @@ def niveles_vistas(esq: Esquema, vistas: set[str]) -> dict[str, int]:
     return nivel
 
 
+W_FUENTE, H_FUENTE, GAP_PILA = 230, 52, 46
+# Orden vertical de las vistas de nivel 1 (las de nivel 2 se ubican junto a la vista que leen).
+ORDEN_CONSUMO = ["vw_asistencia_2024", "vw_fidelizacion_detalle_2024", "vw_detalle_ventas_2024",
+                 "vw_ventas_eventos_2024"]
+
+
+def zona_consumo(dz: Drawio, esq: Esquema, vistas: list[str], titulo: str, subtitulo: str,
+                 x0: float, y0: float, ancho_min: float) -> dict[str, int]:
+    """Zona con vistas en columnas por nivel (nivel 1 lee solo tablas; nivel 2 lee otra vista) y cajas compactas
+    para las tablas fuente que no pertenecen a la zona. Aristas punteadas ruteadas por canales sin pisar cajas."""
+    vset = set(vistas)
+    nivel = niveles_vistas(esq, vset)
+    nodos: dict[str, dict] = {}
+    for v in vistas:
+        w, h, _, _ = medir_tabla(esq.tablas[v])
+        orden = ORDEN_CONSUMO.index(v) if v in ORDEN_CONSUMO else len(ORDEN_CONSUMO) + vistas.index(v)
+        nodos[sid("tbl", esq.nombre, v)] = {"col": nivel[v], "w": w, "h": h, "vista": esq.tablas[v], "orden": orden}
+    deps: list[tuple[str, str, str, str, str]] = []  # (celda origen, celda vista, vista, esquema fuente, fuente)
+    for v in vistas:
+        for e, n in esq.fuentes.get(v, []):
+            c = id_relacion(esq.nombre, e, n, vset)
+            deps.append((c, sid("tbl", esq.nombre, v), v, e, n))
+            if c not in nodos:
+                nodos[c] = {"col": None, "w": W_FUENTE, "h": H_FUENTE, "fuente": (e, n), "consumidores": []}
+            if "fuente" in nodos[c]:
+                nodos[c]["consumidores"].append(sid("tbl", esq.nombre, v))
+    for nd in nodos.values():
+        if "fuente" in nd:
+            nd["col"] = 0
+    ncol = max(nd["col"] for nd in nodos.values()) + 1
+
+    # ---- posiciones horizontales: ancho de columna + hueco con un canal por arista que lo atraviesa
+    cruces_hueco = [0] * max(1, ncol - 1)
+    for c_o, c_d, *_ in deps:
+        for g in range(nodos[c_o]["col"], nodos[c_d]["col"]):
+            cruces_hueco[g] += 1
+    ancho_col = [max(nd["w"] for nd in nodos.values() if nd["col"] == k) for k in range(ncol)]
+    xs = [x0]
+    for k in range(1, ncol):
+        xs.append(xs[-1] + ancho_col[k - 1] + ancho_hueco(cruces_hueco[k - 1]))
+    x_fin = xs[-1] + ancho_col[-1]
+    if x_fin - x0 < ancho_min:  # repartir el sobrante en los huecos para ocupar el ancho del diagrama
+        extra = (ancho_min - (x_fin - x0)) / max(1, ncol - 1)
+        xs = [x + i * extra for i, x in enumerate(xs)]
+        x_fin = xs[-1] + ancho_col[-1]
+
+    # ---- posiciones verticales
+    y_cont = y0 + 120
+    top: dict[str, float] = {}
+
+    def centro(c: str) -> float:
+        return top[c] + nodos[c]["h"] / 2
+
+    for k in range(1, ncol):
+        vk = sorted((c for c, nd in nodos.items() if nd["col"] == k and "vista" in nd), key=lambda c: nodos[c]["orden"])
+        if k == 1:
+            y = y_cont
+            for c in vk:
+                top[c] = y
+                y += nodos[c]["h"] + GAP_PILA
+        else:
+            items = []
+            for c in vk:
+                padres = [o for o, d, *_ in deps if d == c and o in top]
+                deseado = sum(centro(p) for p in padres) / len(padres) if padres else y_cont
+                items.append((c, deseado, nodos[c]["h"]))
+            top.update(apilar(items, GAP_PILA))
+    items = []
+    for c, nd in nodos.items():
+        if nd["col"] == 0:
+            cons = [d for o, d, *_ in deps if o == c]
+            items.append((c, sum(centro(d) for d in cons) / len(cons), nd["h"]))
+    top.update(apilar(items, 30))
+    for k in range(ncol):
+        en_col = [c for c in top if nodos[c]["col"] == k]
+        desfase = y_cont - min(top[c] for c in en_col)
+        if desfase > 0:
+            for c in en_col:
+                top[c] += desfase
+    y_max = max(top[c] + nodos[c]["h"] for c in top)
+
+    # ---- dibujo: fondo, títulos, cajas
+    dz.fondo(sid("zona", esq.nombre, "consumo"), titulo, x0 - 30, y0, max(x_fin, x0 + ancho_min) - x0 + 60,
+             y_max - y0 + 50, relleno="#FFFDF5", borde="#CE983B")
+    dz.texto(sid("zona", esq.nombre, "consumo_sub"), subtitulo, x0 - 10, y0 + 46, x_fin - x0, 40, tam=14,
+             color="#6B5520")
+    for k in range(ncol):
+        etiqueta = "Tablas fuente" if k == 0 else f"Vistas de nivel {k}" + (
+            " (leen tablas)" if k == 1 else " (leen otra vista)")
+        dz.texto(sid("zona", esq.nombre, f"col{k}"), f"<i>{etiqueta}</i>", xs[k], y_cont - 34, ancho_col[k], 24,
+                 tam=13, color="#8A6D1F", negrita=True)
+    for c in sorted(top, key=lambda c: (nodos[c]["col"], top[c])):
+        nd = nodos[c]
+        if "vista" in nd:
+            dibujar_tabla(dz, nd["vista"], xs[nd["col"]], top[c], COL_VISTA)
+        else:
+            dibujar_fuente(dz, nd["fuente"][0], nd["fuente"][1], xs[nd["col"]], top[c], nd["w"], nd["h"])
+
+    # ---- carriles horizontales para aristas que saltan una columna
+    rutas: list[Ruta] = []
+    carril: dict[str, float] = {}
+    usados: dict[float, int] = {}
+    for c_o, c_d, v, e, n in deps:
+        r = Ruta(sid("dep", v, e, n), c_o, c_d, "R", "L")
+        co, cd = nodos[c_o]["col"], nodos[c_d]["col"]
+        if cd - co > 1:
+            k = co + 1
+            cajas = sorted((top[c], top[c] + nodos[c]["h"]) for c in top if nodos[c]["col"] == k)
+            cand = [cajas[0][0] - 28] + [(a[1] + b[0]) / 2 for a, b in zip(cajas, cajas[1:])] + [cajas[-1][1] + 28]
+            if cd - co > 2:
+                print(f"  AVISO: {r.id} salta {cd - co - 1} columnas; se usa un único carril")
+            base = min(cand, key=lambda y: abs(y - centro(c_d)))
+            i = usados.get(base, 0)
+            usados[base] = i + 1
+            carril[r.id] = base + (i - (i > 0)) * 12 * (1 if i % 2 else -1)
+            r.clave_o = r.clave_d = carril[r.id]
+        rutas.append(r)
+    repartir_anclas(dz, rutas)
+
+    tramos: list[dict[str, tuple[float, float]]] = [dict() for _ in range(max(1, ncol - 1))]
+    ys_ruta: dict[str, list[float]] = {}
+    for r in rutas:
+        co, cd = nodos[r.origen]["col"], nodos[r.destino]["col"]
+        ys = ([punto_ancla(dz, r.origen, r.lado_o, r.fo)[1]] + [carril.get(r.id, 0.0)] * (cd - co - 1)
+              + [punto_ancla(dz, r.destino, r.lado_d, r.fd)[1]])
+        ys_ruta[r.id] = ys
+        for i, g in enumerate(range(co, cd)):
+            tramos[g][r.id] = (ys[i], ys[i + 1])
+    total_cruces = 0
+    x_canal: list[dict[str, float]] = []
+    for g in range(ncol - 1):
+        xc, nc = canales(tramos[g], xs[g] + ancho_col[g], xs[g + 1])
+        x_canal.append(xc)
+        total_cruces += nc
+    for r in rutas:
+        co, cd = nodos[r.origen]["col"], nodos[r.destino]["col"]
+        ys = ys_ruta[r.id]
+        r.puntos = []
+        for i, g in enumerate(range(co, cd)):
+            r.puntos += [(x_canal[g][r.id], ys[i]), (x_canal[g][r.id], ys[i + 1])]
+    dibujar_rutas(dz, rutas)
+    return {"vistas": len(vistas), "fuentes": sum(1 for nd in nodos.values() if "fuente" in nd),
+            "aristas": len(rutas), "cruces": total_cruces, "y_fin": y_max + 50}
+
+
 def lista_medidas(t: Tabla, cols: list[str]) -> str:
     faltan = [c for c in cols if c not in {x.nombre for x in t.columnas}]
     if faltan:
@@ -743,11 +888,12 @@ def generar_constelacion(esq: Esquema) -> Drawio:
     aristas_fk_dim(dz, esq, anclas)
     anclas_vista = {fo.nombre: ((1, 0.5), (0, 0.5)), fv.nombre: ((0, 0.5), (1, 0.5)),
                     dp.nombre: ((0.5, 1), (0.5, 0)), de.nombre: ((0.5, 0), (0.5, 1))}
-    for origen in esq.dependencias.get(VISTA_BI, []):
+    for e, origen in esq.fuentes.get(VISTA_BI, []):
         salida, entrada = anclas_vista.get(origen, (None, None))
-        dz.arista(sid("dep", VISTA_BI, origen), ETIQUETA_DEP_VISTA.get(origen, "lee"),
+        dz.arista(sid("dep", VISTA_BI, e, origen), ETIQUETA_DEP_VISTA.get(origen, "lee"),
                   estilo_arista_dim(salida, entrada, "none", "block", punteada=True),
-                  sid("tbl", esq.nombre, origen), sid("tbl", esq.nombre, VISTA_BI))
+                  id_relacion(esq.nombre, e, origen, {VISTA_BI} | {t.nombre for t in esq.tablas_base}),
+                  sid("tbl", esq.nombre, VISTA_BI))
 
     y_n = y_e + m[de.nombre][1] + 70
     w_n = (ancho_total - 30) / 2
@@ -767,9 +913,15 @@ def generar_constelacion(esq: Esquema) -> Drawio:
             "No se materializa: parte de fact_objetivo_mensual, hace JOIN con las dos dimensiones y LEFT JOIN con "
             "fact_venta_mensual por (periodo_id, entidad_id). Calcula cumplimiento real % (tickets y monto), "
             "brechas y diferencia vs. la estimación del analista; marca VENTAS_NO_DISPONIBLES si falta la venta.<br>"
-            f"<i>Otras vistas del esquema (presentación 2024, leen de ticketup; fuera de este modelo): "
-            f"{', '.join(otras)}.</i>",
+            f"<i>Las otras {len(otras)} vistas del esquema forman la capa de consumo 2024 (zona inferior).</i>",
             x_fo + w_n + 30, y_n, w_n, 170, relleno="#FFF8E1", borde="#CE983B")
+
+    dz.resumen_consumo = zona_consumo(
+        dz, esq, otras, "Capa de consumo 2024 (vistas sobre el esquema operacional ticketup)",
+        "Vistas de presentación del tablero 2024 (ventas, asistencia y fidelización). No usan la constelación: "
+        "leen directamente las tablas operacionales, dibujadas en gris como cajas compactas (columnas en el ER). "
+        "Línea punteada = la vista lee esa tabla o vista (dependencias reales de pg_depend / pg_rewrite).",
+        x_fo + 30, y_n + 170 + 90, ancho_total - 60)
     return dz
 
 
@@ -779,6 +931,89 @@ MEDIDAS_DW = {
     "fact_acceso": ["ingreso_permitido", "acceso_denegado"],
 }
 DEGENERADAS_DW = {"fact_venta_ticket": ["compra_id"], "fact_acceso": ["ticket_id"]}
+
+
+# Vista plana -> hecho bajo el cual se dibuja.
+POS_VISTA_DW = {"vw_ventas_detalle": "fact_venta_ticket", "vw_accesos_detalle": "fact_acceso"}
+
+
+def consumo_estrella(dz: Drawio, esq: Esquema, columna_central: set[str], x_c: float, cw: float) -> dict[str, int]:
+    """Franja inferior con las vistas planas del DW. Cada arista sale de su fuente (por abajo si nada la tapa, o
+    por el costado hacia un canal vertical junto a la columna central) y baja a un carril horizontal propio.
+    Orden de carriles y anclas: el canal más cercano a la vista usa el carril más alto y el ancla más cercana,
+    lo que evita cruces entre aristas de una misma vista."""
+    T = esq.tablas
+    vistas = [v.nombre for v in esq.vistas]
+    if not vistas:
+        return {"vistas": 0, "aristas": 0}
+    abajo_central = max(columna_central, key=lambda n: dz.cajas[sid("tbl", esq.nombre, n)][1])
+    y_lane0 = dz.max_y + 70
+    n_carriles = max(len(esq.fuentes.get(v, [])) for v in vistas)
+    PASO_LANE = 16
+    y_vistas = y_lane0 + PASO_LANE * n_carriles + 50
+
+    medidas = {v: medir_tabla(T[v]) for v in vistas}
+    xs_v: dict[str, float] = {}
+    x_libre = dz.max_x + 120
+    for v in vistas:
+        hecho = POS_VISTA_DW.get(v)
+        if hecho and sid("tbl", esq.nombre, hecho) in dz.cajas:
+            hx, _, hw, _ = dz.cajas[sid("tbl", esq.nombre, hecho)]
+            xs_v[v] = hx + hw / 2 - medidas[v][0] / 2
+        else:
+            print(f"  AVISO: vista {v} sin posición configurada; se ubica a la derecha")
+            xs_v[v] = x_libre
+            x_libre += medidas[v][0] + 80
+    x_min = min(min(xs_v.values()), min(c[0] for c in dz.cajas.values())) - 30
+    x_max = max(xs_v[v] + medidas[v][0] for v in vistas) + 30
+    alto = max(medidas[v][1] for v in vistas)
+    dz.fondo(sid("zona", esq.nombre, "consumo"), "Capa de consumo BI: vistas planas sobre la estrella "
+             "(una vista ancha por hecho para Metabase y Cube)", x_min, y_lane0 - 40, x_max - x_min,
+             y_vistas - y_lane0 + alto + 80, relleno="#FFFDF5", borde="#CE983B", titulo_abajo=True)
+    for v in vistas:
+        dibujar_tabla(dz, T[v], xs_v[v], y_vistas, COL_VISTA)
+
+    # canales laterales para fuentes de la columna central (salvo la de más abajo, que sale por abajo)
+    laterales = sorted((n for n in columna_central if n != abajo_central),
+                       key=lambda n: -dz.cajas[sid("tbl", esq.nombre, n)][1])
+    rutas_total = 0
+    for v in vistas:
+        celda_v = sid("tbl", esq.nombre, v)
+        vx, _, vw, _ = dz.cajas[celda_v]
+        centro_v = vx + vw / 2
+        lado = "L" if centro_v < x_c else "R"
+        aristas = []
+        for e, n in esq.fuentes.get(v, []):
+            celda = sid("tbl", e, n)
+            if celda not in dz.cajas:
+                raise RuntimeError(f"{v} lee {e}.{n}, que no está dibujada en la estrella")
+            sx, sy, sw, sh = dz.cajas[celda]
+            if n in laterales:
+                rango = laterales.index(n)
+                cx = x_c - 22 - 18 * rango if lado == "L" else x_c + cw + 22 + 18 * rango
+                salida, pto = (lado, 0.8), (sx if lado == "L" else sx + sw, sy + 0.8 * sh)
+            else:
+                f = 0.5
+                if n == abajo_central or n == POS_VISTA_DW.get(v) or n in POS_VISTA_DW.values():
+                    f = 0.3 if lado == "L" else 0.7
+                cx = sx + f * sw
+                salida, pto = ("B", f), (cx, sy + sh)
+            aristas.append({"id": sid("dep", v, e, n), "celda": celda, "salida": salida, "pto": pto, "cx": cx})
+        der = sorted((a for a in aristas if a["cx"] >= centro_v), key=lambda a: a["cx"])
+        izq = sorted((a for a in aristas if a["cx"] < centro_v), key=lambda a: -a["cx"])
+        for grupo, signo in ((der, 1), (izq, -1)):
+            for i, a in enumerate(grupo):
+                frac = 0.5 + signo * (i + 1) / (2 * (len(grupo) + 1))
+                a["ancla"] = round(frac, 3)
+                a["lane"] = y_lane0 + PASO_LANE * i
+        for a in aristas:
+            ax = vx + a["ancla"] * vw
+            puntos = [(a["cx"], a["pto"][1])] if a["salida"][0] in "LR" else []
+            puntos += [(a["cx"], a["lane"]), (ax, a["lane"])]
+            dz.arista(a["id"], "", estilo_dependencia(restriccion(*a["salida"]), (a["ancla"], 0)),
+                      a["celda"], celda_v, puntos)
+            rutas_total += 1
+    return {"vistas": len(vistas), "aristas": rutas_total}
 
 
 def marcas_dw(nombre: str) -> dict[str, str]:
@@ -862,8 +1097,9 @@ def generar_estrella(esq: Esquema) -> Drawio:
             "<b>Conformidad:</b> dim_fecha usa fecha_id AAAAMMDD y su periodo_id (AAAAMM) conforma con "
             "ticketup_bi.dim_periodo. dim_evento referencia a dim_entidad y a dim_fecha (fecha del evento): "
             "pequeño copo de nieve para no repetir el club ni el calendario.<br>"
-            f"<i>Vistas planas para BI: {', '.join(planas)}.</i>",
+            f"<i>Vistas planas para BI (franja inferior): {', '.join(planas)}.</i>",
             x_n, y_f + 365, W_NOTA, 235, relleno="#EEF5FF", borde="#527BA8")
+    dz.resumen_consumo = consumo_estrella(dz, esq, {df.nombre, dv.nombre, dn.nombre, dc.nombre}, x_c, cw)
     return dz
 
 
@@ -943,7 +1179,7 @@ def mermaid_constelacion(esq: Esquema) -> str:
     lineas += relaciones_mermaid(esq)
     card_vista = {"fact_objetivo_mensual": "||..||", "fact_venta_mensual": "|o..o|",
                   "dim_periodo": "||..o{", "dim_entidad_deportiva": "||..o{"}
-    for origen in esq.dependencias.get(VISTA_BI, []):
+    for _, origen in esq.fuentes.get(VISTA_BI, []):
         lineas.append(f'    {origen} {card_vista.get(origen, "||..o{")} {VISTA_BI} : '
                       f'"{ETIQUETA_DEP_VISTA.get(origen, "lee")}"')
     return "\n".join(lineas)
@@ -959,13 +1195,89 @@ def mermaid_estrella(esq: Esquema) -> str:
         com = {c: "medida" for c in MEDIDAS_DW.get(nombre, [])}
         com.update({c: "dimension degenerada" for c in DEGENERADAS_DW.get(nombre, [])})
         lineas += entidad_mermaid(t, [c.nombre for c in t.columnas], com)
+    for v in esq.vistas:
+        lineas += entidad_mermaid(v, [c.nombre for c in v.columnas], {v.columnas[0].nombre: "vista plana"})
     lineas += relaciones_mermaid(esq)
+    for v in esq.vistas:
+        for e, n in esq.fuentes.get(v.nombre, []):
+            rol = "lee hecho" if n.startswith("fact_") else "lee dim"
+            lineas.append(f'    {n} {"||..||" if n.startswith("fact_") else "||..o{"} {v.nombre} : "{rol}"')
     return "\n".join(lineas)
 
 
+def nodo_mmd(esquema: str, nombre: str) -> str:
+    return sid(esquema, nombre)
+
+
+def mermaid_vistas(bi: Esquema, dw: Esquema) -> str:
+    """Flowchart LR: tablas fuente -> vistas (nombre + cantidad de columnas), agrupado por capa."""
+    consumo = [v.nombre for v in bi.vistas if v.nombre != VISTA_BI]
+    grupos = [
+        ("bi_consumo", "ticketup_bi · capa de consumo 2024", bi, consumo),
+        ("bi_const", "ticketup_bi · constelación mensual", bi, [VISTA_BI]),
+        ("dw_planas", "ticketup_dw · vistas planas de la estrella", dw, [v.nombre for v in dw.vistas]),
+    ]
+    vistas = {(g[2].nombre, v) for g in grupos for v in g[3]}
+    fuentes: dict[str, list[str]] = {}
+    for _, _, esq, vs in grupos:
+        for v in vs:
+            for e, n in esq.fuentes.get(v, []):
+                if (e, n) not in vistas and n not in fuentes.setdefault(e, []):
+                    fuentes[e].append(n)
+    titulos_fuente = {"ticketup": "ticketup · tablas operacionales", "ticketup_bi": "ticketup_bi · constelación",
+                      "ticketup_dw": "ticketup_dw · estrella"}
+    lineas = ["flowchart LR",
+              "    classDef fuente fill:#F2F2F2,stroke:#8C8C8C,color:#333333",
+              "    classDef hecho fill:#D5E8D4,stroke:#538C68,color:#17334B",
+              "    classDef dim fill:#DAE8FC,stroke:#527BA8,color:#17334B",
+              "    classDef vista fill:#FFF2CC,stroke:#CE983B,stroke-dasharray:6 3,color:#4A3A10"]
+    clases: dict[str, list[str]] = {"fuente": [], "hecho": [], "dim": [], "vista": []}
+    for e in ("ticketup", "ticketup_bi", "ticketup_dw"):
+        if e not in fuentes:
+            continue
+        lineas.append(f'    subgraph src_{e}["{titulos_fuente[e]}"]')
+        lineas.append("        direction TB")
+        for n in sorted(fuentes[e]):
+            lineas.append(f'        {nodo_mmd(e, n)}["{e}.{n}"]')
+            clase = "hecho" if n.startswith("fact_") else "dim" if n.startswith("dim_") else "fuente"
+            clases[clase].append(nodo_mmd(e, n))
+        lineas.append("    end")
+    for clave, titulo, esq, vs in grupos:
+        lineas.append(f'    subgraph {clave}["{titulo}"]')
+        lineas.append("        direction TB")
+        for v in vs:
+            t = esq.tablas[v]
+            lineas.append(f'        {nodo_mmd(esq.nombre, v)}["<b>{v}</b><br/>{len(t.columnas)} columnas"]')
+            clases["vista"].append(nodo_mmd(esq.nombre, v))
+        lineas.append("    end")
+    for _, _, esq, vs in grupos:
+        for v in vs:
+            for e, n in esq.fuentes.get(v, []):
+                lineas.append(f"    {nodo_mmd(e, n)} -.-> {nodo_mmd(esq.nombre, v)}")
+    for clase, nodos in clases.items():
+        if nodos:
+            lineas.append(f"    class {','.join(nodos)} {clase}")
+    lineas.append("    linkStyle default stroke:#B08A2E,stroke-width:1.6px")
+    # mermaid 11+ escribe un stroke-dasharray en línea que deja sólidas las aristas largas; se fuerza por CSS.
+    config = ('%%{init: {"themeCSS": ".flowchart-link.edge-pattern-dotted '
+              '{ stroke-dasharray: 6 4 !important; }"}}%%')
+    return "\n".join([config] + lineas)
+
+
 def escribir_markdown(er: Esquema, bi: Esquema, dw: Esquema, mmd: dict[str, str], omitidas: list[str]) -> None:
-    n_dep = len(bi.dependencias.get(VISTA_BI, []))
-    otras_bi = ", ".join(f"`{v.nombre}`" for v in bi.vistas if v.nombre != VISTA_BI)
+    n_dep = len(bi.fuentes.get(VISTA_BI, []))
+    otras = [v for v in bi.vistas if v.nombre != VISTA_BI]
+    otras_bi = ", ".join(f"`{v.nombre}`" for v in otras)
+    dep_otras = sum(len(bi.fuentes.get(v.nombre, [])) for v in otras)
+    fuentes_otras = {f for v in otras for f in bi.fuentes.get(v.nombre, []) if f[0] != bi.nombre}
+    vista_vista = [(v.nombre, n) for v in otras for e, n in bi.fuentes.get(v.nombre, []) if e == bi.nombre]
+    filas_vistas = []
+    for esq in (bi, dw):
+        for v in esq.vistas:
+            lee = ", ".join(f"`{n}`" if e == esq.nombre else f"`{e}.{n}`" for e, n in esq.fuentes.get(v.nombre, []))
+            capa = ("Constelación" if v.nombre == VISTA_BI else "Consumo 2024") if esq is bi else "Planas DW"
+            filas_vistas.append(f"| `{esq.nombre}.{v.nombre}` | {capa} | {len(v.columnas)} | {lee} |")
+    n_dep_dw = dw.total_dependencias()
     md = f"""# Diagramas del modelo de datos — TicketUP SA
 
 Generado automáticamente por `generar_diagramas.py` el {HOY:%d/%m/%Y} a partir del catálogo de PostgreSQL
@@ -975,8 +1287,11 @@ archivos `.drawio` (abrirlos con [diagrams.net](https://app.diagrams.net) o con 
 | Modelo | Esquema | draw.io | Imagen | Tablas | Relaciones |
 |---|---|---|---|---|---|
 | Entidad-relación operacional | `ticketup` | `{ARCH_ER}` | `01_ER.png` | {len(er.tablas_base)} | {er.total_fks()} FK |
-| Constelación de hechos mensuales | `ticketup_bi` | `{ARCH_BI}` | `02_Constelacion.png` | {len(bi.tablas_base)} + 1 vista | {bi.total_fks()} FK + {n_dep} dependencias de la vista |
-| Estrella de detalle | `ticketup_dw` | `{ARCH_DW}` | `03_Estrella.png` | {len(dw.tablas_base)} | {dw.total_fks()} FK |
+| Constelación de hechos mensuales + capa de consumo 2024 | `ticketup_bi` | `{ARCH_BI}` | `02_Constelacion.png` (solo constelación) | {len(bi.tablas_base)} + {len(bi.vistas)} vistas + {len(fuentes_otras)} tablas fuente de `ticketup` | {bi.total_fks()} FK + {bi.total_dependencias()} dependencias de vistas |
+| Estrella de detalle + vistas planas | `ticketup_dw` | `{ARCH_DW}` | `03_Estrella.png` | {len(dw.tablas_base)} + {len(dw.vistas)} vistas | {dw.total_fks()} FK + {n_dep_dw} dependencias de vistas |
+| Linaje de las vistas (fuentes → vistas) | `ticketup_bi`, `ticketup_dw` | (en los dos anteriores) | `04_Vistas_consumo.png` | {len(bi.vistas) + len(dw.vistas)} vistas | {bi.total_dependencias() + n_dep_dw} dependencias |
+
+Las dependencias de las vistas se leen del catálogo (`pg_rewrite` + `pg_depend`), no se escriben a mano.
 
 **Cómo leer la notación Mermaid:** `||` exactamente uno, `|o` cero o uno, `o{{` cero o muchos, `o|` cero o uno
 del lado hijo (relación 1:1). La línea continua (`--`) es una clave foránea; la punteada (`..`) indica que una vista
@@ -1004,13 +1319,17 @@ Columnas omitidas en esta vista simplificada: {", ".join(omitidas) if omitidas e
 `fact_objetivo_mensual` y `fact_venta_mensual` comparten las dimensiones conformadas `dim_periodo` y
 `dim_entidad_deportiva`, con el mismo grano (un mes por entidad, `UNIQUE (periodo_id, entidad_id)`).
 `{VISTA_BI}` se calcula al vuelo (no se materializa): parte de los objetivos y hace `LEFT JOIN` con las ventas
-para obtener cumplimiento real, brechas y diferencia contra la estimación del analista.
-Las demás vistas del esquema ({otras_bi}) son vistas de presentación 2024 que leen del esquema
-operacional y no forman parte del modelo dimensional.
+para obtener cumplimiento real, brechas y diferencia contra la estimación del analista ({n_dep} dependencias).
 
 ```mermaid
 {mmd["bi"]}
 ```
+
+**Capa de consumo 2024.** El esquema tiene además {len(otras)} vistas de presentación del tablero 2024
+({otras_bi}). No usan la constelación: leen {len(fuentes_otras)} tablas del esquema operacional `ticketup`
+({dep_otras} dependencias){", y " + str(len(vista_vista)) + " de ellas leen otra vista (" + ", ".join(f"`{a}` → `{b}`" for a, b in vista_vista) + ")" if vista_vista else ""}.
+En `{ARCH_BI}` aparecen en una zona separada, con todas sus columnas, y las tablas fuente como cajas grises
+compactas para no repetir el ER. Para no recargar este erDiagram, su linaje está en el diagrama 4.
 
 ## 3. Estrella de detalle (`ticketup_dw`)
 
@@ -1021,56 +1340,127 @@ operacional y no forman parte del modelo dimensional.
 - Dimensiones conformadas: `dim_fecha`, `dim_entidad`, `dim_evento`, `dim_cliente` y `dim_ubicacion`
   (`dim_evento` referencia a `dim_entidad` y a `dim_fecha`).
 - La **fidelidad** no es un tercer hecho: es una agregación de `fact_venta_ticket` por `dim_cliente`.
+- Vistas planas para BI ({", ".join(f"`{v.nombre}`" for v in dw.vistas)}): una vista ancha por hecho, que resuelve
+  los joins con las dimensiones ({n_dep_dw} dependencias). En `{ARCH_DW}` están en una franja inferior con todas sus
+  columnas; aquí se muestran con sus columnas y relaciones punteadas hacia lo que leen.
 
 ```mermaid
 {mmd["dw"]}
 ```
+
+## 4. Linaje de las vistas (tablas fuente → vistas)
+
+Las {len(bi.vistas) + len(dw.vistas)} vistas del modelo, con su cantidad de columnas y las tablas o vistas que leen.
+Gris: tabla operacional · verde: hecho · azul: dimensión · amarillo punteado: vista.
+
+```mermaid
+{mmd["vistas"]}
+```
+
+| Vista | Capa | Columnas | Lee |
+|---|---|---|---|
+{chr(10).join(filas_vistas)}
 """
     (SALIDA / "diagramas.md").write_text(md, encoding="utf-8", newline="\n")
 
 
 # --------------------------------------------------------------------------- validación
-def validar(esquemas: dict[str, tuple[str, Esquema, set[str]]], mmd: dict[str, str]) -> list[str]:
+def validar(esquemas: dict[str, tuple[str, Esquema]], mmd: dict[str, str]) -> list[str]:
     informe, errores = [], 0
-    for clave, (archivo, esq, extra) in esquemas.items():
-        ruta = SALIDA / archivo
-        try:
-            arbol = ET.parse(ruta)
-        except ET.ParseError as e:
-            informe.append(f"[ERROR] {archivo}: XML inválido ({e})")
-            errores += 1
-            continue
-        celdas = arbol.getroot().iter("mxCell")
-        ids, tablas, aristas, refs = set(), set(), [], []
-        for c in celdas:
-            ids.add(c.get("id"))
-            if c.get("id", "").startswith(f"tbl__{esq.nombre}__"):
-                tablas.add(c.get("id").split("__", 2)[2])
-            if c.get("edge") == "1":
-                aristas.append(c.get("id"))
-                refs += [c.get("source"), c.get("target")]
-        esperadas = {t.nombre for t in esq.tablas_base} | extra
-        faltan, sobran = esperadas - tablas, tablas - esperadas
-        rotas = [r for r in refs if r not in ids]
-        fks = sum(1 for a in aristas if a.startswith("fk__"))
-        deps = sum(1 for a in aristas if a.startswith("dep__"))
-        ok = not faltan and not rotas and fks == esq.total_fks()
+
+    def control(ok: bool, texto: str, detalle: list[str] | None = None) -> None:
+        nonlocal errores
         errores += 0 if ok else 1
-        informe.append(f"[{'OK' if ok else 'ERROR'}] {archivo}: XML válido · {len(tablas)} objetos tabla/vista "
-                       f"(esperados {len(esperadas)}) · {fks} aristas FK (catálogo: {esq.total_fks()}) · "
-                       f"{deps} aristas de dependencia de vista · referencias rotas: {len(rotas)}")
-        if faltan:
-            informe.append(f"        faltan en el diagrama: {sorted(faltan)}")
+        informe.append(f"[{'OK' if ok else 'ERROR'}] {texto}")
+        informe.extend(f"        {d}" for d in (detalle or []))
+
+    for clave, (archivo, esq) in esquemas.items():
+        informe.append("")
+        informe.append(f"== {archivo} (esquema {esq.nombre})")
+        try:
+            raiz = ET.parse(SALIDA / archivo).getroot()
+        except ET.ParseError as e:
+            control(False, f"XML inválido: {e}")
+            continue
+        celdas = list(raiz.iter("mxCell"))
+        ids = {c.get("id") for c in celdas}
+        dibujadas = {c.get("id").split("__", 2)[2] for c in celdas if c.get("id", "").startswith(f"tbl__{esq.nombre}__")}
+        fuentes_src = {c.get("id") for c in celdas if c.get("id", "").startswith("src__")}
+        aristas = [c for c in celdas if c.get("edge") == "1"]
+        rotas = [a.get("id") for a in aristas if a.get("source") not in ids or a.get("target") not in ids]
+        control(len(ids) == len(celdas) and not rotas,
+                f"XML válido (xml.etree) · {len(celdas)} celdas con id único · referencias rotas: {len(rotas)}", rotas)
+
+        tablas = {t.nombre for t in esq.tablas_base}
+        control(tablas <= dibujadas, f"tablas: {len(tablas & dibujadas)} de {len(tablas)} dibujadas con columnas",
+                [f"faltan: {sorted(tablas - dibujadas)}"] if tablas - dibujadas else None)
+        vistas = {v.nombre for v in esq.vistas}
+        if vistas:
+            control(vistas <= dibujadas, f"vistas: {len(vistas & dibujadas)} de {len(vistas)} dibujadas con columnas",
+                    [f"faltan: {sorted(vistas - dibujadas)}"] if vistas - dibujadas else None)
+        sobran = dibujadas - tablas - vistas
         if sobran:
-            informe.append(f"        objetos extra: {sorted(sobran)}")
+            control(False, f"objetos que no existen en la base: {sorted(sobran)}")
+
+        # columnas de cada objeto dibujado = columnas del catálogo
+        mal_cols = []
+        for n in sorted(dibujadas & (tablas | vistas)):
+            filas = {c.get("id").split("__")[-1] for c in celdas
+                     if c.get("parent") == sid("tbl", esq.nombre, n) and c.get("id", "").startswith("col__")}
+            if filas != {c.nombre for c in esq.tablas[n].columnas}:
+                mal_cols.append(n)
+        control(not mal_cols, "columnas dibujadas = columnas del catálogo en todos los objetos", mal_cols)
+
+        fks_cat = {sid("fk", esq.nombre, fk.nombre) for t in esq.tablas_base for fk in t.fks}
+        fks_dib = {a.get("id") for a in aristas if a.get("id", "").startswith("fk__")}
+        control(fks_cat == fks_dib, f"aristas FK: {len(fks_dib)} (catálogo: {len(fks_cat)})",
+                [f"faltan: {sorted(fks_cat - fks_dib)}", f"sobran: {sorted(fks_dib - fks_cat)}"]
+                if fks_cat != fks_dib else None)
+
+        if esq.fuentes:
+            dibujables = tablas | vistas
+            dep_cat = {(sid("dep", v, e, n), id_relacion(esq.nombre, e, n, dibujables), sid("tbl", esq.nombre, v))
+                       for v, fs in esq.fuentes.items() for e, n in fs}
+            dep_dib = {(a.get("id"), a.get("source"), a.get("target")) for a in aristas
+                       if a.get("id", "").startswith("dep__")}
+            vista_vista = sum(1 for v, fs in esq.fuentes.items() for e, n in fs if e == esq.nombre and n in vistas)
+            control(dep_cat == dep_dib,
+                    f"aristas de dependencia de vistas: {len(dep_dib)} (pg_depend/pg_rewrite: {len(dep_cat)}; "
+                    f"vista→vista: {vista_vista}) · mismo origen y destino que el catálogo",
+                    [f"faltan: {sorted(dep_cat - dep_dib)}", f"sobran: {sorted(dep_dib - dep_cat)}"]
+                    if dep_cat != dep_dib else None)
+            src_cat = {sid("src", e, n) for fs in esq.fuentes.values() for e, n in fs if e != esq.nombre}
+            if src_cat or fuentes_src:
+                control(src_cat == fuentes_src,
+                        f"cajas compactas de tablas fuente de otro esquema: {len(fuentes_src)} (esperadas {len(src_cat)})")
+        if esq.nombre == "ticketup_bi":
+            control(len(vistas) == 8, f"ticketup_bi tiene 8 vistas según AGENTS.md: encontradas {len(vistas)}")
+        if esq.nombre == "ticketup_dw":
+            control(len(vistas) == 2, f"ticketup_dw tiene 2 vistas según AGENTS.md: encontradas {len(vistas)}")
+
         texto = mmd[clave]
+        esperadas = tablas | ({VISTA_BI} if clave == "bi" else vistas if clave == "dw" else set())
         faltan_mmd = sorted(n for n in esperadas if not re.search(rf"^\s+{re.escape(n)} \{{", texto, re.M))
         rel_mmd = sum(1 for l in texto.splitlines() if re.search(r"(--|\.\.)", l) and " : " in l)
-        ok_m = not faltan_mmd
-        errores += 0 if ok_m else 1
-        informe.append(f"[{'OK' if ok_m else 'ERROR'}] Mermaid {clave}: {len(esperadas) - len(faltan_mmd)} "
-                       f"entidades de {len(esperadas)} · {rel_mmd} relaciones"
-                       + (f" · faltan {faltan_mmd}" if faltan_mmd else ""))
+        control(not faltan_mmd, f"Mermaid {clave}: {len(esperadas) - len(faltan_mmd)} entidades de {len(esperadas)} · "
+                f"{rel_mmd} relaciones", [f"faltan: {faltan_mmd}"] if faltan_mmd else None)
+
+    informe.append("")
+    informe.append("== mermaid/04_Vistas_consumo.mmd")
+    texto = mmd["vistas"]
+    _, bi = esquemas["bi"]
+    _, dw = esquemas["dw"]
+    esperadas_fl = {(sid(e, n), sid(esq.nombre, v)) for esq in (bi, dw) for v, fs in esq.fuentes.items() for e, n in fs}
+    fl = set(re.findall(r"^\s+(\S+) -\.-> (\S+)$", texto, re.M))
+    nodos_v = {sid(esq.nombre, v.nombre) for esq in (bi, dw) for v in esq.vistas}
+    faltan_v = sorted(n for n in nodos_v if not re.search(rf'^\s+{n}\["', texto, re.M))
+    control(fl == esperadas_fl and not faltan_v,
+            f"flowchart: {len(nodos_v) - len(faltan_v)} de {len(nodos_v)} vistas · {len(fl)} aristas "
+            f"(catálogo: {len(esperadas_fl)})",
+            ([f"faltan vistas: {faltan_v}"] if faltan_v else [])
+            + ([f"diferencia: {sorted(fl ^ esperadas_fl)}"] if fl != esperadas_fl else []))
+
+    informe.append("")
     informe.append(f"Resultado: {'TODO OK' if errores == 0 else f'{errores} control(es) con error'}")
     return informe
 
@@ -1087,19 +1477,23 @@ def main() -> int:
         print(f"  {e.nombre}: {len(e.tablas_base)} tablas, {len(e.vistas)} vistas, {e.total_fks()} FK")
 
     generar_er(er).guardar(SALIDA / ARCH_ER)
-    generar_constelacion(bi).guardar(SALIDA / ARCH_BI)
-    generar_estrella(dw).guardar(SALIDA / ARCH_DW)
+    dz_bi = generar_constelacion(bi)
+    dz_bi.guardar(SALIDA / ARCH_BI)
+    dz_dw = generar_estrella(dw)
+    dz_dw.guardar(SALIDA / ARCH_DW)
+    print(f"  capa de consumo ticketup_bi: {dz_bi.resumen_consumo}")
+    print(f"  vistas planas ticketup_dw: {dz_dw.resumen_consumo}")
 
     mmd_er, omitidas = mermaid_er(er)
-    mmd = {"er": mmd_er, "bi": mermaid_constelacion(bi), "dw": mermaid_estrella(dw)}
+    mmd = {"er": mmd_er, "bi": mermaid_constelacion(bi), "dw": mermaid_estrella(dw), "vistas": mermaid_vistas(bi, dw)}
     carpeta_mmd = SALIDA / "mermaid"
     carpeta_mmd.mkdir(exist_ok=True)
-    for clave, nombre in (("er", "01_ER"), ("bi", "02_Constelacion"), ("dw", "03_Estrella")):
+    for clave, nombre in (("er", "01_ER"), ("bi", "02_Constelacion"), ("dw", "03_Estrella"),
+                          ("vistas", "04_Vistas_consumo")):
         (carpeta_mmd / f"{nombre}.mmd").write_text(mmd[clave] + "\n", encoding="utf-8", newline="\n")
     escribir_markdown(er, bi, dw, mmd, omitidas)
 
-    informe = validar({"er": (ARCH_ER, er, set()), "bi": (ARCH_BI, bi, {VISTA_BI}), "dw": (ARCH_DW, dw, set())},
-                      mmd)
+    informe = validar({"er": (ARCH_ER, er), "bi": (ARCH_BI, bi), "dw": (ARCH_DW, dw)}, mmd)
     cabecera = [f"Validación de diagramas TicketUP SA - {dt.datetime.now():%d/%m/%Y %H:%M}", f"Fuente: {DSN}", ""]
     (SALIDA / "validacion_diagramas.txt").write_text("\n".join(cabecera + informe) + "\n", encoding="utf-8",
                                                      newline="\n")

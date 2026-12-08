@@ -56,7 +56,7 @@ El repo trae [`AGENTS.md`](AGENTS.md), una guía para asistentes como Claude Cod
 
 | Carpeta / archivo | Contenido |
 |---|---|
-| **`clase 7/Entrega_Final/`** | **Entrega definitiva:** informe, diagramas, diccionario, 59 scripts SQL, Metabase, Cube, Docker, investigación y guion |
+| **`clase 7/Entrega_Final/`** | **Entrega definitiva:** informe, diagramas, diccionario, 59 scripts SQL, Metabase, Cube, Docker, investigación, guion y guía de Cube. **Los PDF para entregar están en `docs/pdf/`** |
 | `clase 7/extraido/` | Entregables originales de Carlos (informe docx, diccionario V5, drawio, capturas de Looker y SQL recuperados). Sirven de antecedente |
 | `Clase6/` | Versión de la clase 6: modelo, DW, guía de Power BI y Metabase portable (`Clase6/metabase/instalar.ps1`) |
 | `Clase5/` | Diccionario de datos en HTML (clase 5) |

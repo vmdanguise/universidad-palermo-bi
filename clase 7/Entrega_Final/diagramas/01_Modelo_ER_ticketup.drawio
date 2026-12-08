@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<mxfile host="app.diagrams.net" agent="generar_diagramas.py (TicketUP SA)" modified="2026-12-06T22:43:52.000Z" version="24.7.17" type="device">
+<mxfile host="app.diagrams.net" agent="generar_diagramas.py (TicketUP SA)" modified="2026-12-07T22:35:55.000Z" version="24.7.17" type="device">
   <diagram id="er_ticketup_final" name="ER operacional - esquema ticketup">
     <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2540" pageHeight="1400" math="0" shadow="0">
       <root>
@@ -8,7 +8,7 @@
         <mxCell id="titulo" value="MODELO ENTIDAD-RELACIÓN | TICKETUP SA | ESQUEMA OPERACIONAL &lt;i&gt;ticketup&lt;/i&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=32;fontColor=#183B57;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="60" y="30" width="2400" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="subtitulo" value="Generado desde el catálogo de PostgreSQL (base ticketup_tp) el 06/12/2026 · 20 tablas · 25 claves foráneas · agrupado por área funcional" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=19;fontColor=#557189;fontStyle=0;" vertex="1" parent="1">
+        <mxCell id="subtitulo" value="Generado desde el catálogo de PostgreSQL (base ticketup_tp) el 07/12/2026 · 20 tablas · 25 claves foráneas · agrupado por área funcional" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=19;fontColor=#557189;fontStyle=0;" vertex="1" parent="1">
           <mxGeometry x="60" y="88" width="2400" height="36" as="geometry" />
         </mxCell>
         <mxCell id="leyenda" value="&lt;b&gt;PK&lt;/b&gt; clave primaria (subrayada) · &lt;b&gt;FK&lt;/b&gt; clave foránea (cursiva) · &lt;b&gt;UQ&lt;/b&gt; única · tipo con &lt;b&gt;?&lt;/b&gt; = admite NULL · pata de gallo = muchos, barra = uno, círculo = opcional · las relaciones salen de la columna FK y llegan a la PK referenciada" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=16;fontColor=#264255;fontStyle=0;" vertex="1" parent="1">

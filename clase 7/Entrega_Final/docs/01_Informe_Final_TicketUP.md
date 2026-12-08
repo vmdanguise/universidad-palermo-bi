@@ -100,6 +100,8 @@ La versión del 04/12/2026 se implementó en **Supabase + Looker Studio**. Para 
 
 Los supuestos de la reconstrucción están en `PREGUNTAS_PENDIENTES.md`, secciones A1 a A8.
 
+> **El primer prototipo y por qué se cambió de herramienta.** El prototipo de Carlos Absueta (Supabase + Looker Studio) **cumplió su función**: validó el modelo operacional, las reglas de negocio, las vistas de 2024 y la conexión de una herramienta BI con un rol de solo lectura. También demostró la primera técnica OLAP, un *slice* por equipo en la página 4. En ese prototipo el "cubo" eran **vistas SQL agregadas en PostgreSQL** filtradas desde Looker Studio, sin un motor de cubos. Después **lo encaramos con otras herramientas, Metabase y Cube, para probar los resultados**. Las mismas cifras se reprodujeron de forma independiente: 244 tickets, ARS 9.900.000, ATS_U12 con ARS 580.000 y 92,17 % / 93,09 %. Además, se sumaron las operaciones OLAP que faltaban (roll-up, drill-down, pivot y dice) y pre-agregaciones. Que dos implementaciones distintas lleguen a los mismos números es la mejor prueba de que el modelo es correcto.
+
 ---
 
 ## 3. Arquitectura de la solución
@@ -237,11 +239,14 @@ En `ticketup_bi`, `dim_periodo` y `dim_entidad_deportiva` son las versiones redu
 
 - Constelación: `diagramas/02_Modelo_Dimensional_Constelacion_ticketup_bi.drawio`, con imagen en `diagramas/02_Constelacion.png`. Muestra 4 tablas, 4 FK y la vista de cumplimiento.
 - Estrella: `diagramas/03_Modelo_Estrella_ticketup_dw.drawio`, con imagen en `diagramas/03_Estrella.png`. Muestra 7 tablas y 9 FK.
-- Versiones Mermaid de ambos: `diagramas/diagramas.md`.
+- Vistas de consumo: `diagramas/04_Vistas_consumo.png`. Muestra las 8 vistas de `ticketup_bi` y las 2 de `ticketup_dw` con sus dependencias.
+- Versiones Mermaid de todos: `diagramas/diagramas.md`. La coherencia con el catálogo se valida en `diagramas/validacion_diagramas.txt` (TODO OK).
 
 ![Constelación ticketup_bi](../diagramas/02_Constelacion.png)
 
 ![Estrella de detalle ticketup_dw](../diagramas/03_Estrella.png)
+
+![Vistas de consumo y sus dependencias](../diagramas/04_Vistas_consumo.png)
 
 Vista integrada de los dos niveles:
 
@@ -500,11 +505,13 @@ El modelo `cube/model/cubes/*.yml` define un cubo semántico sobre la estrella `
   - `accesos`: intentos, ingresos, denegados, fans únicos y media de ingresos por evento.
   - `objetivos`: objetivos y ventas mensuales. El % de cumplimiento se recalcula como cociente de sumas en cada nivel.
 - **Dimensiones conformadas:** `eventos` (club, tipo, país, escenario y fecha con jerarquía día, mes, trimestre y año), `clientes` (equipo de afinidad) y `ubicaciones`.
-- **Pre-agregación** `mensual_por_club`: tickets y monto por mes, club, tipo de evento, estado y moneda. Es el equivalente a un agregado MOLAP. Cube la elige automáticamente cuando una consulta encaja con ella.
+- **Pre-agregaciones** (el equivalente a un agregado MOLAP; Cube las elige automáticamente cuando una consulta encaja):
+  - `mensual_por_club`: tickets y monto por mes, club, tipo de evento, estado y moneda.
+  - `mensual_por_club_2024`: lo mismo restringido al segmento `universo_2024`. Responde el roll-up por club, el drill-down mensual y el pivot.
 - **APIs:**
   - REST en `/cubejs-api/v1/load`.
-  - SQL compatible con PostgreSQL en el puerto 15432, con `MEASURE(...)`.
-  - Playground en http://localhost:4000.
+  - SQL compatible con PostgreSQL, con `MEASURE(...)`: puerto 15433 en Docker y 15432 sin Docker.
+  - Playground en http://localhost:4010 (Docker) o http://localhost:4000 (sin Docker).
 
 **Conciliación** (`cube/probar_cube.py`): 8 de 8 consultas sin error. Ventas 39 / 244 / 9.900.000; asistencia 20 / 19 / 1 / 11 / 6 / 3,17; asistencia por club ATS 7/5, RCA 6/4 y SAN 6/3; objetivos 92,17 % y 93,09 %. Salidas en `resultados/cube_pruebas_api.txt` y `resultados/cube_api_sql.txt`.
 
@@ -515,6 +522,37 @@ Por la API SQL, el roll-up de evento a club da:
 | ATS | 78 | 3.610.000 |
 | RCA | 88 | 3.680.000 |
 | SAN | 78 | 2.610.000 |
+
+### 10.3 Movimientos OLAP en el Cube Playground (evidencia)
+
+Las capturas se generan con `python cube/capturas_cube.py` sobre el cubo real. La franja superior indica el movimiento y el resultado. Todas las cifras corresponden a **datos simulados** `DEMO_BI_*`. El paso a paso desde la pantalla vacía, con una captura por clic, está en la guía `docs/06_Guia_Cube_Playground.md`.
+
+| # | Movimiento | Consulta | Resultado |
+|---|---|---|---|
+| 1 | Roll-up evento → club | `ventas.tickets` por `eventos.club`, segmento `universo_2024` | ATS 78 · RCA 88 · SAN 78 = 244 |
+| 2 | Drill-down club → evento | filtro club = ATS, por `eventos.evento` | EVT_ATS_2: 57 · EVT_ATS_1: 21 |
+| 3 | Drill-down año → mes | `ventas.fecha_evento` por mes (2024) × club | picos de 57 en ago, sep y dic |
+| 4 | Pivot | la misma consulta en tabla cruzada | meses × clubes, rotable |
+| 5 | Slice | cubo `accesos` con la fecha fija en 2024 | ATS 7/5 · RCA 6/4 · SAN 6/3 |
+| 6 | Dice | club ∈ {ATS, RCA} × sector | ATS 56/22 · RCA 62/26 (GENERAL/VIP) |
+| 7 | KPI no aditivo | cubo `objetivos` por club y total | 98,29 / 84,17 / 98,36 % → total 92,17 % |
+| 8 | SQL generado | pestaña *Generated SQL* | consulta resuelta desde la pre-agregación |
+
+![Roll-up de evento a club](../evidencias/cube/02_rollup_evento_a_club.png)
+
+![Drill-down de ATS a sus eventos](../evidencias/cube/03_drilldown_club_a_evento_ATS.png)
+
+![Drill-down temporal por mes y club](../evidencias/cube/04_drilldown_tiempo_mes_por_club.png)
+
+![Pivot meses por club](../evidencias/cube/05_pivot_mes_por_club.png)
+
+![Slice de asistencia 2024](../evidencias/cube/06_slice_asistencia_2024.png)
+
+![Dice ATS y RCA por sector](../evidencias/cube/07_dice_ATS_RCA_por_sector.png)
+
+![KPI de cumplimiento de objetivos 2025](../evidencias/cube/08_kpi_cumplimiento_objetivos_2025.png)
+
+![SQL generado contra la pre-agregación](../evidencias/cube/09_sql_generado_preagregacion.png)
 
 **Nota técnica.** En Windows, Cube Store, el almacén de pre-agregaciones, no funciona. En la demo sin Docker, las pre-agregaciones se materializan en PostgreSQL, en el esquema `ticketup_cube_preagg`, con el rol `ticketup_cube`, que solo tiene permiso de escritura en ese esquema. En Docker se usa Cube Store, que es la configuración recomendada.
 

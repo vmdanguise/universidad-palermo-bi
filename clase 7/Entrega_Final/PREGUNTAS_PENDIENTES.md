@@ -18,7 +18,7 @@ Ninguna bloquea la ejecución: en cada caso se tomó el supuesto indicado y qued
 
 ## B. Para vos (al volver)
 
-> **Actualización 07/12/2026.** Respondidas: B1 y B5 a B9. B2 a B4 se toman como aceptadas, porque no hubo objeciones. Queda pendiente generar los PDF de B6.
+> **Actualización 07/12/2026.** Respondidas: B1 y B5 a B9. B2 a B4 se toman como aceptadas, porque no hubo objeciones. Los PDF de B6 se generaron el 07/12/2026 (`docs/pdf/`).
 
 | # | Pregunta | Estado actual |
 |---|----------|---------------|
@@ -27,7 +27,7 @@ Ninguna bloquea la ejecución: en cada caso se tomó el supuesto indicado y qued
 | B3 | Para la capa OLAP/"cubos" elegí **Cube** (cubo semántico con API SQL/REST). ¿Les sirve o prefieren solo las preguntas de Metabase con pivot y drill-down? | El modelo está en `cube/model/cubes/`. Corre **sin Docker** (`cube/iniciar_cube.ps1`) y concilia 8/8 cifras con el tablero (`cube/probar_cube.py`). En Windows, Cube Store falla, así que en la demo local las pre-agregaciones se guardan en PostgreSQL (esquema `ticketup_cube_preagg`, rol `ticketup_cube`). En Docker se usa Cube Store. |
 | B4 | ¿Mantengo la tecnología de investigación en **Metabase** (la que usamos) o prefieren Looker Studio? | Se adaptó la investigación de Clase 6 a Metabase, con una comparación contra Looker Studio y Power BI. |
 | B5 | ¿Nombres reales de los integrantes y de la cátedra para la carátula? | **RESUELTA:** Andrés Mercado, Carlos Absueta, Carlos DG y Vicente Danguise, cargados en el informe y el guion. El reparto de oradores del guion es una **propuesta a confirmar**. El docente sigue sin completar. |
-| B6 | ¿En qué formato se entrega el informe: **Markdown, Word o PDF**? | **RESPONDIDA: PDF.** Pandoc 3.9 ya está instalado (`pip install pypandoc_binary`). **Pendiente:** generar los PDF del informe, la investigación y el guion. |
+| B6 | ¿En qué formato se entrega el informe: **Markdown, Word o PDF**? | **RESPONDIDA y RESUELTA (07/12/2026): PDF.** `python docs/generar_pdfs.py` (pandoc 3.9 → HTML → Chromium) genera en `docs/pdf/` el informe (27 págs.), la investigación (17), el guion (10), la validación del prototipo (4) y la guía de Cube (15), con diagramas y capturas embebidos. |
 | B7 | Diccionario V6: las reglas V4-01…V4-10 se **renumeraron como R19–R28**, y se agregaron R29–R41. ¿Les parece bien o prefieren conservar los códigos V4-xx? | **RESUELTA:** se citan las dos anotaciones ("R23 / V4-05") en el diccionario (xlsx y md, regenerados) y en el informe (sección 6, con la tabla de equivalencias). |
 | B8 | La constelación dibuja solo la vista de cumplimiento. Las otras 7 vistas de 2024 en `ticketup_bi` leen del esquema operacional y solo se nombran en una nota. ¿Las dibujamos también? | **RESPONDIDA:** dibujar todas. El dibujo está en curso en `diagramas/generar_diagramas.py` (vistas en la constelación y en la estrella, más `04_Vistas_consumo`). |
 | B9 | En Cube, al cruzar ventas por **equipo de afinidad**, 10 tickets (ARS 570.000) quedan sin equipo. Son los eventos DEMO_BI_C3_EVT_A, B y C, cuyos compradores no tienen afinidad declarada. Por eso RCA suma 78 tickets por equipo y 88 por club. | **RESUELTA:** la aclaración está en el guion, sección 5, pregunta 16. |

@@ -1,10 +1,36 @@
-Validación de diagramas TicketUP SA - 06/12/2026 22:43
+Validación de diagramas TicketUP SA - 07/12/2026 22:35
 Fuente: postgresql://postgres@127.0.0.1:55432/ticketup_tp
 
-[OK] 01_Modelo_ER_ticketup.drawio: XML válido · 20 objetos tabla/vista (esperados 20) · 25 aristas FK (catálogo: 25) · 0 aristas de dependencia de vista · referencias rotas: 0
+
+== 01_Modelo_ER_ticketup.drawio (esquema ticketup)
+[OK] XML válido (xml.etree) · 485 celdas con id único · referencias rotas: 0
+[OK] tablas: 20 de 20 dibujadas con columnas
+[OK] columnas dibujadas = columnas del catálogo en todos los objetos
+[OK] aristas FK: 25 (catálogo: 25)
 [OK] Mermaid er: 20 entidades de 20 · 25 relaciones
-[OK] 02_Modelo_Dimensional_Constelacion_ticketup_bi.drawio: XML válido · 5 objetos tabla/vista (esperados 5) · 4 aristas FK (catálogo: 4) · 4 aristas de dependencia de vista · referencias rotas: 0
+
+== 02_Modelo_Dimensional_Constelacion_ticketup_bi.drawio (esquema ticketup_bi)
+[OK] XML válido (xml.etree) · 535 celdas con id único · referencias rotas: 0
+[OK] tablas: 4 de 4 dibujadas con columnas
+[OK] vistas: 8 de 8 dibujadas con columnas
+[OK] columnas dibujadas = columnas del catálogo en todos los objetos
+[OK] aristas FK: 4 (catálogo: 4)
+[OK] aristas de dependencia de vistas: 27 (pg_depend/pg_rewrite: 27; vista→vista: 3) · mismo origen y destino que el catálogo
+[OK] cajas compactas de tablas fuente de otro esquema: 8 (esperadas 8)
+[OK] ticketup_bi tiene 8 vistas según AGENTS.md: encontradas 8
 [OK] Mermaid bi: 5 entidades de 5 · 8 relaciones
-[OK] 03_Modelo_Estrella_ticketup_dw.drawio: XML válido · 7 objetos tabla/vista (esperados 7) · 9 aristas FK (catálogo: 9) · 0 aristas de dependencia de vista · referencias rotas: 0
-[OK] Mermaid dw: 7 entidades de 7 · 9 relaciones
+
+== 03_Modelo_Estrella_ticketup_dw.drawio (esquema ticketup_dw)
+[OK] XML válido (xml.etree) · 410 celdas con id único · referencias rotas: 0
+[OK] tablas: 7 de 7 dibujadas con columnas
+[OK] vistas: 2 de 2 dibujadas con columnas
+[OK] columnas dibujadas = columnas del catálogo en todos los objetos
+[OK] aristas FK: 9 (catálogo: 9)
+[OK] aristas de dependencia de vistas: 11 (pg_depend/pg_rewrite: 11; vista→vista: 0) · mismo origen y destino que el catálogo
+[OK] ticketup_dw tiene 2 vistas según AGENTS.md: encontradas 2
+[OK] Mermaid dw: 9 entidades de 9 · 20 relaciones
+
+== mermaid/04_Vistas_consumo.mmd
+[OK] flowchart: 10 de 10 vistas · 38 aristas (catálogo: 38)
+
 Resultado: TODO OK

@@ -99,6 +99,9 @@ Cualquier cambio en SQL, vistas o el cubo tiene que seguir dando estos valores:
 | Tablero de Metabase (definido como código) | `demo_local/configurar_metabase.py` |
 | Modelo del cubo | `cube/model/cubes/*.yml` |
 | Capturas | `evidencias/` (Metabase, Cube y Looker Studio de antecedente) |
+| Capturas de los movimientos OLAP en Cube | `cube/capturas_cube.py [url]` → `evidencias/cube/01…09` (las consultas están en `MOVIMIENTOS`) |
+| Guía paso a paso del Playground | `cube/guia_playground.py [url]` → `evidencias/cube/guia/` + `docs/06_Guia_Cube_Playground.md` |
+| PDF de la entrega | `python docs/generar_pdfs.py` → `docs/pdf/` (pandoc → HTML → Chromium; Mermaid dibujado en el navegador) |
 
 ## 7. Qué NO hacer
 

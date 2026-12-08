@@ -14,14 +14,16 @@ Hay dos formas de ejecutarla: **sin Docker** (probada el 06/12/2026) o con **Doc
 
 | Pedido del enunciado | Archivo |
 |---|---|
+| **PDF para entregar** | `docs/pdf/`: informe, investigación, guion, validación del prototipo y guía de Cube (`python docs\generar_pdfs.py`) |
 | Informe final | `docs/01_Informe_Final_TicketUP.md` |
-| Modelo ER y dimensional | `diagramas/` (archivos `.drawio`, `diagramas.md` en Mermaid y PNG si se generaron) |
+| Modelo ER y dimensional | `diagramas/`: `.drawio`, PNG (01 ER, 02 constelación, 03 estrella, 04 vistas de consumo), `diagramas.md` en Mermaid y `validacion_diagramas.txt` |
 | Diccionario de datos | `diccionario/TicketUP_Diccionario_Final.xlsx` y `.md` |
 | DDL, inserts, consultas y vistas | `sql/01…54` (59 scripts) y su salida en `resultados/*.txt` |
 | Herramienta BI con filtros y OLAP | `demo_local/configurar_metabase.py`, con capturas en `evidencias/metabase/` |
-| Cubo OLAP | `cube/model/cubes/*.yml`, con pruebas en `resultados/cube_*.txt` y captura en `evidencias/cube/` |
+| Cubo OLAP | `cube/model/cubes/*.yml`, con pruebas en `resultados/cube_*.txt`; capturas de cada movimiento OLAP en `evidencias/cube/02…09` |
+| Guía paso a paso del Cube Playground | `docs/06_Guia_Cube_Playground.md`: 27 capturas, de la pantalla vacía al resultado (`evidencias/cube/guia/`) |
 | Investigación tecnológica | `docs/03_Investigacion_Metabase.md` |
-| Presentación (guion, unos 23 min) | `docs/04_Guion_Presentacion.md` |
+| Presentación (guion para una defensa de 30 min) | `docs/04_Guion_Presentacion.md` |
 | Supuestos y preguntas abiertas | `PREGUNTAS_PENDIENTES.md` |
 
 ## 2. Estructura
@@ -33,12 +35,12 @@ Entrega_Final/
 ├─ python/ejecutar_entrega.py  recrea la base ticketup_tp desde cero (60 pasos)
 ├─ resultados/               salida de cada script y de las pruebas de Cube
 ├─ demo_local/               inicio y parada sin Docker, configurador de Metabase y capturas
-├─ cube/                     modelo del cubo, .env, iniciar_cube.ps1 y probar_cube.py
+├─ cube/                     modelo del cubo, .env, iniciar_cube.ps1, pruebas y capturas (capturas_cube.py, guia_playground.py)
 ├─ docker/                   docker-compose.yml, .env, init/ y Dockerfiles (postgres/, cube/, herramientas/)
 ├─ diccionario/              generador y diccionario final
 ├─ diagramas/                generador y modelos ER, constelación y estrella
 ├─ evidencias/               capturas de Metabase, Cube y Looker Studio (antecedente)
-└─ docs/                     informe, investigación y guion
+└─ docs/                     informe, investigación, guion, validación, guía de Cube, generar_pdfs.py y pdf/
 ```
 
 ## 3. Requisitos
@@ -72,6 +74,12 @@ python demo_local\capturas_metabase.py      # opcional: regenera evidencias/meta
 powershell -ExecutionPolicy Bypass -File cube\iniciar_cube.ps1
 python cube\probar_cube.py
 python cube\probar_cube_sql.py              # API SQL -> resultados/cube_api_sql.txt
+
+# (opcional) Capturas de Cube y PDF. Necesitan: pip install playwright pypandoc_binary pymupdf
+#            y python -m playwright install chromium. Sin argumento usan Cube en :4010 (Docker).
+python cube\capturas_cube.py http://localhost:4000     # evidencias/cube/02…09 (un movimiento OLAP por captura)
+python cube\guia_playground.py http://localhost:4000   # evidencias/cube/guia + docs/06_Guia_Cube_Playground.md
+python docs\generar_pdfs.py                            # docs/pdf/*.pdf
 
 # Al terminar
 powershell -ExecutionPolicy Bypass -File demo_local\detener_demo.ps1

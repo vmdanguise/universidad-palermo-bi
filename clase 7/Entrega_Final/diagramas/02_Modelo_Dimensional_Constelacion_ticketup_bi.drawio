@@ -1,14 +1,14 @@
 <?xml version='1.0' encoding='utf-8'?>
-<mxfile host="app.diagrams.net" agent="generar_diagramas.py (TicketUP SA)" modified="2026-12-06T22:43:52.000Z" version="24.7.17" type="device">
+<mxfile host="app.diagrams.net" agent="generar_diagramas.py (TicketUP SA)" modified="2026-12-07T22:35:56.000Z" version="24.7.17" type="device">
   <diagram id="constelacion_ticketup_bi" name="Constelación de hechos mensuales - ticketup_bi">
-    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1565" pageHeight="1508" math="0" shadow="0">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1826" pageHeight="3154" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="titulo" value="TICKETUP SA | MODELO DIMENSIONAL | CONSTELACIÓN DE HECHOS MENSUALES (&lt;i&gt;ticketup_bi&lt;/i&gt;)" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=26;fontColor=#194C80;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="60" y="30" width="1425" height="48" as="geometry" />
         </mxCell>
-        <mxCell id="subtitulo" value="Dos tablas de hechos comparten las dimensiones conformadas dim_periodo y dim_entidad_deportiva · la vista de cumplimiento se calcula on-the-fly · generado desde el catálogo el 06/12/2026" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=16;fontColor=#557189;fontStyle=0;" vertex="1" parent="1">
+        <mxCell id="subtitulo" value="Dos tablas de hechos comparten las dimensiones conformadas dim_periodo y dim_entidad_deportiva · la vista de cumplimiento se calcula on-the-fly · generado desde el catálogo el 07/12/2026" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=16;fontColor=#557189;fontStyle=0;" vertex="1" parent="1">
           <mxGeometry x="60" y="84" width="1425" height="34" as="geometry" />
         </mxCell>
         <mxCell id="leyenda" value="&lt;b&gt;Verde&lt;/b&gt;: tabla de hechos · &lt;b&gt;Azul&lt;/b&gt;: dimensión conformada · &lt;b&gt;Amarillo punteado&lt;/b&gt;: vista calculada (no materializada) · &lt;b&gt;Σ&lt;/b&gt; medida · &lt;b&gt;PK&lt;/b&gt;/&lt;b&gt;FK&lt;/b&gt;/&lt;b&gt;UQ&lt;/b&gt; claves · línea sólida = FK (N:1) · línea punteada = la vista lee la tabla" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=15;fontColor=#264255;fontStyle=0;" vertex="1" parent="1">
@@ -905,23 +905,1533 @@
         <mxCell id="fk__ticketup_bi__fact_venta_mensual_periodo_id_fkey" value="periodo_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Arial;fontSize=12;fontColor=#34495E;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#586D86;startArrow=ERzeroToMany;startFill=0;startSize=11;endArrow=ERmandOne;endFill=0;endSize=11;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl__ticketup_bi__fact_venta_mensual" target="tbl__ticketup_bi__dim_periodo">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="dep__vw_cumplimiento_objetivos_mensuales__dim_entidad_deportiva" value="JOIN" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Arial;fontSize=12;fontColor=#34495E;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#B08A2E;startArrow=none;startFill=0;startSize=11;endArrow=block;endFill=1;endSize=11;dashed=1;dashPattern=8 4;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl__ticketup_bi__dim_entidad_deportiva" target="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales">
+        <mxCell id="dep__vw_cumplimiento_objetivos_mensuales__ticketup_bi__dim_entidad_deportiva" value="JOIN" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Arial;fontSize=12;fontColor=#34495E;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#B08A2E;startArrow=none;startFill=0;startSize=11;endArrow=block;endFill=1;endSize=11;dashed=1;dashPattern=8 4;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl__ticketup_bi__dim_entidad_deportiva" target="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="dep__vw_cumplimiento_objetivos_mensuales__dim_periodo" value="JOIN" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Arial;fontSize=12;fontColor=#34495E;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#B08A2E;startArrow=none;startFill=0;startSize=11;endArrow=block;endFill=1;endSize=11;dashed=1;dashPattern=8 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl__ticketup_bi__dim_periodo" target="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales">
+        <mxCell id="dep__vw_cumplimiento_objetivos_mensuales__ticketup_bi__dim_periodo" value="JOIN" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Arial;fontSize=12;fontColor=#34495E;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#B08A2E;startArrow=none;startFill=0;startSize=11;endArrow=block;endFill=1;endSize=11;dashed=1;dashPattern=8 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl__ticketup_bi__dim_periodo" target="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="dep__vw_cumplimiento_objetivos_mensuales__fact_objetivo_mensual" value="FROM (base)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Arial;fontSize=12;fontColor=#34495E;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#B08A2E;startArrow=none;startFill=0;startSize=11;endArrow=block;endFill=1;endSize=11;dashed=1;dashPattern=8 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl__ticketup_bi__fact_objetivo_mensual" target="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales">
+        <mxCell id="dep__vw_cumplimiento_objetivos_mensuales__ticketup_bi__fact_objetivo_mensual" value="FROM (base)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Arial;fontSize=12;fontColor=#34495E;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#B08A2E;startArrow=none;startFill=0;startSize=11;endArrow=block;endFill=1;endSize=11;dashed=1;dashPattern=8 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl__ticketup_bi__fact_objetivo_mensual" target="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="dep__vw_cumplimiento_objetivos_mensuales__fact_venta_mensual" value="LEFT JOIN" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Arial;fontSize=12;fontColor=#34495E;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#B08A2E;startArrow=none;startFill=0;startSize=11;endArrow=block;endFill=1;endSize=11;dashed=1;dashPattern=8 4;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl__ticketup_bi__fact_venta_mensual" target="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales">
+        <mxCell id="dep__vw_cumplimiento_objetivos_mensuales__ticketup_bi__fact_venta_mensual" value="LEFT JOIN" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Arial;fontSize=12;fontColor=#34495E;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#B08A2E;startArrow=none;startFill=0;startSize=11;endArrow=block;endFill=1;endSize=11;dashed=1;dashPattern=8 4;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl__ticketup_bi__fact_venta_mensual" target="tbl__ticketup_bi__vw_cumplimiento_objetivos_mensuales">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="nota_grano" value="&lt;b&gt;Grano y medidas&lt;/b&gt;&lt;br&gt;• &lt;b&gt;fact_objetivo_mensual&lt;/b&gt; (9 filas): 1 objetivo por mes y entidad deportiva [UNIQUE (periodo_id, entidad_id)]. Medidas Σ: objetivo_tickets, objetivo_monto_ars, porcentaje_cumplimiento_estimado.&lt;br&gt;• &lt;b&gt;fact_venta_mensual&lt;/b&gt; (9 filas): ventas reales atribuidas por mes y entidad [UNIQUE (periodo_id, entidad_id)]. Medidas Σ: tickets_vendidos, monto_vendido_ars.&lt;br&gt;• Dimensiones conformadas: &lt;b&gt;dim_periodo&lt;/b&gt; (3 meses, periodo_id = AAAAMM) y &lt;b&gt;dim_entidad_deportiva&lt;/b&gt; (3 entidades). Compartirlas permite comparar objetivo vs. venta en el mismo grano (drill-across)." style="shape=note;size=18;whiteSpace=wrap;html=1;fillColor=#FFFBEA;strokeColor=#C9A53A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;spacingRight=12;fontFamily=Arial;fontSize=13;fontColor=#263238;" vertex="1" parent="1">
           <mxGeometry x="60" y="1258" width="698" height="170" as="geometry" />
         </mxCell>
-        <mxCell id="nota_vista" value="&lt;b&gt;vw_cumplimiento_objetivos_mensuales&lt;/b&gt; (vista on-the-fly)&lt;br&gt;No se materializa: parte de fact_objetivo_mensual, hace JOIN con las dos dimensiones y LEFT JOIN con fact_venta_mensual por (periodo_id, entidad_id). Calcula cumplimiento real % (tickets y monto), brechas y diferencia vs. la estimación del analista; marca VENTAS_NO_DISPONIBLES si falta la venta.&lt;br&gt;&lt;i&gt;Otras vistas del esquema (presentación 2024, leen de ticketup; fuera de este modelo): vw_actividad_mensual_2024, vw_asistencia_2024, vw_detalle_ventas_2024, vw_fidelizacion_detalle_2024, vw_fidelizacion_top10_equipo_2024, vw_fidelizacion_top10_global_2024, vw_ventas_eventos_2024.&lt;/i&gt;" style="shape=note;size=18;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#CE983B;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;spacingRight=12;fontFamily=Arial;fontSize=13;fontColor=#263238;" vertex="1" parent="1">
+        <mxCell id="nota_vista" value="&lt;b&gt;vw_cumplimiento_objetivos_mensuales&lt;/b&gt; (vista on-the-fly)&lt;br&gt;No se materializa: parte de fact_objetivo_mensual, hace JOIN con las dos dimensiones y LEFT JOIN con fact_venta_mensual por (periodo_id, entidad_id). Calcula cumplimiento real % (tickets y monto), brechas y diferencia vs. la estimación del analista; marca VENTAS_NO_DISPONIBLES si falta la venta.&lt;br&gt;&lt;i&gt;Las otras 7 vistas del esquema forman la capa de consumo 2024 (zona inferior).&lt;/i&gt;" style="shape=note;size=18;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#CE983B;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;spacingRight=12;fontFamily=Arial;fontSize=13;fontColor=#263238;" vertex="1" parent="1">
           <mxGeometry x="788" y="1258" width="698" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="zona__ticketup_bi__consumo" value="Capa de consumo 2024 (vistas sobre el esquema operacional ticketup)" style="rounded=1;arcSize=2;whiteSpace=wrap;html=1;fillColor=#FFFDF5;strokeColor=#CE983B;strokeWidth=2;dashed=1;dashPattern=12 6;align=left;verticalAlign=top;spacingLeft=20;spacingTop=12;spacingBottom=12;fontFamily=Arial;fontSize=20;fontStyle=1;fontColor=#7A5A12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1518" width="1686" height="1556" as="geometry" />
+        </mxCell>
+        <mxCell id="zona__ticketup_bi__consumo_sub" value="Vistas de presentación del tablero 2024 (ventas, asistencia y fidelización). No usan la constelación: leen directamente las tablas operacionales, dibujadas en gris como cajas compactas (columnas en el ER). Línea punteada = la vista lee esa tabla o vista (dependencias reales de pg_depend / pg_rewrite)." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=14;fontColor=#6B5520;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1564" width="1626" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="zona__ticketup_bi__col0" value="&lt;i&gt;Tablas fuente&lt;/i&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=13;fontColor=#8A6D1F;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="90" y="1604" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="zona__ticketup_bi__col1" value="&lt;i&gt;Vistas de nivel 1 (leen tablas)&lt;/i&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=13;fontColor=#8A6D1F;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="752" y="1604" width="372" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="zona__ticketup_bi__col2" value="&lt;i&gt;Vistas de nivel 2 (leen otra vista)&lt;/i&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=13;fontColor=#8A6D1F;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1304" y="1604" width="412" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="src__ticketup__registro_acceso" value="&lt;span style=&quot;font-size:11px;color:#6B6B6B;&quot;&gt;ticketup.&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px;&quot;&gt;registro_acceso&lt;/b&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#8C8C8C;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#3A3A3A;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="90" y="1759" width="230" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="src__ticketup__equipo" value="&lt;span style=&quot;font-size:11px;color:#6B6B6B;&quot;&gt;ticketup.&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px;&quot;&gt;equipo&lt;/b&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#8C8C8C;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#3A3A3A;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="90" y="2033" width="230" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="src__ticketup__usuario_equipo" value="&lt;span style=&quot;font-size:11px;color:#6B6B6B;&quot;&gt;ticketup.&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px;&quot;&gt;usuario_equipo&lt;/b&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#8C8C8C;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#3A3A3A;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="90" y="2115" width="230" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="src__ticketup__evento" value="&lt;span style=&quot;font-size:11px;color:#6B6B6B;&quot;&gt;ticketup.&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px;&quot;&gt;evento&lt;/b&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#8C8C8C;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#3A3A3A;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="90" y="2203" width="230" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="src__ticketup__compra" value="&lt;span style=&quot;font-size:11px;color:#6B6B6B;&quot;&gt;ticketup.&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px;&quot;&gt;compra&lt;/b&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#8C8C8C;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#3A3A3A;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="90" y="2368" width="230" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="src__ticketup__detalle_compra" value="&lt;span style=&quot;font-size:11px;color:#6B6B6B;&quot;&gt;ticketup.&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px;&quot;&gt;detalle_compra&lt;/b&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#8C8C8C;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#3A3A3A;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="90" y="2450" width="230" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="src__ticketup__ticket" value="&lt;span style=&quot;font-size:11px;color:#6B6B6B;&quot;&gt;ticketup.&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px;&quot;&gt;ticket&lt;/b&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#8C8C8C;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#3A3A3A;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="90" y="2532" width="230" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="src__ticketup__ubicacion_evento" value="&lt;span style=&quot;font-size:11px;color:#6B6B6B;&quot;&gt;ticketup.&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px;&quot;&gt;ubicacion_evento&lt;/b&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#8C8C8C;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#3A3A3A;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="90" y="2614" width="230" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl__ticketup_bi__vw_asistencia_2024" value="«vista» vw_asistencia_2024" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;fontFamily=Arial;fontSize=13;fillColor=#FFF2CC;swimlaneFillColor=#FFFFFF;strokeColor=#CE983B;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#17334B;" vertex="1" parent="1">
+          <mxGeometry x="752" y="1638" width="252" height="294" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__evento" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_asistencia_2024">
+          <mxGeometry x="0" y="30" width="252" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__evento__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__evento">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__evento__n" value="evento" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__evento">
+          <mxGeometry x="40" y="0" width="149" height="24" as="geometry">
+            <mxRectangle width="149" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__evento__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__evento">
+          <mxGeometry x="189" y="0" width="62" height="24" as="geometry">
+            <mxRectangle width="62" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__entidad_deportiva" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_asistencia_2024">
+          <mxGeometry x="0" y="54" width="252" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__entidad_deportiva__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__entidad_deportiva">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__entidad_deportiva__n" value="entidad_deportiva" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__entidad_deportiva">
+          <mxGeometry x="40" y="0" width="149" height="24" as="geometry">
+            <mxRectangle width="149" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__entidad_deportiva__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__entidad_deportiva">
+          <mxGeometry x="189" y="0" width="62" height="24" as="geometry">
+            <mxRectangle width="62" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__fecha_evento" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_asistencia_2024">
+          <mxGeometry x="0" y="78" width="252" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__fecha_evento__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__fecha_evento">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__fecha_evento__n" value="fecha_evento" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__fecha_evento">
+          <mxGeometry x="40" y="0" width="149" height="24" as="geometry">
+            <mxRectangle width="149" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__fecha_evento__t" value="date ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__fecha_evento">
+          <mxGeometry x="189" y="0" width="62" height="24" as="geometry">
+            <mxRectangle width="62" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__anio_evento" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_asistencia_2024">
+          <mxGeometry x="0" y="102" width="252" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__anio_evento__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__anio_evento">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__anio_evento__n" value="anio_evento" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__anio_evento">
+          <mxGeometry x="40" y="0" width="149" height="24" as="geometry">
+            <mxRectangle width="149" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__anio_evento__t" value="integer ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__anio_evento">
+          <mxGeometry x="189" y="0" width="62" height="24" as="geometry">
+            <mxRectangle width="62" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__numero_mes" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_asistencia_2024">
+          <mxGeometry x="0" y="126" width="252" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__numero_mes__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__numero_mes">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__numero_mes__n" value="numero_mes" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__numero_mes">
+          <mxGeometry x="40" y="0" width="149" height="24" as="geometry">
+            <mxRectangle width="149" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__numero_mes__t" value="integer ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__numero_mes">
+          <mxGeometry x="189" y="0" width="62" height="24" as="geometry">
+            <mxRectangle width="62" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__nombre_mes" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_asistencia_2024">
+          <mxGeometry x="0" y="150" width="252" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__nombre_mes__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__nombre_mes">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__nombre_mes__n" value="nombre_mes" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__nombre_mes">
+          <mxGeometry x="40" y="0" width="149" height="24" as="geometry">
+            <mxRectangle width="149" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__nombre_mes__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__nombre_mes">
+          <mxGeometry x="189" y="0" width="62" height="24" as="geometry">
+            <mxRectangle width="62" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__asistente_dim_user" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_asistencia_2024">
+          <mxGeometry x="0" y="174" width="252" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__asistente_dim_user__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__asistente_dim_user">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__asistente_dim_user__n" value="asistente_dim_user" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__asistente_dim_user">
+          <mxGeometry x="40" y="0" width="149" height="24" as="geometry">
+            <mxRectangle width="149" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__asistente_dim_user__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__asistente_dim_user">
+          <mxGeometry x="189" y="0" width="62" height="24" as="geometry">
+            <mxRectangle width="62" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__resultado" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_asistencia_2024">
+          <mxGeometry x="0" y="198" width="252" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__resultado__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__resultado">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__resultado__n" value="resultado" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__resultado">
+          <mxGeometry x="40" y="0" width="149" height="24" as="geometry">
+            <mxRectangle width="149" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__resultado__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__resultado">
+          <mxGeometry x="189" y="0" width="62" height="24" as="geometry">
+            <mxRectangle width="62" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__origen_dato" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_asistencia_2024">
+          <mxGeometry x="0" y="222" width="252" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__origen_dato__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__origen_dato">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__origen_dato__n" value="origen_dato" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__origen_dato">
+          <mxGeometry x="40" y="0" width="149" height="24" as="geometry">
+            <mxRectangle width="149" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__origen_dato__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__origen_dato">
+          <mxGeometry x="189" y="0" width="62" height="24" as="geometry">
+            <mxRectangle width="62" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__ingreso_permitido" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_asistencia_2024">
+          <mxGeometry x="0" y="246" width="252" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__ingreso_permitido__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__ingreso_permitido">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__ingreso_permitido__n" value="ingreso_permitido" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__ingreso_permitido">
+          <mxGeometry x="40" y="0" width="149" height="24" as="geometry">
+            <mxRectangle width="149" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__ingreso_permitido__t" value="integer ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__ingreso_permitido">
+          <mxGeometry x="189" y="0" width="62" height="24" as="geometry">
+            <mxRectangle width="62" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__acceso_denegado" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_asistencia_2024">
+          <mxGeometry x="0" y="270" width="252" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__acceso_denegado__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__acceso_denegado">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__acceso_denegado__n" value="acceso_denegado" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__acceso_denegado">
+          <mxGeometry x="40" y="0" width="149" height="24" as="geometry">
+            <mxRectangle width="149" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_asistencia_2024__acceso_denegado__t" value="integer ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_asistencia_2024__acceso_denegado">
+          <mxGeometry x="189" y="0" width="62" height="24" as="geometry">
+            <mxRectangle width="62" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl__ticketup_bi__vw_fidelizacion_detalle_2024" value="«vista» vw_fidelizacion_detalle_2024" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;fontFamily=Arial;fontSize=13;fillColor=#FFF2CC;swimlaneFillColor=#FFFFFF;strokeColor=#CE983B;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#17334B;" vertex="1" parent="1">
+          <mxGeometry x="752" y="1978" width="332" height="342" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__compra_id" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_fidelizacion_detalle_2024">
+          <mxGeometry x="0" y="30" width="332" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__compra_id__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__compra_id">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__compra_id__n" value="compra_id" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__compra_id">
+          <mxGeometry x="40" y="0" width="191" height="24" as="geometry">
+            <mxRectangle width="191" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__compra_id__t" value="bigint ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__compra_id">
+          <mxGeometry x="231" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__comprador_dim_user" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_fidelizacion_detalle_2024">
+          <mxGeometry x="0" y="54" width="332" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__comprador_dim_user__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__comprador_dim_user">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__comprador_dim_user__n" value="comprador_dim_user" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__comprador_dim_user">
+          <mxGeometry x="40" y="0" width="191" height="24" as="geometry">
+            <mxRectangle width="191" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__comprador_dim_user__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__comprador_dim_user">
+          <mxGeometry x="231" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__ticket_id" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_fidelizacion_detalle_2024">
+          <mxGeometry x="0" y="78" width="332" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__ticket_id__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__ticket_id">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__ticket_id__n" value="ticket_id" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__ticket_id">
+          <mxGeometry x="40" y="0" width="191" height="24" as="geometry">
+            <mxRectangle width="191" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__ticket_id__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__ticket_id">
+          <mxGeometry x="231" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__evento" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_fidelizacion_detalle_2024">
+          <mxGeometry x="0" y="102" width="332" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__evento__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__evento">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__evento__n" value="evento" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__evento">
+          <mxGeometry x="40" y="0" width="191" height="24" as="geometry">
+            <mxRectangle width="191" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__evento__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__evento">
+          <mxGeometry x="231" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__entidad_deportiva" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_fidelizacion_detalle_2024">
+          <mxGeometry x="0" y="126" width="332" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__entidad_deportiva__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__entidad_deportiva">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__entidad_deportiva__n" value="entidad_deportiva" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__entidad_deportiva">
+          <mxGeometry x="40" y="0" width="191" height="24" as="geometry">
+            <mxRectangle width="191" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__entidad_deportiva__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__entidad_deportiva">
+          <mxGeometry x="231" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__fecha_compra" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_fidelizacion_detalle_2024">
+          <mxGeometry x="0" y="150" width="332" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__fecha_compra__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__fecha_compra">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__fecha_compra__n" value="fecha_compra" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__fecha_compra">
+          <mxGeometry x="40" y="0" width="191" height="24" as="geometry">
+            <mxRectangle width="191" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__fecha_compra__t" value="timestamptz ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__fecha_compra">
+          <mxGeometry x="231" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__fecha_evento" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_fidelizacion_detalle_2024">
+          <mxGeometry x="0" y="174" width="332" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__fecha_evento__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__fecha_evento">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__fecha_evento__n" value="fecha_evento" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__fecha_evento">
+          <mxGeometry x="40" y="0" width="191" height="24" as="geometry">
+            <mxRectangle width="191" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__fecha_evento__t" value="date ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__fecha_evento">
+          <mxGeometry x="231" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__numero_mes" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_fidelizacion_detalle_2024">
+          <mxGeometry x="0" y="198" width="332" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__numero_mes__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__numero_mes">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__numero_mes__n" value="numero_mes" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__numero_mes">
+          <mxGeometry x="40" y="0" width="191" height="24" as="geometry">
+            <mxRectangle width="191" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__numero_mes__t" value="integer ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__numero_mes">
+          <mxGeometry x="231" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__nombre_mes" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_fidelizacion_detalle_2024">
+          <mxGeometry x="0" y="222" width="332" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__nombre_mes__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__nombre_mes">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__nombre_mes__n" value="nombre_mes" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__nombre_mes">
+          <mxGeometry x="40" y="0" width="191" height="24" as="geometry">
+            <mxRectangle width="191" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__nombre_mes__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__nombre_mes">
+          <mxGeometry x="231" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__moneda" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_fidelizacion_detalle_2024">
+          <mxGeometry x="0" y="246" width="332" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__moneda__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__moneda">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__moneda__n" value="moneda" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__moneda">
+          <mxGeometry x="40" y="0" width="191" height="24" as="geometry">
+            <mxRectangle width="191" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__moneda__t" value="char(3) ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__moneda">
+          <mxGeometry x="231" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__monto_invertido_ars" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_fidelizacion_detalle_2024">
+          <mxGeometry x="0" y="270" width="332" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__monto_invertido_ars__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__monto_invertido_ars">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__monto_invertido_ars__n" value="monto_invertido_ars" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__monto_invertido_ars">
+          <mxGeometry x="40" y="0" width="191" height="24" as="geometry">
+            <mxRectangle width="191" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__monto_invertido_ars__t" value="numeric(18,2) ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__monto_invertido_ars">
+          <mxGeometry x="231" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__origen_compra" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_fidelizacion_detalle_2024">
+          <mxGeometry x="0" y="294" width="332" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__origen_compra__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__origen_compra">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__origen_compra__n" value="origen_compra" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__origen_compra">
+          <mxGeometry x="40" y="0" width="191" height="24" as="geometry">
+            <mxRectangle width="191" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__origen_compra__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__origen_compra">
+          <mxGeometry x="231" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__origen_detalle" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_fidelizacion_detalle_2024">
+          <mxGeometry x="0" y="318" width="332" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__origen_detalle__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__origen_detalle">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__origen_detalle__n" value="origen_detalle" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__origen_detalle">
+          <mxGeometry x="40" y="0" width="191" height="24" as="geometry">
+            <mxRectangle width="191" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_detalle_2024__origen_detalle__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_detalle_2024__origen_detalle">
+          <mxGeometry x="231" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl__ticketup_bi__vw_detalle_ventas_2024" value="«vista» vw_detalle_ventas_2024" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;fontFamily=Arial;fontSize=13;fillColor=#FFF2CC;swimlaneFillColor=#FFFFFF;strokeColor=#CE983B;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#17334B;" vertex="1" parent="1">
+          <mxGeometry x="752" y="2366" width="284" height="318" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__compra_id" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_detalle_ventas_2024">
+          <mxGeometry x="0" y="30" width="284" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__compra_id__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__compra_id">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__compra_id__n" value="compra_id" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__compra_id">
+          <mxGeometry x="40" y="0" width="142" height="24" as="geometry">
+            <mxRectangle width="142" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__compra_id__t" value="bigint ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__compra_id">
+          <mxGeometry x="182" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__fecha_compra" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_detalle_ventas_2024">
+          <mxGeometry x="0" y="54" width="284" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__fecha_compra__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__fecha_compra">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__fecha_compra__n" value="fecha_compra" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__fecha_compra">
+          <mxGeometry x="40" y="0" width="142" height="24" as="geometry">
+            <mxRectangle width="142" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__fecha_compra__t" value="timestamptz ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__fecha_compra">
+          <mxGeometry x="182" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__moneda" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_detalle_ventas_2024">
+          <mxGeometry x="0" y="78" width="284" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__moneda__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__moneda">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__moneda__n" value="moneda" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__moneda">
+          <mxGeometry x="40" y="0" width="142" height="24" as="geometry">
+            <mxRectangle width="142" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__moneda__t" value="char(3) ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__moneda">
+          <mxGeometry x="182" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__ticket_id" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_detalle_ventas_2024">
+          <mxGeometry x="0" y="102" width="284" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__ticket_id__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__ticket_id">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__ticket_id__n" value="ticket_id" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__ticket_id">
+          <mxGeometry x="40" y="0" width="142" height="24" as="geometry">
+            <mxRectangle width="142" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__ticket_id__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__ticket_id">
+          <mxGeometry x="182" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__monto_vendido_ars" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_detalle_ventas_2024">
+          <mxGeometry x="0" y="126" width="284" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__monto_vendido_ars__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__monto_vendido_ars">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__monto_vendido_ars__n" value="monto_vendido_ars" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__monto_vendido_ars">
+          <mxGeometry x="40" y="0" width="142" height="24" as="geometry">
+            <mxRectangle width="142" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__monto_vendido_ars__t" value="numeric(18,2) ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__monto_vendido_ars">
+          <mxGeometry x="182" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__evento" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_detalle_ventas_2024">
+          <mxGeometry x="0" y="150" width="284" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__evento__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__evento">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__evento__n" value="evento" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__evento">
+          <mxGeometry x="40" y="0" width="142" height="24" as="geometry">
+            <mxRectangle width="142" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__evento__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__evento">
+          <mxGeometry x="182" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__tipo_evento" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_detalle_ventas_2024">
+          <mxGeometry x="0" y="174" width="284" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__tipo_evento__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__tipo_evento">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__tipo_evento__n" value="tipo_evento" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__tipo_evento">
+          <mxGeometry x="40" y="0" width="142" height="24" as="geometry">
+            <mxRectangle width="142" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__tipo_evento__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__tipo_evento">
+          <mxGeometry x="182" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__entidad_deportiva" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_detalle_ventas_2024">
+          <mxGeometry x="0" y="198" width="284" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__entidad_deportiva__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__entidad_deportiva">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__entidad_deportiva__n" value="entidad_deportiva" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__entidad_deportiva">
+          <mxGeometry x="40" y="0" width="142" height="24" as="geometry">
+            <mxRectangle width="142" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__entidad_deportiva__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__entidad_deportiva">
+          <mxGeometry x="182" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__fecha_evento" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_detalle_ventas_2024">
+          <mxGeometry x="0" y="222" width="284" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__fecha_evento__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__fecha_evento">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__fecha_evento__n" value="fecha_evento" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__fecha_evento">
+          <mxGeometry x="40" y="0" width="142" height="24" as="geometry">
+            <mxRectangle width="142" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__fecha_evento__t" value="date ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__fecha_evento">
+          <mxGeometry x="182" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__periodo_id" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_detalle_ventas_2024">
+          <mxGeometry x="0" y="246" width="284" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__periodo_id__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__periodo_id">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__periodo_id__n" value="periodo_id" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__periodo_id">
+          <mxGeometry x="40" y="0" width="142" height="24" as="geometry">
+            <mxRectangle width="142" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__periodo_id__t" value="integer ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__periodo_id">
+          <mxGeometry x="182" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__numero_mes" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_detalle_ventas_2024">
+          <mxGeometry x="0" y="270" width="284" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__numero_mes__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__numero_mes">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__numero_mes__n" value="numero_mes" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__numero_mes">
+          <mxGeometry x="40" y="0" width="142" height="24" as="geometry">
+            <mxRectangle width="142" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__numero_mes__t" value="integer ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__numero_mes">
+          <mxGeometry x="182" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__nombre_mes" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_detalle_ventas_2024">
+          <mxGeometry x="0" y="294" width="284" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__nombre_mes__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__nombre_mes">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__nombre_mes__n" value="nombre_mes" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__nombre_mes">
+          <mxGeometry x="40" y="0" width="142" height="24" as="geometry">
+            <mxRectangle width="142" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_detalle_ventas_2024__nombre_mes__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_detalle_ventas_2024__nombre_mes">
+          <mxGeometry x="182" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl__ticketup_bi__vw_ventas_eventos_2024" value="«vista» vw_ventas_eventos_2024" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;fontFamily=Arial;fontSize=13;fillColor=#FFF2CC;swimlaneFillColor=#FFFFFF;strokeColor=#CE983B;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#17334B;" vertex="1" parent="1">
+          <mxGeometry x="752" y="2730" width="372" height="294" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__evento" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_ventas_eventos_2024">
+          <mxGeometry x="0" y="30" width="372" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__evento__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__evento">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__evento__n" value="evento" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__evento">
+          <mxGeometry x="40" y="0" width="230" height="24" as="geometry">
+            <mxRectangle width="230" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__evento__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__evento">
+          <mxGeometry x="270" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__tipo_evento" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_ventas_eventos_2024">
+          <mxGeometry x="0" y="54" width="372" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__tipo_evento__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__tipo_evento">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__tipo_evento__n" value="tipo_evento" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__tipo_evento">
+          <mxGeometry x="40" y="0" width="230" height="24" as="geometry">
+            <mxRectangle width="230" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__tipo_evento__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__tipo_evento">
+          <mxGeometry x="270" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__entidad_deportiva" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_ventas_eventos_2024">
+          <mxGeometry x="0" y="78" width="372" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__entidad_deportiva__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__entidad_deportiva">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__entidad_deportiva__n" value="entidad_deportiva" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__entidad_deportiva">
+          <mxGeometry x="40" y="0" width="230" height="24" as="geometry">
+            <mxRectangle width="230" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__entidad_deportiva__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__entidad_deportiva">
+          <mxGeometry x="270" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__fecha_evento" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_ventas_eventos_2024">
+          <mxGeometry x="0" y="102" width="372" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__fecha_evento__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__fecha_evento">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__fecha_evento__n" value="fecha_evento" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__fecha_evento">
+          <mxGeometry x="40" y="0" width="230" height="24" as="geometry">
+            <mxRectangle width="230" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__fecha_evento__t" value="date ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__fecha_evento">
+          <mxGeometry x="270" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__anio_evento" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_ventas_eventos_2024">
+          <mxGeometry x="0" y="126" width="372" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__anio_evento__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__anio_evento">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__anio_evento__n" value="anio_evento" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__anio_evento">
+          <mxGeometry x="40" y="0" width="230" height="24" as="geometry">
+            <mxRectangle width="230" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__anio_evento__t" value="integer ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__anio_evento">
+          <mxGeometry x="270" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__numero_mes" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_ventas_eventos_2024">
+          <mxGeometry x="0" y="150" width="372" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__numero_mes__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__numero_mes">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__numero_mes__n" value="numero_mes" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__numero_mes">
+          <mxGeometry x="40" y="0" width="230" height="24" as="geometry">
+            <mxRectangle width="230" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__numero_mes__t" value="integer ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__numero_mes">
+          <mxGeometry x="270" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__nombre_mes" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_ventas_eventos_2024">
+          <mxGeometry x="0" y="174" width="372" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__nombre_mes__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__nombre_mes">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__nombre_mes__n" value="nombre_mes" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__nombre_mes">
+          <mxGeometry x="40" y="0" width="230" height="24" as="geometry">
+            <mxRectangle width="230" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__nombre_mes__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__nombre_mes">
+          <mxGeometry x="270" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__origen_fecha" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_ventas_eventos_2024">
+          <mxGeometry x="0" y="198" width="372" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__origen_fecha__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__origen_fecha">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__origen_fecha__n" value="origen_fecha" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__origen_fecha">
+          <mxGeometry x="40" y="0" width="230" height="24" as="geometry">
+            <mxRectangle width="230" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__origen_fecha__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__origen_fecha">
+          <mxGeometry x="270" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__compras_con_tickets_en_evento" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_ventas_eventos_2024">
+          <mxGeometry x="0" y="222" width="372" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__compras_con_tickets_en_evento__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__compras_con_tickets_en_evento">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__compras_con_tickets_en_evento__n" value="compras_con_tickets_en_evento" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__compras_con_tickets_en_evento">
+          <mxGeometry x="40" y="0" width="230" height="24" as="geometry">
+            <mxRectangle width="230" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__compras_con_tickets_en_evento__t" value="bigint ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__compras_con_tickets_en_evento">
+          <mxGeometry x="270" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__tickets_vendidos" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_ventas_eventos_2024">
+          <mxGeometry x="0" y="246" width="372" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__tickets_vendidos__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__tickets_vendidos">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__tickets_vendidos__n" value="tickets_vendidos" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__tickets_vendidos">
+          <mxGeometry x="40" y="0" width="230" height="24" as="geometry">
+            <mxRectangle width="230" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__tickets_vendidos__t" value="bigint ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__tickets_vendidos">
+          <mxGeometry x="270" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__monto_vendido_ars" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_ventas_eventos_2024">
+          <mxGeometry x="0" y="270" width="372" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__monto_vendido_ars__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__monto_vendido_ars">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__monto_vendido_ars__n" value="monto_vendido_ars" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__monto_vendido_ars">
+          <mxGeometry x="40" y="0" width="230" height="24" as="geometry">
+            <mxRectangle width="230" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_ventas_eventos_2024__monto_vendido_ars__t" value="numeric(18,2) ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_ventas_eventos_2024__monto_vendido_ars">
+          <mxGeometry x="270" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl__ticketup_bi__vw_actividad_mensual_2024" value="«vista» vw_actividad_mensual_2024" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;fontFamily=Arial;fontSize=13;fillColor=#FFF2CC;swimlaneFillColor=#FFFFFF;strokeColor=#CE983B;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#17334B;" vertex="1" parent="1">
+          <mxGeometry x="1304" y="1661" width="412" height="294" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__periodo_id" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_actividad_mensual_2024">
+          <mxGeometry x="0" y="30" width="412" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__periodo_id__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__periodo_id">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__periodo_id__n" value="periodo_id" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__periodo_id">
+          <mxGeometry x="40" y="0" width="310" height="24" as="geometry">
+            <mxRectangle width="310" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__periodo_id__t" value="integer ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__periodo_id">
+          <mxGeometry x="350" y="0" width="62" height="24" as="geometry">
+            <mxRectangle width="62" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__anio_evento" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_actividad_mensual_2024">
+          <mxGeometry x="0" y="54" width="412" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__anio_evento__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__anio_evento">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__anio_evento__n" value="anio_evento" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__anio_evento">
+          <mxGeometry x="40" y="0" width="310" height="24" as="geometry">
+            <mxRectangle width="310" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__anio_evento__t" value="integer ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__anio_evento">
+          <mxGeometry x="350" y="0" width="62" height="24" as="geometry">
+            <mxRectangle width="62" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__numero_mes" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_actividad_mensual_2024">
+          <mxGeometry x="0" y="78" width="412" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__numero_mes__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__numero_mes">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__numero_mes__n" value="numero_mes" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__numero_mes">
+          <mxGeometry x="40" y="0" width="310" height="24" as="geometry">
+            <mxRectangle width="310" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__numero_mes__t" value="integer ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__numero_mes">
+          <mxGeometry x="350" y="0" width="62" height="24" as="geometry">
+            <mxRectangle width="62" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__nombre_mes" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_actividad_mensual_2024">
+          <mxGeometry x="0" y="102" width="412" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__nombre_mes__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__nombre_mes">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__nombre_mes__n" value="nombre_mes" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__nombre_mes">
+          <mxGeometry x="40" y="0" width="310" height="24" as="geometry">
+            <mxRectangle width="310" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__nombre_mes__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__nombre_mes">
+          <mxGeometry x="350" y="0" width="62" height="24" as="geometry">
+            <mxRectangle width="62" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__eventos_organizados" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_actividad_mensual_2024">
+          <mxGeometry x="0" y="126" width="412" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__eventos_organizados__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__eventos_organizados">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__eventos_organizados__n" value="eventos_organizados" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__eventos_organizados">
+          <mxGeometry x="40" y="0" width="310" height="24" as="geometry">
+            <mxRectangle width="310" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__eventos_organizados__t" value="bigint ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__eventos_organizados">
+          <mxGeometry x="350" y="0" width="62" height="24" as="geometry">
+            <mxRectangle width="62" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__eventos_con_accesos" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_actividad_mensual_2024">
+          <mxGeometry x="0" y="150" width="412" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__eventos_con_accesos__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__eventos_con_accesos">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__eventos_con_accesos__n" value="eventos_con_accesos" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__eventos_con_accesos">
+          <mxGeometry x="40" y="0" width="310" height="24" as="geometry">
+            <mxRectangle width="310" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__eventos_con_accesos__t" value="bigint ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__eventos_con_accesos">
+          <mxGeometry x="350" y="0" width="62" height="24" as="geometry">
+            <mxRectangle width="62" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__intentos_acceso" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_actividad_mensual_2024">
+          <mxGeometry x="0" y="174" width="412" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__intentos_acceso__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__intentos_acceso">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__intentos_acceso__n" value="intentos_acceso" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__intentos_acceso">
+          <mxGeometry x="40" y="0" width="310" height="24" as="geometry">
+            <mxRectangle width="310" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__intentos_acceso__t" value="bigint ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__intentos_acceso">
+          <mxGeometry x="350" y="0" width="62" height="24" as="geometry">
+            <mxRectangle width="62" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__ingresos_permitidos" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_actividad_mensual_2024">
+          <mxGeometry x="0" y="198" width="412" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__ingresos_permitidos__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__ingresos_permitidos">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__ingresos_permitidos__n" value="ingresos_permitidos" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__ingresos_permitidos">
+          <mxGeometry x="40" y="0" width="310" height="24" as="geometry">
+            <mxRectangle width="310" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__ingresos_permitidos__t" value="bigint ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__ingresos_permitidos">
+          <mxGeometry x="350" y="0" width="62" height="24" as="geometry">
+            <mxRectangle width="62" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__accesos_denegados" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_actividad_mensual_2024">
+          <mxGeometry x="0" y="222" width="412" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__accesos_denegados__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__accesos_denegados">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__accesos_denegados__n" value="accesos_denegados" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__accesos_denegados">
+          <mxGeometry x="40" y="0" width="310" height="24" as="geometry">
+            <mxRectangle width="310" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__accesos_denegados__t" value="bigint ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__accesos_denegados">
+          <mxGeometry x="350" y="0" width="62" height="24" as="geometry">
+            <mxRectangle width="62" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__asistentes_unicos_mes" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_actividad_mensual_2024">
+          <mxGeometry x="0" y="246" width="412" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__asistentes_unicos_mes__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__asistentes_unicos_mes">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__asistentes_unicos_mes__n" value="asistentes_unicos_mes" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__asistentes_unicos_mes">
+          <mxGeometry x="40" y="0" width="310" height="24" as="geometry">
+            <mxRectangle width="310" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__asistentes_unicos_mes__t" value="bigint ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__asistentes_unicos_mes">
+          <mxGeometry x="350" y="0" width="62" height="24" as="geometry">
+            <mxRectangle width="62" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__promedio_ingresos_por_evento_con_accesos" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_actividad_mensual_2024">
+          <mxGeometry x="0" y="270" width="412" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__promedio_ingresos_por_evento_con_accesos__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__promedio_ingresos_por_evento_con_accesos">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__promedio_ingresos_por_evento_con_accesos__n" value="promedio_ingresos_por_evento_con_accesos" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__promedio_ingresos_por_evento_con_accesos">
+          <mxGeometry x="40" y="0" width="310" height="24" as="geometry">
+            <mxRectangle width="310" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_actividad_mensual_2024__promedio_ingresos_por_evento_con_accesos__t" value="numeric ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_actividad_mensual_2024__promedio_ingresos_por_evento_con_accesos">
+          <mxGeometry x="350" y="0" width="62" height="24" as="geometry">
+            <mxRectangle width="62" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl__ticketup_bi__vw_fidelizacion_top10_equipo_2024" value="«vista» vw_fidelizacion_top10_equipo_2024" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;fontFamily=Arial;fontSize=13;fillColor=#FFF2CC;swimlaneFillColor=#FFFFFF;strokeColor=#CE983B;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#17334B;" vertex="1" parent="1">
+          <mxGeometry x="1304" y="2001" width="374" height="198" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__posicion_equipo" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_fidelizacion_top10_equipo_2024">
+          <mxGeometry x="0" y="30" width="374" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__posicion_equipo__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__posicion_equipo">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__posicion_equipo__n" value="posicion_equipo" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__posicion_equipo">
+          <mxGeometry x="40" y="0" width="233" height="24" as="geometry">
+            <mxRectangle width="233" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__posicion_equipo__t" value="bigint ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__posicion_equipo">
+          <mxGeometry x="273" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__equipo_id" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_fidelizacion_top10_equipo_2024">
+          <mxGeometry x="0" y="54" width="374" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__equipo_id__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__equipo_id">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__equipo_id__n" value="equipo_id" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__equipo_id">
+          <mxGeometry x="40" y="0" width="233" height="24" as="geometry">
+            <mxRectangle width="233" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__equipo_id__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__equipo_id">
+          <mxGeometry x="273" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__nombre_equipo" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_fidelizacion_top10_equipo_2024">
+          <mxGeometry x="0" y="78" width="374" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__nombre_equipo__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__nombre_equipo">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__nombre_equipo__n" value="nombre_equipo" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__nombre_equipo">
+          <mxGeometry x="40" y="0" width="233" height="24" as="geometry">
+            <mxRectangle width="233" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__nombre_equipo__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__nombre_equipo">
+          <mxGeometry x="273" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__comprador_dim_user" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_fidelizacion_top10_equipo_2024">
+          <mxGeometry x="0" y="102" width="374" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__comprador_dim_user__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__comprador_dim_user">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__comprador_dim_user__n" value="comprador_dim_user" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__comprador_dim_user">
+          <mxGeometry x="40" y="0" width="233" height="24" as="geometry">
+            <mxRectangle width="233" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__comprador_dim_user__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__comprador_dim_user">
+          <mxGeometry x="273" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__compras_aprobadas" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_fidelizacion_top10_equipo_2024">
+          <mxGeometry x="0" y="126" width="374" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__compras_aprobadas__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__compras_aprobadas">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__compras_aprobadas__n" value="compras_aprobadas" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__compras_aprobadas">
+          <mxGeometry x="40" y="0" width="233" height="24" as="geometry">
+            <mxRectangle width="233" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__compras_aprobadas__t" value="bigint ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__compras_aprobadas">
+          <mxGeometry x="273" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__tickets_comprados" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_fidelizacion_top10_equipo_2024">
+          <mxGeometry x="0" y="150" width="374" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__tickets_comprados__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__tickets_comprados">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__tickets_comprados__n" value="tickets_comprados" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__tickets_comprados">
+          <mxGeometry x="40" y="0" width="233" height="24" as="geometry">
+            <mxRectangle width="233" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__tickets_comprados__t" value="bigint ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__tickets_comprados">
+          <mxGeometry x="273" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__monto_invertido_ars" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_fidelizacion_top10_equipo_2024">
+          <mxGeometry x="0" y="174" width="374" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__monto_invertido_ars__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__monto_invertido_ars">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__monto_invertido_ars__n" value="monto_invertido_ars" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__monto_invertido_ars">
+          <mxGeometry x="40" y="0" width="233" height="24" as="geometry">
+            <mxRectangle width="233" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__monto_invertido_ars__t" value="numeric(18,2) ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_equipo_2024__monto_invertido_ars">
+          <mxGeometry x="273" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl__ticketup_bi__vw_fidelizacion_top10_global_2024" value="«vista» vw_fidelizacion_top10_global_2024" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;fontFamily=Arial;fontSize=13;fillColor=#FFF2CC;swimlaneFillColor=#FFFFFF;strokeColor=#CE983B;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#17334B;" vertex="1" parent="1">
+          <mxGeometry x="1304" y="2245" width="374" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_global_2024__posicion" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_fidelizacion_top10_global_2024">
+          <mxGeometry x="0" y="30" width="374" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_global_2024__posicion__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_global_2024__posicion">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_global_2024__posicion__n" value="posicion" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_global_2024__posicion">
+          <mxGeometry x="40" y="0" width="233" height="24" as="geometry">
+            <mxRectangle width="233" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_global_2024__posicion__t" value="bigint ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_global_2024__posicion">
+          <mxGeometry x="273" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_global_2024__comprador_dim_user" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_fidelizacion_top10_global_2024">
+          <mxGeometry x="0" y="54" width="374" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_global_2024__comprador_dim_user__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_global_2024__comprador_dim_user">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_global_2024__comprador_dim_user__n" value="comprador_dim_user" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_global_2024__comprador_dim_user">
+          <mxGeometry x="40" y="0" width="233" height="24" as="geometry">
+            <mxRectangle width="233" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_global_2024__comprador_dim_user__t" value="text ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_global_2024__comprador_dim_user">
+          <mxGeometry x="273" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_global_2024__compras_aprobadas" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_fidelizacion_top10_global_2024">
+          <mxGeometry x="0" y="78" width="374" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_global_2024__compras_aprobadas__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_global_2024__compras_aprobadas">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_global_2024__compras_aprobadas__n" value="compras_aprobadas" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_global_2024__compras_aprobadas">
+          <mxGeometry x="40" y="0" width="233" height="24" as="geometry">
+            <mxRectangle width="233" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_global_2024__compras_aprobadas__t" value="bigint ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_global_2024__compras_aprobadas">
+          <mxGeometry x="273" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_global_2024__tickets_comprados" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_fidelizacion_top10_global_2024">
+          <mxGeometry x="0" y="102" width="374" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_global_2024__tickets_comprados__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_global_2024__tickets_comprados">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_global_2024__tickets_comprados__n" value="tickets_comprados" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_global_2024__tickets_comprados">
+          <mxGeometry x="40" y="0" width="233" height="24" as="geometry">
+            <mxRectangle width="233" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_global_2024__tickets_comprados__t" value="bigint ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_global_2024__tickets_comprados">
+          <mxGeometry x="273" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_global_2024__monto_invertido_ars" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;fontFamily=Arial;fontSize=12;" vertex="1" parent="tbl__ticketup_bi__vw_fidelizacion_top10_global_2024">
+          <mxGeometry x="0" y="126" width="374" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_global_2024__monto_invertido_ars__k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;fontStyle=1;fontSize=11;fontColor=#8A4B08;align=center;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_global_2024__monto_invertido_ars">
+          <mxGeometry x="0" y="0" width="40" height="24" as="geometry">
+            <mxRectangle width="40" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_global_2024__monto_invertido_ars__n" value="monto_invertido_ars" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=6;fontSize=12;fontColor=#1F2D3A;fontStyle=0;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_global_2024__monto_invertido_ars">
+          <mxGeometry x="40" y="0" width="233" height="24" as="geometry">
+            <mxRectangle width="233" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="col__ticketup_bi__vw_fidelizacion_top10_global_2024__monto_invertido_ars__t" value="numeric(18,2) ?" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;spacingLeft=4;fontSize=11;fontColor=#6B7B8C;" vertex="1" parent="col__ticketup_bi__vw_fidelizacion_top10_global_2024__monto_invertido_ars">
+          <mxGeometry x="273" y="0" width="102" height="24" as="geometry">
+            <mxRectangle width="102" height="24" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep__vw_actividad_mensual_2024__ticketup__evento" value="" style="edgeStyle=none;rounded=1;html=1;strokeWidth=1.6;strokeColor=#B08A2E;dashed=1;dashPattern=7 4;startArrow=none;endArrow=block;endFill=1;endSize=9;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.333;exitDx=0;exitDy=0;entryX=0;entryY=0.667;entryDx=0;entryDy=0;" edge="1" parent="1" source="src__ticketup__evento" target="tbl__ticketup_bi__vw_actividad_mensual_2024">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="491" y="2220" />
+              <mxPoint x="491" y="1955" />
+              <mxPoint x="1240" y="1955" />
+              <mxPoint x="1240" y="1857" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep__vw_actividad_mensual_2024__ticketup_bi__vw_asistencia_2024" value="" style="edgeStyle=none;rounded=1;html=1;strokeWidth=1.6;strokeColor=#B08A2E;dashed=1;dashPattern=7 4;startArrow=none;endArrow=block;endFill=1;endSize=9;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.333;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl__ticketup_bi__vw_asistencia_2024" target="tbl__ticketup_bi__vw_actividad_mensual_2024">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1258" y="1785" />
+              <mxPoint x="1258" y="1759" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep__vw_asistencia_2024__ticketup__evento" value="" style="edgeStyle=none;rounded=1;html=1;strokeWidth=1.6;strokeColor=#B08A2E;dashed=1;dashPattern=7 4;startArrow=none;endArrow=block;endFill=1;endSize=9;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.167;exitDx=0;exitDy=0;entryX=0;entryY=0.667;entryDx=0;entryDy=0;" edge="1" parent="1" source="src__ticketup__evento" target="tbl__ticketup_bi__vw_asistencia_2024">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="401" y="2211" />
+              <mxPoint x="401" y="1834" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep__vw_asistencia_2024__ticketup__registro_acceso" value="" style="edgeStyle=none;rounded=1;html=1;strokeWidth=1.6;strokeColor=#B08A2E;dashed=1;dashPattern=7 4;startArrow=none;endArrow=block;endFill=1;endSize=9;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.333;entryDx=0;entryDy=0;" edge="1" parent="1" source="src__ticketup__registro_acceso" target="tbl__ticketup_bi__vw_asistencia_2024">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="707" y="1785" />
+              <mxPoint x="707" y="1736" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep__vw_detalle_ventas_2024__ticketup__compra" value="" style="edgeStyle=none;rounded=1;html=1;strokeWidth=1.6;strokeColor=#B08A2E;dashed=1;dashPattern=7 4;startArrow=none;endArrow=block;endFill=1;endSize=9;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.333;entryDx=0;entryDy=0;" edge="1" parent="1" source="src__ticketup__compra" target="tbl__ticketup_bi__vw_detalle_ventas_2024">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="563" y="2394" />
+              <mxPoint x="563" y="2472" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep__vw_detalle_ventas_2024__ticketup__detalle_compra" value="" style="edgeStyle=none;rounded=1;html=1;strokeWidth=1.6;strokeColor=#B08A2E;dashed=1;dashPattern=7 4;startArrow=none;endArrow=block;endFill=1;endSize=9;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="src__ticketup__detalle_compra" target="tbl__ticketup_bi__vw_detalle_ventas_2024">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="599" y="2476" />
+              <mxPoint x="599" y="2525" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep__vw_detalle_ventas_2024__ticketup__evento" value="" style="edgeStyle=none;rounded=1;html=1;strokeWidth=1.6;strokeColor=#B08A2E;dashed=1;dashPattern=7 4;startArrow=none;endArrow=block;endFill=1;endSize=9;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.667;exitDx=0;exitDy=0;entryX=0;entryY=0.167;entryDx=0;entryDy=0;" edge="1" parent="1" source="src__ticketup__evento" target="tbl__ticketup_bi__vw_detalle_ventas_2024">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="671" y="2237" />
+              <mxPoint x="671" y="2419" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep__vw_detalle_ventas_2024__ticketup__ticket" value="" style="edgeStyle=none;rounded=1;html=1;strokeWidth=1.6;strokeColor=#B08A2E;dashed=1;dashPattern=7 4;startArrow=none;endArrow=block;endFill=1;endSize=9;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.667;entryDx=0;entryDy=0;" edge="1" parent="1" source="src__ticketup__ticket" target="tbl__ticketup_bi__vw_detalle_ventas_2024">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="581" y="2558" />
+              <mxPoint x="581" y="2578" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep__vw_detalle_ventas_2024__ticketup__ubicacion_evento" value="" style="edgeStyle=none;rounded=1;html=1;strokeWidth=1.6;strokeColor=#B08A2E;dashed=1;dashPattern=7 4;startArrow=none;endArrow=block;endFill=1;endSize=9;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.833;entryDx=0;entryDy=0;" edge="1" parent="1" source="src__ticketup__ubicacion_evento" target="tbl__ticketup_bi__vw_detalle_ventas_2024">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="689" y="2640" />
+              <mxPoint x="689" y="2631" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep__vw_fidelizacion_detalle_2024__ticketup__compra" value="" style="edgeStyle=none;rounded=1;html=1;strokeWidth=1.6;strokeColor=#B08A2E;dashed=1;dashPattern=7 4;startArrow=none;endArrow=block;endFill=1;endSize=9;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.333;entryDx=0;entryDy=0;" edge="1" parent="1" source="src__ticketup__compra" target="tbl__ticketup_bi__vw_fidelizacion_detalle_2024">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="527" y="2381" />
+              <mxPoint x="527" y="2092" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep__vw_fidelizacion_detalle_2024__ticketup__detalle_compra" value="" style="edgeStyle=none;rounded=1;html=1;strokeWidth=1.6;strokeColor=#B08A2E;dashed=1;dashPattern=7 4;startArrow=none;endArrow=block;endFill=1;endSize=9;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="src__ticketup__detalle_compra" target="tbl__ticketup_bi__vw_fidelizacion_detalle_2024">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="617" y="2463" />
+              <mxPoint x="617" y="2149" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep__vw_fidelizacion_detalle_2024__ticketup__evento" value="" style="edgeStyle=none;rounded=1;html=1;strokeWidth=1.6;strokeColor=#B08A2E;dashed=1;dashPattern=7 4;startArrow=none;endArrow=block;endFill=1;endSize=9;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.167;entryDx=0;entryDy=0;" edge="1" parent="1" source="src__ticketup__evento" target="tbl__ticketup_bi__vw_fidelizacion_detalle_2024">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="509" y="2229" />
+              <mxPoint x="509" y="2035" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep__vw_fidelizacion_detalle_2024__ticketup__ticket" value="" style="edgeStyle=none;rounded=1;html=1;strokeWidth=1.6;strokeColor=#B08A2E;dashed=1;dashPattern=7 4;startArrow=none;endArrow=block;endFill=1;endSize=9;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.667;entryDx=0;entryDy=0;" edge="1" parent="1" source="src__ticketup__ticket" target="tbl__ticketup_bi__vw_fidelizacion_detalle_2024">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="635" y="2545" />
+              <mxPoint x="635" y="2206" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep__vw_fidelizacion_detalle_2024__ticketup__ubicacion_evento" value="" style="edgeStyle=none;rounded=1;html=1;strokeWidth=1.6;strokeColor=#B08A2E;dashed=1;dashPattern=7 4;startArrow=none;endArrow=block;endFill=1;endSize=9;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.833;entryDx=0;entryDy=0;" edge="1" parent="1" source="src__ticketup__ubicacion_evento" target="tbl__ticketup_bi__vw_fidelizacion_detalle_2024">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="653" y="2627" />
+              <mxPoint x="653" y="2263" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep__vw_fidelizacion_top10_equipo_2024__ticketup__equipo" value="" style="edgeStyle=none;rounded=1;html=1;strokeWidth=1.6;strokeColor=#B08A2E;dashed=1;dashPattern=7 4;startArrow=none;endArrow=block;endFill=1;endSize=9;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="src__ticketup__equipo" target="tbl__ticketup_bi__vw_fidelizacion_top10_equipo_2024">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="473" y="2059" />
+              <mxPoint x="473" y="1955" />
+              <mxPoint x="1204" y="1955" />
+              <mxPoint x="1204" y="2100" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep__vw_fidelizacion_top10_equipo_2024__ticketup__usuario_equipo" value="" style="edgeStyle=none;rounded=1;html=1;strokeWidth=1.6;strokeColor=#B08A2E;dashed=1;dashPattern=7 4;startArrow=none;endArrow=block;endFill=1;endSize=9;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="1" source="src__ticketup__usuario_equipo" target="tbl__ticketup_bi__vw_fidelizacion_top10_equipo_2024">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="455" y="2141" />
+              <mxPoint x="455" y="1943" />
+              <mxPoint x="1222" y="1943" />
+              <mxPoint x="1222" y="2050" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep__vw_fidelizacion_top10_equipo_2024__ticketup_bi__vw_fidelizacion_detalle_2024" value="" style="edgeStyle=none;rounded=1;html=1;strokeWidth=1.6;strokeColor=#B08A2E;dashed=1;dashPattern=7 4;startArrow=none;endArrow=block;endFill=1;endSize=9;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.333;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl__ticketup_bi__vw_fidelizacion_detalle_2024" target="tbl__ticketup_bi__vw_fidelizacion_top10_equipo_2024">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1186" y="2092" />
+              <mxPoint x="1186" y="2149" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep__vw_fidelizacion_top10_global_2024__ticketup_bi__vw_fidelizacion_detalle_2024" value="" style="edgeStyle=none;rounded=1;html=1;strokeWidth=1.6;strokeColor=#B08A2E;dashed=1;dashPattern=7 4;startArrow=none;endArrow=block;endFill=1;endSize=9;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.667;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl__ticketup_bi__vw_fidelizacion_detalle_2024" target="tbl__ticketup_bi__vw_fidelizacion_top10_global_2024">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1168" y="2206" />
+              <mxPoint x="1168" y="2320" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep__vw_ventas_eventos_2024__ticketup__compra" value="" style="edgeStyle=none;rounded=1;html=1;strokeWidth=1.6;strokeColor=#B08A2E;dashed=1;dashPattern=7 4;startArrow=none;endArrow=block;endFill=1;endSize=9;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.333;entryDx=0;entryDy=0;" edge="1" parent="1" source="src__ticketup__compra" target="tbl__ticketup_bi__vw_ventas_eventos_2024">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="437" y="2407" />
+              <mxPoint x="437" y="2828" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep__vw_ventas_eventos_2024__ticketup__detalle_compra" value="" style="edgeStyle=none;rounded=1;html=1;strokeWidth=1.6;strokeColor=#B08A2E;dashed=1;dashPattern=7 4;startArrow=none;endArrow=block;endFill=1;endSize=9;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="src__ticketup__detalle_compra" target="tbl__ticketup_bi__vw_ventas_eventos_2024">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="419" y="2489" />
+              <mxPoint x="419" y="2877" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep__vw_ventas_eventos_2024__ticketup__evento" value="" style="edgeStyle=none;rounded=1;html=1;strokeWidth=1.6;strokeColor=#B08A2E;dashed=1;dashPattern=7 4;startArrow=none;endArrow=block;endFill=1;endSize=9;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.833;exitDx=0;exitDy=0;entryX=0;entryY=0.167;entryDx=0;entryDy=0;" edge="1" parent="1" source="src__ticketup__evento" target="tbl__ticketup_bi__vw_ventas_eventos_2024">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="545" y="2246" />
+              <mxPoint x="545" y="2779" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep__vw_ventas_eventos_2024__ticketup__ticket" value="" style="edgeStyle=none;rounded=1;html=1;strokeWidth=1.6;strokeColor=#B08A2E;dashed=1;dashPattern=7 4;startArrow=none;endArrow=block;endFill=1;endSize=9;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.667;entryDx=0;entryDy=0;" edge="1" parent="1" source="src__ticketup__ticket" target="tbl__ticketup_bi__vw_ventas_eventos_2024">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="383" y="2571" />
+              <mxPoint x="383" y="2926" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep__vw_ventas_eventos_2024__ticketup__ubicacion_evento" value="" style="edgeStyle=none;rounded=1;html=1;strokeWidth=1.6;strokeColor=#B08A2E;dashed=1;dashPattern=7 4;startArrow=none;endArrow=block;endFill=1;endSize=9;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.833;entryDx=0;entryDy=0;" edge="1" parent="1" source="src__ticketup__ubicacion_evento" target="tbl__ticketup_bi__vw_ventas_eventos_2024">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="365" y="2653" />
+              <mxPoint x="365" y="2975" />
+            </Array>
+          </mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>
