@@ -2,7 +2,7 @@
 
 > **Materia:** Business Intelligence & Analytics – Maestría en Inteligencia Artificial, Universidad de Palermo
 > **Docente:** Ing. Rocío Vargas
-> **Integrantes:** Carlos Absueta E. · Vicente Matías Danguise · Carlos Delgado Garay · Andrés Mercado
+> **Integrantes:** Carlos Alfredo Absueta Escalona · Vicente Matías Danguise · Carlos Emanuel Delgado Garay · Juan Andrés Mercado
 > **Tecnología investigada:** Metabase (edición Open Source, con referencia a Metabase Cloud, Pro y Enterprise)
 > **Tecnología complementaria (anexo):** Cube, como capa semántica / cubo OLAP
 > **Contexto de aplicación:** PostgreSQL 16 local de TicketUP SA: esquema operacional `ticketup`, esquema analítico `ticketup_bi` (constelación mensual) y esquema estrella de detalle `ticketup_dw`

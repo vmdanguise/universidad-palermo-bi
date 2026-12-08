@@ -30,7 +30,7 @@ MD = os.path.join(SALIDA, "TicketUP_Diccionario_Final.md")
 FECHA = "06/12/2026"
 VERSION = "V6 Final"
 DOCENTE = "Ing. Rocío Vargas"
-INTEGRANTES = "Carlos Absueta E. · Vicente Matías Danguise · Carlos Delgado Garay · Andrés Mercado"
+INTEGRANTES = "Carlos Alfredo Absueta Escalona · Vicente Matías Danguise · Carlos Emanuel Delgado Garay · Juan Andrés Mercado"
 
 ESQUEMA_DESC = {
     "ticketup": "Modelo operacional (OLTP) normalizado: staging del CSV scanned_tickets.csv, catálogos, "

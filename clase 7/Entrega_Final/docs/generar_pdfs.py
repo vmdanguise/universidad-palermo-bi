@@ -29,7 +29,7 @@ UNIVERSIDAD = "Universidad de Palermo"
 PROGRAMA = "Maestría en Inteligencia Artificial"
 MATERIA = "Business Intelligence &amp; Analytics"
 DOCENTE = "Ing. Rocío Vargas"
-INTEGRANTES = ["Carlos Absueta E.", "Vicente Matías Danguise", "Carlos Delgado Garay", "Andrés Mercado"]  # alfabético por apellido
+INTEGRANTES = ["Carlos Alfredo Absueta Escalona", "Vicente Matías Danguise", "Carlos Emanuel Delgado Garay", "Juan Andrés Mercado"]  # alfabético por apellido
 FECHA = "Diciembre de 2026"
 
 # (archivo, título del pie, título de la carátula, subtítulo de la carátula)
@@ -69,7 +69,8 @@ h1 {{ font-size: 31pt; line-height: 1.15; color: #3b2f7a; margin: 6mm 0 4mm; bor
            margin-bottom: 3mm; }}
 .docente {{ font-size: 16pt; font-weight: 700; color: #2d2560; }}
 .cargo {{ font-size: 10.5pt; color: #555; margin-top: 1.5mm; }}
-.integrantes .n {{ font-size: 13pt; font-weight: 600; color: #2d2560; padding: 1.2mm 0; }}
+.caja.integrantes {{ flex: 1.6; }}
+.integrantes .n {{ white-space: nowrap; font-size: 13pt; font-weight: 600; color: #2d2560; padding: 1.2mm 0; }}
 .pie {{ display: flex; justify-content: space-between; font-size: 10pt; color: #666; border-top: 1px solid #ddd;
         padding-top: 4mm; }}
 </style></head><body><div class="hoja">

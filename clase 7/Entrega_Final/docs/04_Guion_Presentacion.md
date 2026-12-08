@@ -2,8 +2,8 @@
 
 > **Duración:** la defensa dura **30 minutos**: **26 minutos de exposición** y **4 de margen** para preguntas e imprevistos. El enunciado admite entre 10 y 30.
 > **Docente:** Ing. Rocío Vargas.
-> **Integrantes:** Carlos Absueta E. · Vicente Matías Danguise · Carlos Delgado Garay · Andrés Mercado.
-> **Oradores (propuesta, a confirmar por el grupo):** Vicente Danguise (apertura, arquitectura y cierre) · Carlos Absueta (modelos y KPIs: es el autor del ER, la constelación y el tablero Looker original) · Andrés Mercado (maneja la demo de Metabase y Cube) · Carlos Delgado Garay (investigación tecnológica).
+> **Integrantes:** Carlos Alfredo Absueta Escalona · Vicente Matías Danguise · Carlos Emanuel Delgado Garay · Juan Andrés Mercado.
+> **Oradores:** el reparto lo define el grupo; completar a mano la columna *Quién habla* de la sección 2.
 > **Pantallas de la demo:**
 >
 > | Herramienta | Docker (`levantar.ps1`) | Sin Docker |
@@ -35,14 +35,14 @@
 
 | # | Bloque | Tiempo | Acumulado | Quién habla | Qué se muestra en pantalla |
 |---|---|---:|---:|---|---|
-| 1 | Apertura y problema | 2:00 | 2:00 | Vicente Danguise | Portada + diapositiva del problema |
-| 2 | Arquitectura, datos de origen y evolución | 3:00 | 5:00 | Vicente Danguise | Diagrama OLTP → BI/DW → Metabase / Cube |
-| 3 | Modelo operacional y reglas | 2:30 | 7:30 | Carlos Absueta | ER resumido (`diagramas/01_ER.png`); stock y QR |
-| 4 | Modelo dimensional, vistas y KPIs | 3:30 | 11:00 | Carlos Absueta | Constelación, estrella y `diagramas/04_Vistas_consumo.png`; tabla de KPIs |
-| 5 | **Demo Metabase en vivo** | 6:30 | 17:30 | Andrés Mercado (maneja) + Carlos Absueta (narra cifras) | Metabase |
-| 6 | **Demo Cube: movimientos OLAP** | 5:00 | 22:30 | Andrés Mercado (maneja) + Vicente Danguise (narra) | Cube Playground |
-| 7 | Investigación: Metabase (y Cube) | 2:30 | 25:00 | Carlos Delgado Garay | Diapositivas de arquitectura, costos, ventajas/desventajas, comparación |
-| 8 | Conclusiones y cierre | 1:00 | 26:00 | Vicente Danguise | Diapositiva de conclusiones |
+| 1 | Apertura y problema | 2:00 | 2:00 | \_\_\_\_\_\_\_\_\_\_ | Portada + diapositiva del problema |
+| 2 | Arquitectura, datos de origen y evolución | 3:00 | 5:00 | \_\_\_\_\_\_\_\_\_\_ | Diagrama OLTP → BI/DW → Metabase / Cube |
+| 3 | Modelo operacional y reglas | 2:30 | 7:30 | \_\_\_\_\_\_\_\_\_\_ | ER resumido (`diagramas/01_ER.png`); stock y QR |
+| 4 | Modelo dimensional, vistas y KPIs | 3:30 | 11:00 | \_\_\_\_\_\_\_\_\_\_ | Constelación, estrella y `diagramas/04_Vistas_consumo.png`; tabla de KPIs |
+| 5 | **Demo Metabase en vivo** | 6:30 | 17:30 | Maneja: \_\_\_\_\_\_\_\_\_\_ · Narra: \_\_\_\_\_\_\_\_\_\_ | Metabase |
+| 6 | **Demo Cube: movimientos OLAP** | 5:00 | 22:30 | Maneja: \_\_\_\_\_\_\_\_\_\_ · Narra: \_\_\_\_\_\_\_\_\_\_ | Cube Playground |
+| 7 | Investigación: Metabase (y Cube) | 2:30 | 25:00 | \_\_\_\_\_\_\_\_\_\_ | Diapositivas de arquitectura, costos, ventajas/desventajas, comparación |
+| 8 | Conclusiones y cierre | 1:00 | 26:00 | \_\_\_\_\_\_\_\_\_\_ | Diapositiva de conclusiones |
 | — | Preguntas del jurado / margen | 4:00 | 30:00 | Los cuatro | Sección 5 de este guion |
 
 > **Si el tiempo aprieta (meta: terminar en 22 minutos):** bloque 3 a 1:30 (solo stock y QR), bloque 5 a 5:00 (saltear 5.5 y 5.11) y bloque 6 a 3:00 (solo roll-up, drill-down, pivot y KPI).
@@ -52,34 +52,34 @@
 
 ## 3. Detalle de cada bloque (qué decir)
 
-### Bloque 1 – Apertura y problema (Vicente Danguise, 2:00)
+### Bloque 1 – Apertura y problema (2:00)
 
 - "Somos Carlos Absueta, Vicente Danguise, Carlos Delgado Garay y Andrés Mercado. Presentamos el proyecto de BI de **TicketUP SA**, una ticketera de eventos deportivos que vende entradas con QR."
 - Problema de negocio: la empresa necesita **vender sin sobreventa**, **controlar el acceso** con QR y **analizar** ventas, asistencia, fidelidad de hinchas y cumplimiento de objetivos comerciales.
 - Preguntas que responde el tablero: ¿qué eventos venden más?, ¿qué club convoca más?, ¿qué mes tiene más eventos?, ¿quiénes son los hinchas más fieles?, ¿cumplimos los objetivos de venta?
 - Aclarar desde el inicio: "Los escenarios 2024 y 2025 son **simulados**; el dataset real es un CSV de 100.000 tickets escaneados."
 
-### Bloque 2 – Arquitectura y datos de origen (Vicente Danguise, 2:30)
+### Bloque 2 – Arquitectura y datos de origen (2:30)
 
 - Cifras del CSV: **100.000 tickets escaneados**, **Colombia 50.537 / México 49.463**, **35 eventos**.
 - Flujo: CSV → **PostgreSQL 16** esquema operacional `ticketup` (**20 tablas**) → esquema analítico `ticketup_bi` (constelación mensual + **8 vistas**) y esquema estrella `ticketup_dw` (hechos de grano **ticket** y **acceso**) → **Metabase** para tableros y **Cube** como capa semántica / cubo OLAP.
 - Contar la evolución: "El **primer prototipo**, de Carlos, se hizo en **Supabase + Looker Studio** y cumplió su objetivo: validó el modelo, las reglas, las vistas de 2024 y la conexión con un rol de solo lectura, con 4 páginas (cumplimiento de tickets, cumplimiento monetario, eventos y asistencia, y fidelización) y filtros por club, período, mes y equipo." *(Mostrar una o dos capturas de `evidencias/looker_studio/`.)* "Ahí el 'cubo' eran vistas SQL agregadas, sin motor OLAP. **Después lo encaramos con otras herramientas, Metabase y Cube, para probar los resultados**: obtuvimos las mismas cifras (244 tickets, ARS 9.900.000, 92,17 %) de forma independiente, y sumamos el resto de las operaciones OLAP. Todo corre en una **notebook local**: no dependemos de Internet y el costo de licencias es cero."
 - Seguridad: Metabase se conecta con el rol **`ticketup_dashboard_ro`**, solo lectura sobre las 8 vistas, sin acceso al esquema operacional.
 
-### Bloque 3 – Modelo operacional y reglas (Carlos Absueta, 2:30)
+### Bloque 3 – Modelo operacional y reglas (2:30)
 
 - Tablas clave: eventos, sectores con cupo, compras, tickets, pagos, QR e intentos de acceso.
 - **Stock de la demo:** "La capacidad del evento es **110** = **7 bloqueadas + 11 reservadas + 62 confirmadas + 30 disponibles**. La suma cierra exactamente: es la regla que impide la sobreventa."
 - **Validación de QR, 5 casos:** **válido**, **pago pendiente**, **QR deshabilitado**, **QR de otro evento** e **inexistente**. Solo el primero permite el ingreso; cada intento queda registrado (permitido o denegado), y eso alimenta el hecho de accesos.
 
-### Bloque 4 – Modelo dimensional y KPIs (Carlos Absueta, 3:00)
+### Bloque 4 – Modelo dimensional y KPIs (3:00)
 
 - `ticketup_bi`: **2 hechos mensuales** (`fact_objetivo_mensual`, `fact_venta_mensual`) que comparten `dim_periodo` y `dim_entidad_deportiva` → **constelación de hechos** (no copo de nieve: las dimensiones no se normalizan en sub-dimensiones).
 - `ticketup_dw`: estrella de detalle con `fact_venta_ticket` (un ticket por fila) y `fact_acceso` (un intento de lectura de QR por fila), con dimensiones conformadas de fecha, evento, entidad, cliente y ubicación. La fidelidad no es un hecho aparte: es una agregación de ventas por cliente.
 - **Objetivo físico vs. cumplimiento *on-the-fly*:** el objetivo se guarda porque es un dato de entrada; el **% de cumplimiento se calcula en una vista no materializada**, como **suma de ventas / suma de objetivos**, nunca como promedio de porcentajes (es un ratio no aditivo).
 - KPIs: recaudación, tickets vendidos, compras aprobadas, ingresos permitidos/denegados, asistentes únicos (conteo distinto), ingresos promedio por evento, ranking de fidelidad, % de cumplimiento en tickets y en monto.
 
-### Bloque 5 – Demo Metabase en vivo (Andrés Mercado maneja, Carlos Absueta narra; 6:00)
+### Bloque 5 – Demo Metabase en vivo (6:00)
 
 Abrir **http://localhost:3000** → colección TicketUP → tablero de **4 pestañas**. Mostrar primero los filtros: **Período, Club, Evento, Tipo de evento** y, en Fidelización, **Equipo de afinidad**.
 
@@ -97,7 +97,7 @@ Abrir **http://localhost:3000** → colección TicketUP → tablero de **4 pesta
 | 5.10 | Pestaña **Objetivos 2025** | "Enero a marzo de 2025: objetivo **11.050 tickets / ARS 132.500.000**; ventas **10.185 tickets / ARS 123.350.000**. Cumplimiento **92,17 % en tickets** y **93,09 % en monto**, calculado como suma sobre suma en una vista *on-the-fly*." |
 | 5.11 | (Opcional, si sobra tiempo) Abrir la pregunta del KPI y mostrar el SQL de la vista | "La herramienta no recalcula la regla de negocio: la lee de la vista del DW." |
 
-### Bloque 6 – Demo Cube: movimientos OLAP (Andrés Mercado maneja, Vicente Danguise narra; 5:00)
+### Bloque 6 – Demo Cube: movimientos OLAP (5:00)
 
 Abrir **http://localhost:4010** (Docker) o http://localhost:4000 (sin Docker). No pide usuario. El paso a paso completo, con una captura por clic, está en `docs/06_Guia_Cube_Playground.md`.
 
@@ -121,7 +121,7 @@ Qué decir al empezar (20 s): "Cube es nuestro **cubo OLAP / capa semántica**. 
 
 Cierre del bloque: "Metabase es la cara visible; Cube garantiza que todos calculen igual. Y las cifras coinciden con el prototipo de Looker Studio: dos implementaciones distintas, los mismos números."
 
-### Bloque 7 – Investigación: Metabase (Carlos Delgado Garay, 3:30)
+### Bloque 7 – Investigación: Metabase (3:30)
 
 - **Qué es y arquitectura:** BI open source (AGPL); un **JAR** Java/Clojure con servidor web en el puerto 3000; **base de aplicación** H2 para demo y PostgreSQL/MySQL para producción; conectores para más de 20 motores; **query builder** (habilita pivot y drill-through) y **SQL nativo**; modelos y métricas como capa semántica liviana; caché, permisos por grupos, API REST, *embedding*, alertas y suscripciones. Despliegue: JAR, Docker (`metabase/metabase`) o Metabase Cloud.
 - **Costos (lista, verificados el 06/12/2026):** Open Source **gratis**; **Starter** USD 100/mes con 5 usuarios (+USD 6 por usuario); **Pro** USD 575/mes con 10 usuarios (+USD 12), mismo precio en la nube o autoalojado; **Enterprise** desde USD 20.000/año. Para 30 usuarios: Starter ≈ USD 2.705/año, Pro ≈ USD 8.810/año, contra USD 5.040/año de Power BI Pro.
@@ -130,7 +130,7 @@ Cierre del bloque: "Metabase es la cara visible; Cube garantiza que todos calcul
 - **Cuándo sí / cuándo no:** sí, con un DW bien modelado, presupuesto bajo y usuarios de negocio; no, si se necesita un modelado complejo tipo DAX, RLS sin presupuesto o reportes paginados.
 - **Comparación** en una diapositiva: Looker Studio (gratis, solo nube, nuestro antecedente), Power BI (modelado más fuerte, Windows y licencias), Superset (gratis con RLS, más técnico).
 
-### Bloque 8 – Conclusiones (Vicente Danguise, 1:30)
+### Bloque 8 – Conclusiones (1:30)
 
 - Integridad en el OLTP (stock 110 que cierra, 5 casos de QR), simplicidad en el modelo analítico (constelación + estrella de detalle) y KPIs bien agregados (suma/suma, conteo distinto).
 - Metabase + Cube cubren visualización, autoservicio y OLAP sin costo de licencias.
@@ -150,7 +150,7 @@ Cierre del bloque: "Metabase es la cara visible; Cube garantiza que todos calcul
 | Cube no levanta | http://localhost:4010 (o :4000) no responde | Pasar a las capturas `evidencias/cube/02` a `09`, que tienen una franja con el movimiento y el resultado, o al PDF `docs/pdf/06_Guia_Cube_Playground.pdf`. Aclarar que es un componente complementario y que el tablero no depende de él. |
 | Proyector / resolución | Texto ilegible | Zoom del navegador al 125–150 % y ocultar la barra lateral de Metabase. |
 
-**Regla:** nunca depurar en vivo. Quien maneja la notebook (Andrés Mercado) cambia a las capturas mientras quien narra (Carlos Absueta) sigue leyendo las cifras de la tabla del bloque 5, que son las mismas.
+**Regla:** nunca depurar en vivo. Quien maneja la notebook cambia a las capturas mientras quien narra sigue leyendo las cifras de la tabla del bloque 5, que son las mismas.
 
 ---
 

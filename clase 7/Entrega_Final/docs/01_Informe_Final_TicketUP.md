@@ -2,7 +2,7 @@
 
 **Asignatura:** Business Intelligence & Analytics · Maestría en IA – Universidad de Palermo
 **Docente:** Ing. Rocío Vargas  
-**Integrantes:** Carlos Absueta E. · Vicente Matías Danguise · Carlos Delgado Garay · Andrés Mercado  
+**Integrantes:** Carlos Alfredo Absueta Escalona · Vicente Matías Danguise · Carlos Emanuel Delgado Garay · Juan Andrés Mercado  
 **Versión:** Entrega final V6 – 07/12/2026 (consolida la versión de Carlos Absueta del 04/12/2026)
 
 | Componente | Herramienta (local y gratuita) | Dónde |
