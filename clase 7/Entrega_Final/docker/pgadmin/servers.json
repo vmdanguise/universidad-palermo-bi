@@ -1,0 +1,26 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "TicketUP - ticketup_tp (postgres)",
+      "Group": "TicketUP",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "ticketup_tp",
+      "Username": "postgres",
+      "PassFile": "/tmp/pgpass",
+      "SSLMode": "prefer",
+      "Comment": "Base de la entrega final. Esquemas: ticketup (operacional), ticketup_bi (constelación mensual) y ticketup_dw (estrella de detalle)."
+    },
+    "2": {
+      "Name": "TicketUP - solo lectura (ticketup_dashboard_ro)",
+      "Group": "TicketUP",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "ticketup_tp",
+      "Username": "ticketup_dashboard_ro",
+      "PassFile": "/tmp/pgpass",
+      "SSLMode": "prefer",
+      "Comment": "Rol que usan Metabase y Cube: solo puede leer las vistas y tablas de consumo."
+    }
+  }
+}

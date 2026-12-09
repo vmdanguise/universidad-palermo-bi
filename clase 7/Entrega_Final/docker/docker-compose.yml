@@ -10,9 +10,10 @@
 #                  Si la base ya estaba cargada (volumen pgdata), no la recrea.
 #   metabase     : herramienta BI (tablero de 4 pestañas)
 #   cube         : capa semántica / cubo OLAP (Playground, REST y API SQL), modelo copiado en la imagen
+#   pgadmin      : visor web de la base (pgAdmin 4), con las conexiones ya cargadas
 #   configurador : one-shot. Crea el tablero de Metabase (si no existe) y concilia el cubo (8/8)
 #
-# Puertos publicados (docker/.env): PostgreSQL 5432 · Metabase 3001 · Cube 4010 · Cube SQL 15433.
+# Puertos publicados (docker/.env): PostgreSQL 5432 · Metabase 3001 · Cube 4010 · Cube SQL 15433 · pgAdmin 5050.
 # Son distintos de los de la demo sin Docker (55432 / 3000 / 4000 / 15432): ambas pueden convivir.
 #
 # Recrear la base desde cero:  docker compose run --rm cargador python python/ejecutar_entrega.py postgresql://postgres:postgres@postgres:5432/postgres
@@ -104,6 +105,24 @@ services:
     ports:
       - "${CUBE_PORT:-4000}:4000"
       - "${CUBE_SQL_PORT:-15432}:15432"
+    restart: unless-stopped
+
+  pgadmin:                                    # visor web de la base (PostgreSQL no se abre en el navegador)
+    image: dpage/pgadmin4:9
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@ticketup.local
+      PGADMIN_DEFAULT_PASSWORD: TicketUP-BI-2026!
+      PGADMIN_CONFIG_ALLOW_SPECIAL_EMAIL_DOMAINS: "['local']"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+      PGADMIN_SERVER_JSON_FILE: /pgadmin4/servers.json
+    entrypoint: ["/bin/sh", "-c", "printf 'postgres:5432:*:postgres:postgres\\npostgres:5432:*:ticketup_dashboard_ro:TicketUP-RO-Demo-2026\\n' > /tmp/pgpass && chmod 600 /tmp/pgpass && exec /entrypoint.sh"]
+    volumes:
+      - ./pgadmin/servers.json:/pgadmin4/servers.json:ro
+    ports:
+      - "${PGADMIN_PORT:-5050}:80"
     restart: unless-stopped
 
   configurador:
